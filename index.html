@@ -41,6 +41,9 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Import helpers: Excel/CSV + DOCX -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 
   
 
@@ -1948,7 +1951,7 @@
 
         <label for="authEmail">Email Address</label>
 
-        <input type="email" id="authEmail" placeholder="e.g. user@glamo.com">
+        <input type="email" id="authEmail" placeholder="e.g. user@appearich.com">
 
       </div>
 
@@ -2074,7 +2077,7 @@
 
     <div class="section-title">
 
-      <i class="fa-solid fa-layer-group" style="color:var(--accent-gold);"></i> Glamo Sales
+      <i class="fa-solid fa-layer-group" style="color:var(--accent-gold);"></i> APPEARICH Sales
 
     </div>
 
@@ -2085,20 +2088,9 @@
     </div>
 
     <div class="offerings-grid">
-
-      <div class="offer-card" onclick="openOldSales()">
-
-        <div class="offer-card-bg" style="background-image:url('/images/glamo2.jpg'); filter:brightness(.55);"></div>
-
-        <div class="offer-card-overlay">
-
-          <div class="offer-card-title">OLD SALES</div>
-
-          <div class="offer-card-desc">View Historical Sales</div>
-
-        </div>
-
-      </div>
+      <button type="button" class="reorder-btn" style="width:100%;margin-bottom:10px;" onclick="openOldSales()">
+        <i class="fa-solid fa-clock-rotate-left"></i> OLD SALES
+      </button>
 
       <div class="offer-card" onclick="switchTab('screen-perfumes')">
 
@@ -2427,11 +2419,11 @@
 
             <button id="saleCrdbBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CRDB')">CRDB</button>
 
-            <button id="saleHalopesaBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('Halopesa')">Halopesa</button>
+            <button id="saleSelcomBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('Selcom')">Selcom</button>
 
             
 
-            <button type="button" class="pay-option-btn" style="display:none">HaloPesa</button>
+            <button type="button" class="pay-option-btn" style="display:none">Selcom</button>
 
           </div>
 
@@ -2472,21 +2464,19 @@
   <!-- SCREEN: OLD SALES -->
 
   <div id="screen-old-sales" class="app-screen">
-
     <div class="section-title">
-
       <i class="fa-solid fa-clock-rotate-left" style="color:var(--accent-gold);"></i> OLD SALES
-
     </div>
-
     <div class="progress-panel">
-
       <h3>Historical Sales</h3>
-
+      <p style="font-size:.78rem;color:var(--text-sub);margin:6px 0 12px;">Import previous sales from Excel, CSV, or Word documents. Imported records are saved as real sales under your account.</p>
+      <input id="oldSalesImportInput" type="file" accept=".xlsx,.xls,.csv,.docx" style="display:none" onchange="handleOldSalesImport(event)">
+      <button type="button" class="sales-save-btn" style="width:100%;" onclick="document.getElementById('oldSalesImportInput').click()">
+        <i class="fa-solid fa-file-import"></i> Import Old Sales
+      </button>
+      <div id="oldSalesImportStatus" style="font-size:.75rem;color:var(--text-sub);text-align:center;margin:8px 0;min-height:18px;"></div>
       <div id="oldSalesList"></div>
-
     </div>
-
   </div>
 
   <!-- SCREEN 3: AI GUIDE -->
@@ -3036,10 +3026,11 @@ let historyMode = 'daily';
     let reviewMode = 'daily';
 
     let editingSaleId = null;
-    // The exact 42 historical rows must be inserted here from the previous prompt.
-    // They are intentionally not fabricated when the source records are unavailable.
+    // Imported historical sales are stored in the normal sales table. Their IDs are also
+    // stored in Supabase Auth user metadata so the OLD SALES list persists across devices
+    // without changing the existing database schema.
     const OLD_SALES_RECORDS = [];
-    const OLD_SALE_IDS = new Set(OLD_SALES_RECORDS.map(r => r.id).filter(Boolean));
+    let OLD_SALE_IDS = new Set();
 
     // Stock state
 
@@ -3171,22 +3162,18 @@ let historyMode = 'daily';
     }
 
     async function seedOldSalesForCurrentUser() {
-      if (!currentUser || !OLD_SALES_RECORDS.length) return;
-      const rows = OLD_SALES_RECORDS.map((r) => ({
-        id: r.id,
-        user_id: currentUser.id,
-        perfume_name: r.perfume_name ?? r.perfumeName ?? '',
-        customer_name: r.customer_name ?? r.customerName ?? '',
-        mls: r.mls ?? '',
-        quantity: Number(r.quantity ?? 0),
-        price: Number(r.price ?? r.sale_price ?? 0),
-        total: Number(r.total ?? r.amount ?? 0),
-        payment_method: String(r.payment_method ?? r.paymentMethod ?? '').replace(/mixx/ig, 'Halopesa'),
-        sale_date: r.sale_date ?? r.date,
-        updated_at: new Date().toISOString()
-      }));
-      const { error } = await supabaseClient.from('sales').upsert(rows, { onConflict: 'id' });
+      if (!currentUser) return;
+      const ids = currentUser.user_metadata?.old_sales_ids;
+      OLD_SALE_IDS = new Set(Array.isArray(ids) ? ids : []);
+    }
+
+    async function saveOldSalesIds(ids) {
+      OLD_SALE_IDS = new Set(ids);
+      const { data, error } = await supabaseClient.auth.updateUser({
+        data: { ...(currentUser.user_metadata || {}), old_sales_ids: Array.from(OLD_SALE_IDS) }
+      });
       if (error) throw error;
+      if (data?.user) currentUser = data.user;
     }
 
     async function syncEverythingFromSupabase() {
@@ -4022,7 +4009,7 @@ let historyMode = 'daily';
 
     function historyPaymentSummary(sales) {
 
-      const totals = { Cash: 0, MPESA: 0, CRDB: 0, Halopesa: 0 };
+      const totals = { Cash: 0, MPESA: 0, CRDB: 0, Selcom: 0 };
 
       sales.forEach(s => {
 
@@ -4035,7 +4022,7 @@ let historyMode = 'daily';
         else if (method.includes('mpesa') || method.includes('m-pesa')) totals.MPESA += amount;
 
         else if (method.includes('crdb')) totals.CRDB += amount;
-        else if (method.includes('halopesa') || method.includes('halo pesa')) totals.Halopesa += amount;
+        else if (method.includes('selcom') || method.includes('halo pesa')) totals.Selcom += amount;
 
       });
 
@@ -4145,7 +4132,7 @@ let historyMode = 'daily';
 
       if(salesEl) salesEl.innerHTML = `<table class="history-table">
 
-        <thead><tr><th>Total Sales</th><th>Cash</th><th>MPESA</th><th>CRDB</th><th>Halopesa</th></tr></thead>
+        <thead><tr><th>Total Sales</th><th>Cash</th><th>MPESA</th><th>CRDB</th><th>Selcom</th></tr></thead>
 
         <tbody><tr>
 
@@ -4156,7 +4143,7 @@ let historyMode = 'daily';
           <td>${paymentDisplay(paymentSummary.MPESA)}</td>
 
           <td>${paymentDisplay(paymentSummary.CRDB)}</td>
-          <td>${paymentDisplay(paymentSummary.Halopesa)}</td>
+          <td>${paymentDisplay(paymentSummary.Selcom)}</td>
 
         </tr></tbody></table>`;
 
@@ -4409,7 +4396,7 @@ let historyMode = 'daily';
 
       const paymentDisplay=value=>Number(value||0)>0?money(value):'-';
 
-      addTable('SALES',['Total Sales','Cash','MPESA','CRDB','Halopesa'],[[
+      addTable('SALES',['Total Sales','Cash','MPESA','CRDB','Selcom'],[[
 
         money(totalSales),
 
@@ -4418,7 +4405,7 @@ let historyMode = 'daily';
         paymentDisplay(paymentSummary.MPESA),
 
         paymentDisplay(paymentSummary.CRDB),
-        paymentDisplay(paymentSummary.Halopesa)
+        paymentDisplay(paymentSummary.Selcom)
 
       ]]);
 
@@ -4442,7 +4429,7 @@ let historyMode = 'daily';
 
       ]);
 
-      doc.save(`Glamo_Scents_Reconciliation_${r.from}_${r.to}.pdf`);
+      doc.save(`APPEARICH_Reconciliation_${r.from}_${r.to}.pdf`);
 
     }
 
@@ -4525,7 +4512,7 @@ let historyMode = 'daily';
       selectedSalePayment = type;
 
       document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(x => x.classList.remove('active'));
-      const btnMap = { Cash:'saleCashBtn', MPESA:'saleMpesaBtn', CRDB:'saleCrdbBtn', Halopesa:'saleHalopesaBtn' };
+      const btnMap = { Cash:'saleCashBtn', MPESA:'saleMpesaBtn', CRDB:'saleCrdbBtn', Selcom:'saleSelcomBtn' };
       const btn = document.getElementById(btnMap[type]);
       if (btn) btn.classList.add('active');
 
@@ -4694,8 +4681,8 @@ quantity: quantity,
       const normalizedPayment = String(sale.paymentMethod || '').trim().toLowerCase();
       if (normalizedPayment.includes('crdb')) selectSalePayment('CRDB');
       else if (normalizedPayment.includes('mpesa') || normalizedPayment.includes('m-pesa')) selectSalePayment('MPESA');
-      else if (normalizedPayment.includes('halopesa') || normalizedPayment.includes('halo pesa')) selectSalePayment('Halopesa');
-      else if (normalizedPayment.includes('Halopesa') || normalizedPayment.includes('yas')) selectSalePayment('Halopesa');
+      else if (normalizedPayment.includes('selcom') || normalizedPayment.includes('halo pesa')) selectSalePayment('Selcom');
+      else if (normalizedPayment.includes('Selcom') || normalizedPayment.includes('yas')) selectSalePayment('Selcom');
       else if (normalizedPayment === 'cash' || normalizedPayment.includes('cash')) selectSalePayment('Cash');
       else resetNewSalePaymentMethod();
 
@@ -4762,7 +4749,96 @@ quantity: quantity,
 
     }
 
+    function normalizeImportedSale(row, index) {
+      const get = (...keys) => {
+        for (const key of keys) {
+          const actual = Object.keys(row || {}).find(k => String(k).trim().toLowerCase() === key.toLowerCase());
+          if (actual !== undefined && row[actual] !== undefined && row[actual] !== '') return row[actual];
+        }
+        return '';
+      };
+      const perfumeName = String(get('perfume name','perfume','product','product name','name')).trim();
+      const customerName = String(get('customer name','customer','client','client name')).trim();
+      const mls = String(get('mls','ml','size','volume')).trim();
+      const quantity = Number(get('quantity','qty','pcs','pieces') || 0);
+      const price = Number(get('price','sale price','unit price','price per unit') || 0);
+      const totalRaw = get('total','amount','sale amount','revenue');
+      const total = Number(totalRaw || (quantity * price) || 0);
+      const paymentMethod = String(get('payment method','payment','method')).trim().replace(/mixx/ig, 'Selcom');
+      let saleDate = String(get('sale date','date','transaction date')).trim();
+      if (saleDate) {
+        const d = new Date(saleDate);
+        if (!Number.isNaN(d.getTime())) saleDate = d.toISOString().slice(0,10);
+      }
+      return {
+        user_id: currentUser.id,
+        perfume_name: perfumeName || 'Imported Sale',
+        customer_name: customerName,
+        mls: mls,
+        quantity: quantity > 0 ? quantity : 1,
+        price: price >= 0 ? price : 0,
+        total: total >= 0 ? total : 0,
+        payment_method: paymentMethod || 'Cash',
+        sale_date: saleDate || todayISO(),
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    async function parseOldSalesFile(file) {
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (['xlsx','xls','csv'].includes(ext)) {
+        const buffer = await file.arrayBuffer();
+        const workbook = XLSX.read(buffer, { type:'array', cellDates:true });
+        const rows = [];
+        workbook.SheetNames.forEach(sheetName => {
+          const sheet = workbook.Sheets[sheetName];
+          XLSX.utils.sheet_to_json(sheet, { defval:'' }).forEach(r => rows.push(r));
+        });
+        return rows;
+      }
+      if (ext === 'docx') {
+        const buffer = await file.arrayBuffer();
+        const result = await mammoth.extractRawText({ arrayBuffer: buffer });
+        const lines = result.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+        // Best-effort DOCX table/text import: tab-separated rows with a header row.
+        const tabRows = lines.map(line => line.split(/\t+/));
+        if (tabRows.length >= 2) {
+          const headers = tabRows[0];
+          return tabRows.slice(1).map(cols => Object.fromEntries(headers.map((h,i)=>[h, cols[i] ?? ''])));
+        }
+        throw new Error('The Word document must contain a table or tab-separated sales data with a header row.');
+      }
+      throw new Error('Please choose an Excel (.xlsx/.xls), CSV, or Word (.docx) file.');
+    }
+
+    async function handleOldSalesImport(event) {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file || !currentUser) return;
+      const status = document.getElementById('oldSalesImportStatus');
+      try {
+        status.textContent = 'Reading file…';
+        const rawRows = await parseOldSalesFile(file);
+        const rows = rawRows.map(normalizeImportedSale).filter(r => r.perfume_name && (r.total > 0 || r.price > 0));
+        if (!rows.length) throw new Error('No usable sales rows were found. Check the column headings and data.');
+        status.textContent = `Saving ${rows.length} historical sale${rows.length === 1 ? '' : 's'}…`;
+        const { data, error } = await supabaseClient.from('sales').insert(rows).select('id');
+        if (error) throw error;
+        const newIds = (data || []).map(r => r.id).filter(Boolean);
+        await saveOldSalesIds([...OLD_SALE_IDS, ...newIds]);
+        await syncSalesFromSupabase();
+        renderOldSales();
+        status.textContent = `${newIds.length} old sale${newIds.length === 1 ? '' : 's'} imported and saved permanently.`;
+      } catch (err) {
+        console.error(err);
+        status.textContent = 'Import failed: ' + (err.message || err);
+        alert('Old Sales import failed: ' + (err.message || err));
+      }
+    }
+
     function renderOldSales() {
+      const metadataIds = currentUser?.user_metadata?.old_sales_ids;
+      if (Array.isArray(metadataIds)) OLD_SALE_IDS = new Set(metadataIds);
       const container = document.getElementById('oldSalesList');
       if (!container) return;
       const oldSales = activeOrders.filter(s => OLD_SALE_IDS.has(s.id));
