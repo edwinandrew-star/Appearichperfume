@@ -26,11 +26,11 @@
 
   <meta name="apple-mobile-web-app-title" content="APPEARICH">
 
-  <link rel="apple-touch-icon" href="/images/splash-logo.png">
+  <link rel="apple-touch-icon" href="images/splash-logo.svg">
 
-  <link rel="icon" type="image/png" sizes="192x192" href="/images/splash-logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/splash-logo.svg">
 
-  <link rel="icon" type="image/png" sizes="512x512" href="/images/splash-logo.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/splash-logo.svg">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -506,7 +506,7 @@
 
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%), 
 
-                  url('/images/home-hero.jpg') center/cover;
+                  url('images/home-hero.svg') center/cover;
 
       position: relative;
 
@@ -1916,7 +1916,7 @@
 
   <div id="splash-screen">
 
-    <img src="/images/splash-logo.png" alt="APPEARICH Splash Logo" class="splash-logo">
+    <img src="images/splash-logo.svg" alt="APPEARICH Splash Logo" class="splash-logo">
 
   </div>
 
@@ -2036,7 +2036,7 @@
 
       <div class="brand-logo-wrap">
 
-        <img src="/images/splash-logo.png" alt="Header Logo" class="brand-logo-img">
+        <img src="images/splash-logo.svg" alt="Header Logo" class="brand-logo-img">
 
         <div class="brand-name">APPEARICH</div>
 
@@ -2084,7 +2084,7 @@
 
       <div class="offer-card" onclick="switchTab('screen-perfumes')">
 
-        <div class="offer-card-bg" style="background-image:url('/images/glamo1.jpg');"></div>
+        <div class="offer-card-bg" style="background-image:url('images/glamo1.svg');"></div>
 
         <div class="offer-card-overlay">
 
@@ -2098,7 +2098,7 @@
 
       <div class="offer-card" onclick="switchTab('screen-sales-progress'); renderSalesProgress();">
 
-        <div class="offer-card-bg" style="background-image:url('/images/glamo2.jpg'); filter:brightness(.55);"></div>
+        <div class="offer-card-bg" style="background-image:url('images/glamo2.svg'); filter:brightness(.55);"></div>
 
         <div class="offer-card-overlay">
 
@@ -2472,7 +2472,7 @@
 
       <div class="teaser-image-card" onclick="igniteTeaserToast()">
 
-        <img src="/images/glamo3.jpg" alt="AI Neural Guide">
+        <img src="images/glamo3.svg" alt="AI Neural Guide">
 
         <div class="image-overlay"></div>
 
@@ -7028,6 +7028,13 @@ function normalizeImportHeader(value) {
   return String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 }
 
+function importNumber(value) {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+  const cleaned = String(value ?? '').replace(/[TShs,\s]/gi, '').replace(/[^0-9.\-]/g, '');
+  const n = Number(cleaned);
+  return Number.isFinite(n) ? n : 0;
+}
+
 function normalizeOldSalesRow(row, index) {
   const entries = Object.entries(row || {});
   const byHeader = {};
@@ -7035,52 +7042,76 @@ function normalizeOldSalesRow(row, index) {
   const pick = (...names) => {
     for (const n of names) {
       const key = normalizeImportHeader(n);
-      if (byHeader[key] !== undefined && byHeader[key] !== '') return byHeader[key];
+      if (byHeader[key] !== undefined && String(byHeader[key]).trim() !== '') return byHeader[key];
     }
     return '';
   };
+  const positional = Array.isArray(row) ? row : [];
+  const getPos = (i) => positional[i] ?? '';
   return {
-    no: index + 1,
-    period: pick('Month / Day','Month/Day','Month','Date','Period') || row[1] || '',
-    perfume: pick('Perfume','Perfume Name','Product') || row[2] || '',
-    mls: pick('Ml','MLS','ML') || row[3] || '',
-    quantity: Number(pick('Quantity','Qty') || row[4] || 1),
-    amount: Number(String(pick('Amount','Cost','Cost Amount') || row[5] || 0).replace(/[, ]/g,'')) || 0,
-    sale: Number(String(pick('Sale','Sale Price','Total') || row[6] || 0).replace(/[, ]/g,'')) || 0,
-    status: pick('Status') || row[7] || 'SOLD',
-    profit: Number(String(pick('Profit') || row[8] || 0).replace(/[, ]/g,'')) || 0,
-    customer: pick('Customers','Customer','Customer Name') || row[9] || ''
+    no: importNumber(pick('No','Number','#')) || index + 1,
+    period: pick('Month / Day','Month/Day','Month','Date','Period','Month Day') || getPos(1) || getPos(0),
+    perfume: pick('Perfume','Perfume Name','Product','Product Name') || getPos(2),
+    mls: pick('Ml','MLS','ML','Millilitres','Milliliters') || getPos(3),
+    quantity: importNumber(pick('Quantity','Qty')) || importNumber(getPos(4)) || 1,
+    amount: importNumber(pick('Amount','Cost','Cost Amount','Buying Price','Cost Price')) || importNumber(getPos(5)),
+    sale: importNumber(pick('Sale','Sale Price','Selling Price','Total','Total Sale')) || importNumber(getPos(6)),
+    status: String(pick('Status','Sale Status') || getPos(7) || 'SOLD').trim(),
+    profit: importNumber(pick('Profit','Profit Amount')) || importNumber(getPos(8)),
+    customer: String(pick('Customers','Customer','Customer Name','Client','Client Name') || getPos(9) || '').trim()
   };
 }
 
-function parseOldSalesHtmlTable(html) {
-  const parser = new DOMParser();
-  const docHtml = parser.parseFromString(html, 'text/html');
-  const table = docHtml.querySelector('table');
-  if (!table) throw new Error('No table was found in the Word document.');
-  const rows = [...table.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('th,td')].map(td => td.textContent.trim()));
-  if (rows.length < 2) throw new Error('The Word table does not contain data rows.');
-  const headers = rows[0];
-  return rows.slice(1).filter(r => r.some(Boolean)).map((r, i) => {
+function rowLooksLikeSalesHeader(row) {
+  const text = (Array.isArray(row) ? row : Object.keys(row || {})).map(normalizeImportHeader).join('|');
+  return text.includes('perfume') && (text.includes('quantity') || text.includes('qty')) && (text.includes('sale') || text.includes('amount'));
+}
+
+function rowsToOldSalesRecords(rows) {
+  if (!rows || !rows.length) return [];
+  // Handle normal spreadsheets with a header row.
+  if (!Array.isArray(rows[0])) return rows.map((r,i)=>normalizeOldSalesRow(r,i)).filter(r=>String(r.perfume).trim());
+
+  // Locate the real header row even when the sheet has title/blank rows first.
+  let headerIndex = rows.findIndex(rowLooksLikeSalesHeader);
+  if (headerIndex < 0) headerIndex = 0;
+  const header = rows[headerIndex] || [];
+  const data = rows.slice(headerIndex + 1).filter(r => r.some(v => String(v ?? '').trim() !== ''));
+  return data.map((r,i) => {
     const obj = {};
-    headers.forEach((h, j) => obj[h] = r[j] ?? '');
-    return normalizeOldSalesRow(obj, i);
-  });
+    header.forEach((h,j) => { if (String(h ?? '').trim()) obj[String(h).trim()] = r[j] ?? ''; });
+    // If the header is merged/broken, preserve positional columns too.
+    const normalized = normalizeOldSalesRow(obj, i);
+    if (!normalized.perfume) return normalizeOldSalesRow(r, i);
+    return normalized;
+  }).filter(r => String(r.perfume || '').trim());
 }
 
 async function readOldSalesFile(file) {
   const ext = file.name.toLowerCase().split('.').pop();
   if (['xlsx','xls','csv'].includes(ext)) {
     const buffer = await file.arrayBuffer();
-    const wb = XLSX.read(buffer, { type: 'array' });
+    const wb = XLSX.read(buffer, { type: 'array', cellDates: false });
+    if (!wb.SheetNames.length) throw new Error('The spreadsheet contains no worksheet.');
     const sheet = wb.Sheets[wb.SheetNames[0]];
-    const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-    return rows.map((r, i) => normalizeOldSalesRow(r, i)).filter(r => r.perfume);
+    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: true, blankrows: false });
+    const records = rowsToOldSalesRecords(rows);
+    if (!records.length) throw new Error('No sales rows detected. The file must contain columns for Perfume, Ml, Quantity, Amount, Sale, Status, Profit and Customer.');
+    return records;
   }
   if (ext === 'docx') {
     const arrayBuffer = await file.arrayBuffer();
     const result = await mammoth.convertToHtml({ arrayBuffer });
-    return parseOldSalesHtmlTable(result.value).filter(r => r.perfume);
+    const parser = new DOMParser();
+    const docHtml = parser.parseFromString(result.value, 'text/html');
+    const tables = [...docHtml.querySelectorAll('table')];
+    if (!tables.length) throw new Error('No table was found in the Word document.');
+    let best = tables[0];
+    for (const t of tables) if (t.querySelectorAll('tr').length > best.querySelectorAll('tr').length) best = t;
+    const rows = [...best.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('th,td')].map(td => td.textContent.trim()));
+    const records = rowsToOldSalesRecords(rows);
+    if (!records.length) throw new Error('No sales rows detected in the Word document.');
+    return records;
   }
   throw new Error('Supported files: .xlsx, .xls, .csv, .docx');
 }
