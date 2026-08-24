@@ -26,11 +26,11 @@
 
   <meta name="apple-mobile-web-app-title" content="APPEARICH">
 
-  <link rel="apple-touch-icon" href="/images/appearich-logo1.png">
+  <link rel="apple-touch-icon" href="/images/appearich-logo.png">
 
-  <link rel="icon" type="image/png" sizes="192x192" href="/images/appearich-logo1.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/appearich-logo.png">
 
-  <link rel="icon" type="image/png" sizes="512x512" href="/images/appearich-logo1.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/appearich-logo.png">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -1950,6 +1950,16 @@
     .import-preview table{width:100%;border-collapse:collapse}.import-preview th,.import-preview td{padding:6px;border-bottom:1px solid var(--card-border);text-align:left;white-space:nowrap}
     .import-status{font-size:.72rem;color:var(--text-sub);padding:8px 0}.import-counting-box{background:var(--card-bg-sub);border:1px solid var(--card-border);border-radius:12px;padding:10px;margin-top:8px}
 
+
+    /* APPEARICH FINAL REFINEMENT OVERRIDES */
+    .splash-screen{background:#fff!important;}
+    .splash-screen img,.splash-logo{background:transparent!important;box-shadow:none!important;border:0!important;}
+    .appearich-home-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;}
+    .appearich-home-action-btn{width:100%!important;}
+    .appearich-card{min-width:220px!important;}
+    .modal-overlay .sheet-content.appearich-full-screen{height:100vh!important;max-height:100vh!important;border-radius:0!important;width:100%!important;max-width:520px!important;}
+    #appearichOverviewModal .sheet-content,#appearichBudgetModal .sheet-content,#appearichMainModal .sheet-content,#appearichPerfumesModal .sheet-content,#investmentDashboardModal .sheet-content,#investmentEntryModal .sheet-content{height:100vh!important;max-height:100vh!important;border-radius:0!important;}
+
 </style>
 
 </head>
@@ -1958,7 +1968,7 @@
 
   <div id="splash-screen">
 
-    <img src="/images/appearich-logo1.png" alt="APPEARICH Splash Logo" class="splash-logo">
+    <img src="/images/appearich-logo.png" alt="APPEARICH Splash Logo" class="splash-logo">
 
   </div>
 
@@ -2078,7 +2088,7 @@
 
       <div class="brand-logo-wrap">
 
-        <img src="/images/appearich-logo1.png" alt="Header Logo" class="brand-logo-img">
+        <img src="/images/appearich-logo.png" alt="Header Logo" class="brand-logo-img">
 
         <div class="brand-name">APPEARICH</div>
 
@@ -2145,6 +2155,8 @@
     <div class="sheet-close" onclick="closeSheet('appearichPerfumesModal')">×</div>
     <div class="modal-sticky-header"><div class="sheet-title">Perfumes</div></div>
     <div class="appearich-perfume-profit-card"><div class="appearich-stat-label">TOTAL PROFIT</div><div id="appearichPerfumeProfitTotal" class="appearich-stat-value">0</div><div class="expense-meta">Selling Price − Buying Price, multiplied by quantity.</div></div>
+    <div class="form-group" style="margin-top:10px"><label>Perfume Card Image</label><input id="appearichPerfumeCardImage" type="file" accept="image/*" onchange="savePerfumeCardImage(this)"></div>
+    <button class="reorder-btn" style="width:100%;margin-bottom:8px" onclick="removePerfumeCardImage()">Remove Image</button>
     <button class="sales-save-btn" onclick="closeSheet('appearichPerfumesModal');switchTab('screen-perfumes');">Open Perfume Sales</button>
     <div id="appearichPerfumeStructure"></div>
   </div></div>
@@ -2156,7 +2168,7 @@
     <input type="hidden" id="appearichCardId">
     <div class="form-group"><label>Card Name</label><input id="appearichCardName" placeholder="e.g. Income"></div>
     <div class="form-group"><label>Short Description</label><input id="appearichCardDesc" placeholder="What this card does"></div>
-    <div class="form-group"><label>Destination / Action</label><select id="appearichCardAction" class="select-control"><option value="income">Income</option><option value="budget">Budget</option><option value="investment">Investments</option><option value="appearich">Appearich</option></select></div>
+    <div class="form-group"><label>Destination / Action</label><select id="appearichCardAction" class="select-control"><option value="income">Income</option><option value="budget">Budget</option><option value="investment">Investments</option><option value="appearich">Appearich</option><option value="perfumes">Perfumes</option><option value="investment">Investment</option><option value="accounts">Accounts</option><option value="quick">Quick Review</option><option value="monthly">Monthly Review</option><option value="history">History</option></select></div>
     <div class="form-group"><label>Card Image</label><input id="appearichCardImage" type="file" accept="image/*"></div>
     <button class="sales-save-btn" onclick="saveAppearichCard()">Save Card</button>
     <button id="appearichRemoveImageBtn" class="reorder-btn" style="width:100%;margin-top:8px;display:none" onclick="removeAppearichCardImage()">Remove Image</button>
@@ -2408,6 +2420,7 @@
           <button id="saleCrdbBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CRDB')">CRDB</button>
           <button id="saleLipaBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('LIPA NAMBA')">LIPA NAMBA</button>
           <button id="saleSelcomBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('SELCOM')">SELCOM</button>
+          <button id="saleCashBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CASH')">CASH</button>
         </div>
 
       </div>
@@ -6354,57 +6367,33 @@ function updateLoyaltyUI() {
 
   
     /* ================= APPEARICH DATA LAYER ================= */
-    const APPEARICH_PAYMENT_METHODS = ['MPESA','CRDB','LIPA NAMBA','SELCOM'];
-    let appearichData = {cards:[], income:[], investments:[], capital:[], debt:[], saleBuyingPrices:{}, expensePayments:{}, importStarts:{sales:'',income:'',expenses:'',investment:'',capital:'',debt:''}, importedDocuments:[]};
+    const APPEARICH_PAYMENT_METHODS = ['MPESA','CRDB','LIPA NAMBA','SELCOM','CASH'];
+    let appearichData = {cards:[], income:[], investments:[], capital:[], debt:[], saleBuyingPrices:{}, expensePayments:{}, importStarts:{sales:'',income:'',expenses:'',investment:'',capital:'',debt:''}, importedDocuments:[],investmentWithdrawals:[]};
     let appearichCardEditingId = null;
 
     const APPEARICH_DEFAULT_CARDS = [
       {id:'income',name:'Income',desc:'Record and manage income',action:'income',image:'/images/home-hero.jpg',system:true},
-      {id:'budget',name:'Budget',desc:'Tithe, expenses and review',action:'budget',image:'/images/home-hero.jpg',system:true},
-      {id:'investment',name:'Investments',desc:'Manage investments and profits',action:'investment',image:'/images/home-hero.jpg',system:true},
-      {id:'appearich',name:'Appearich',desc:'Open business areas',action:'appearich',image:'/images/home-hero.jpg',system:true}
-    ]
+      {id:'perfumes',name:'Perfumes',desc:'Sales, buying price, selling price & profit',action:'perfumes',image:'/images/home-hero.jpg',system:true},
+      {id:'investment',name:'Investment',desc:'Investments, returns & withdrawals',action:'investment',image:'/images/home-hero.jpg',system:true},
+      {id:'budget',name:'Budget',desc:'Tithe, expenses, investment & Appearich',action:'budget',image:'/images/home-hero.jpg',system:true},
+      {id:'appearich',name:'Appearich',desc:'Open Appearich business areas',action:'appearich',image:'/images/home-hero.jpg',system:true},
+      {id:'accounts',name:'Accounts',desc:'Payment account totals',action:'accounts',image:'/images/home-hero.jpg',system:true},
+      {id:'quick',name:'Quick Review',desc:'Quick sales review',action:'quick',image:'/images/home-hero.jpg',system:true},
+      {id:'monthly',name:'Monthly Review',desc:'Monthly financial review',action:'monthly',image:'/images/home-hero.jpg',system:true},
+      {id:'history',name:'History',desc:'Full financial history & reports',action:'history',image:'/images/home-hero.jpg',system:true}
+    ];
 
     function appearichEnsureDefaults(){
-      if(!Array.isArray(appearichData.cards)||!appearichData.cards.length) appearichData.cards=APPEARICH_DEFAULT_CARDS.map(x=>({...x}));
-      appearichData.cards=appearichData.cards.filter(c=>!['perfumes','accounts','quick','monthly','history'].includes(c.id));
-      const ordered=[];
-      for(const d of APPEARICH_DEFAULT_CARDS){const existing=appearichData.cards.find(c=>c.id===d.id);ordered.push(existing||{...d});}
-      const custom=appearichData.cards.filter(c=>!APPEARICH_DEFAULT_CARDS.some(d=>d.id===c.id));
+      if(!Array.isArray(appearichData.cards)) appearichData.cards=[];
+      const existing=appearichData.cards.slice();
+      const ordered=APPEARICH_DEFAULT_CARDS.map(d=>{
+        const found=existing.find(c=>c.id===d.id);
+        return found ? {...d,...found,system:true} : {...d};
+      });
+      const custom=existing.filter(c=>!APPEARICH_DEFAULT_CARDS.some(d=>d.id===c.id));
       appearichData.cards=[...ordered,...custom];
-      ['income','investments','capital','debt'].forEach(k=>{if(!Array.isArray(appearichData[k])) appearichData[k]=[]});
-      if(!appearichData.saleBuyingPrices) appearichData.saleBuyingPrices={};
-      if(!appearichData.expensePayments) appearichData.expensePayments={};
-      if(!appearichData.importStarts) appearichData.importStarts={sales:'',income:'',expenses:'',investment:'',capital:'',debt:''};
-      if(!Array.isArray(appearichData.importedDocuments)) appearichData.importedDocuments=[];
     }
 
-    async function syncAppearichData(){
-      if(!currentUser) return;
-      appearichEnsureDefaults();
-      const {data,error}=await supabaseClient.from('appearich_app_data').select('data').eq('user_id',currentUser.id).maybeSingle();
-      if(error){console.warn('APPEARICH data table not ready:',error.message); renderAppearichHome(); return;}
-      if(data&&data.data){appearichData={...appearichData,...data.data};appearichEnsureDefaults();}
-      await saveAppearichData(false);
-      renderAppearichHome();
-    }
-
-    let appearichSaveTimer=null;
-    async function saveAppearichData(render=true){
-      if(!currentUser)return;
-      appearichEnsureDefaults();
-      clearTimeout(appearichSaveTimer);
-      const payload={user_id:currentUser.id,data:appearichData,updated_at:new Date().toISOString()};
-      const {error}=await supabaseClient.from('appearich_app_data').upsert(payload,{onConflict:'user_id'});
-      if(error) console.error('APPEARICH data save error:',error);
-      if(render) renderAppearichHome();
-    }
-
-    function escapeAttr(v){return String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-    function appearichMoney(n){return money(Number(n||0))}
-    function appearichDate(){return todayISO()}
-
-    function apDateAllowed(date,key){const start=appearichData.importStarts?.[key];return !start||!date||String(date)>=String(start)}
     function appearichTotals(){
       const sales=(activeOrders||[]).filter(x=>apDateAllowed(x.date,'sales'));
       const totalSales=sales.reduce((a,s)=>a+Number(s.total||0),0);
@@ -6435,7 +6424,7 @@ function updateLoyaltyUI() {
 
     function openAppearichOverview(){
       const t=appearichTotals();
-      const stats=[['Total Income',t.totalIncome],['Total Expenses',t.expenses],['Total Profit',t.profit],['Total Investment',t.investment],['Tithe',t.tithe],['Capital Injection',t.capital],['Debt Collection',t.debt],['Financial Position',t.position]];
+      const stats=[['Profit',t.profit],['Appearich',t.capital],['Total Investment',t.investment]];
       document.getElementById('appearichOverviewContent').innerHTML=`<div class="appearich-overview-grid">${stats.map(([l,v])=>`<div class="appearich-stat"><div class="appearich-stat-label">${l}</div><div class="appearich-stat-value">${appearichMoney(v)}</div></div>`).join('')}</div>`;
       document.getElementById('appearichOverviewModal').classList.add('active');
     }
@@ -6448,7 +6437,15 @@ function updateLoyaltyUI() {
       const t=appearichTotals();
       document.getElementById('appearichPerfumeProfitTotal').textContent=appearichMoney(t.perfumeProfit);
       const sales=(activeOrders||[]).filter(x=>apDateAllowed(x.date,'sales'));
-      document.getElementById('appearichPerfumeStructure').innerHTML=`<div class="sales-entry-card" style="margin-top:12px"><h3>Profit Structure</h3><div class="expense-meta">Total Selling Value: <strong>${appearichMoney(t.sales)}</strong></div><div class="expense-meta">Total Buying Cost: <strong>${appearichMoney(t.buying)}</strong></div><div class="expense-meta">Profit = Selling Price − Buying Price: <strong>${appearichMoney(t.perfumeProfit)}</strong></div><div class="expense-meta">Sales Records: <strong>${sales.length}</strong></div></div>`;
+      document.getElementById('appearichPerfumeStructure').innerHTML=`
+        <div class="sales-entry-card" style="margin-top:12px">
+          <h3>Profit Structure</h3>
+          <div class="expense-meta">Total Selling Value: <strong>${appearichMoney(t.sales)}</strong></div>
+          <div class="expense-meta">Total Buying Cost: <strong>${appearichMoney(t.buying)}</strong></div>
+          <div class="expense-meta">TOTAL PROFIT: <strong>${appearichMoney(t.perfumeProfit)}</strong></div>
+          <div class="expense-meta">Formula: (Selling Price − Buying Price) × Quantity</div>
+          <div class="expense-meta">Sales Records: <strong>${sales.length}</strong></div>
+        </div>`;
       document.getElementById('appearichPerfumesModal').classList.add('active');
     }
 
@@ -6456,7 +6453,7 @@ function updateLoyaltyUI() {
       const c=appearichData.cards.find(x=>x.id===id);if(!c)return;
       if(c.action==='income') return openAppearichRecordModal('income');
       if(c.action==='perfumes') return openAppearichPerfumesScreen();
-      if(c.action==='investment') return openInvestmentChoice();
+      if(c.action==='investment') return openInvestmentDashboard();
       if(c.action==='budget') return openBudgetModal();
       if(c.action==='accounts') return openAccountsModal();
       if(c.action==='appearich') return openAppearichMainScreen();
@@ -6526,12 +6523,99 @@ function updateLoyaltyUI() {
 
     function openBudgetModal(){
       const t=appearichTotals();
-      document.getElementById('appearichBudgetContent').innerHTML=`<div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Tithe <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-content active"><strong>${appearichMoney(t.tithe)}</strong><div class="expense-meta">Automatically calculated as 10% of total income.</div></div></div><div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Expenses <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-content"><button class="sales-save-btn" onclick="closeSheet('appearichBudgetModal');switchTab('screen-expenses');renderExpenses();">Open Expenses</button></div></div><div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Review <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-content"><div>Income: <strong>${appearichMoney(t.totalIncome)}</strong></div><div>Expenses: <strong>${appearichMoney(t.expenses)}</strong></div><div>Tithe: <strong>${appearichMoney(t.tithe)}</strong></div><div>Investment: <strong>${appearichMoney(t.investment)}</strong></div><div>Remaining: <strong>${appearichMoney(t.position)}</strong></div><div>Profit: <strong>${appearichMoney(t.profit)}</strong></div></div></div><div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Investment <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-content"><button class="sales-save-btn" onclick="closeSheet('appearichBudgetModal');openInvestmentChoice()">Add Investment</button></div></div><div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Appearich Capital <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-content"><button class="sales-save-btn" onclick="closeSheet('appearichBudgetModal');openAppearichRecordModal('capital')">Add Capital</button></div></div><div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Debt Collection <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-content"><button class="sales-save-btn" onclick="closeSheet('appearichBudgetModal');openAppearichRecordModal('debt')">Add Debt Collection</button></div></div>`;
+      document.getElementById('appearichBudgetContent').innerHTML=`
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Tithe <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="accordion-content active" id="budgetTithePanel">
+            <div class="appearich-stat"><div class="appearich-stat-label">Total Income</div><div class="appearich-stat-value">${appearichMoney(t.totalIncome)}</div></div>
+            <div class="expense-meta">Tithe = 10% of Total Income</div>
+            <div class="appearich-stat"><div class="appearich-stat-label">Calculated Tithe</div><div class="appearich-stat-value">${appearichMoney(t.tithe)}</div></div>
+            <div class="history-period-tabs" style="margin-top:10px">
+              <button class="history-period-tab active" onclick="renderBudgetTitheReview('daily')">DAILY</button>
+              <button class="history-period-tab" onclick="renderBudgetTitheReview('monthly')">MONTHLY</button>
+            </div>
+            <div id="budgetTitheReview"></div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Expenses <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="accordion-content">
+            <button class="sales-save-btn" onclick="openBudgetAmountModal('expense')">Add Expense Amount</button>
+            <div id="budgetExpenseReview" style="margin-top:10px"></div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Investment <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="accordion-content">
+            <button class="sales-save-btn" onclick="openBudgetAmountModal('investment')">Add Investment Amount</button>
+            <div id="budgetInvestmentReview" style="margin-top:10px"></div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Appearich <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="accordion-content">
+            <button class="sales-save-btn" onclick="openBudgetAmountModal('capital')">Add Appearich Amount</button>
+            <div id="budgetCapitalReview" style="margin-top:10px"></div>
+          </div>
+        </div>`;
       document.getElementById('appearichBudgetModal').classList.add('active');
+      renderBudgetReviews();
+    }
+
+    function renderBudgetReviews(){
+      const period='monthly';
+      const byMonth=(arr)=>arr.filter(x=>x.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+      const exp=byMonth(expenses||[]).slice(0,12);
+      const inv=byMonth((appearichData.investments||[]).filter(x=>x.kind!=='profit'&&x.kind!=='return')).slice(0,12);
+      const cap=byMonth(appearichData.capital||[]).slice(0,12);
+      const er=document.getElementById('budgetExpenseReview'),ir=document.getElementById('budgetInvestmentReview'),cr=document.getElementById('budgetCapitalReview');
+      if(er) er.innerHTML=`<div class="expense-meta">Recent records</div>${exp.map(x=>`<div class="expense-meta">${escapeHtml(x.date||'')} — ${appearichMoney(x.amount)} <button class="small-action" onclick="editExpense('${x.id}')">Edit</button> <button class="small-action delete" onclick="deleteExpense('${x.id}')">Delete</button></div>`).join('')||'<div class="expense-meta">No expense records.</div>'}`;
+      if(ir) ir.innerHTML=`<div class="expense-meta">Recent records</div>${inv.map(x=>`<div class="expense-meta">${escapeHtml(x.date||'')} — ${appearichMoney(x.amount)}</div>`).join('')||'<div class="expense-meta">No investment records.</div>'}`;
+      if(cr) cr.innerHTML=`<div class="expense-meta">Recent records</div>${cap.map(x=>`<div class="expense-meta">${escapeHtml(x.date||'')} — ${appearichMoney(x.amount)}</div>`).join('')||'<div class="expense-meta">No Appearich records.</div>'}`;
+    }
+
+    function renderBudgetTitheReview(mode){
+      const arr={};
+      const sales=(activeOrders||[]).filter(x=>apDateAllowed(x.date,'sales'));
+      sales.forEach(x=>{const d=String(x.date||''); const k=mode==='monthly'?d.slice(0,7):d; arr[k]=(arr[k]||0)+Number(x.total||0)*.10;});
+      (appearichData.income||[]).forEach(x=>{const d=String(x.date||''); const k=mode==='monthly'?d.slice(0,7):d; arr[k]=(arr[k]||0)+Number(x.amount||0)*.10;});
+      const el=document.getElementById('budgetTitheReview'); if(el) el.innerHTML=Object.entries(arr).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,v])=>`<div class="expense-meta">${d} — ${appearichMoney(v)}</div>`).join('')||'<div class="expense-meta">No tithe records.</div>';
+    }
+
+    function openBudgetAmountModal(type){
+      let id='budgetAmountModal';
+      let modal=document.getElementById(id);
+      if(!modal){
+        modal=document.createElement('div'); modal.id=id; modal.className='modal-overlay';
+        modal.innerHTML=`<div class="sheet-content appearich-full-screen"><div class="sheet-close" onclick="closeSheet('${id}')">×</div><div class="modal-sticky-header"><div class="sheet-title" id="budgetAmountTitle">Add Amount</div></div><div class="form-group"><label>Amount (TZS)</label><input id="budgetAmountValue" class="number-control" type="number" min="0"></div><div class="form-group"><label>Date</label><input id="budgetAmountDate" class="date-control" type="date"></div><input type="hidden" id="budgetAmountType"><input type="hidden" id="budgetAmountId"><button class="sales-save-btn" onclick="saveBudgetAmount()">Save</button></div>`;
+        document.body.appendChild(modal);
+      }
+      document.getElementById('budgetAmountType').value=type;
+      document.getElementById('budgetAmountId').value='';
+      document.getElementById('budgetAmountTitle').textContent=type==='expense'?'Add Expense Amount':type==='investment'?'Add Investment Amount':'Add Appearich Amount';
+      document.getElementById('budgetAmountValue').value='';
+      document.getElementById('budgetAmountDate').value=appearichDate();
+      modal.classList.add('active');
+    }
+
+    async function saveBudgetAmount(){
+      const type=document.getElementById('budgetAmountType').value, amount=Number(document.getElementById('budgetAmountValue').value||0), date=document.getElementById('budgetAmountDate').value;
+      if(amount<=0||!date)return alert('Enter an amount and date.');
+      try{
+        if(type==='expense'){
+          const payload={user_id:currentUser.id,name:'Budget Expense',date,amount,category:'Business Operations',notes:''};
+          const {error}=await supabaseClient.from('expenses').insert(payload); if(error)throw error; await syncExpensesFromSupabase();
+        } else if(type==='investment'){
+          appearichData.investments.unshift({id:'budget-inv-'+Date.now(),name:'Budget Investment',amount,date,kind:'investment'}); await saveAppearichData();
+        } else {
+          appearichData.capital.unshift({id:'budget-cap-'+Date.now(),name:'Appearich',amount,date,category:'Appearich'}); await saveAppearichData();
+        }
+        closeSheet('budgetAmountModal'); openBudgetModal();
+      }catch(e){alert('Could not save: '+e.message)}
     }
 
     function openAccountsModal(){
-      const sums={MPESA:0,CRDB:0,'LIPA NAMBA':0,SELCOM:0};
+      const sums={MPESA:0,CRDB:0,'LIPA NAMBA':0,SELCOM:0,CASH:0};
       (activeOrders||[]).forEach(s=>{if(sums[s.paymentMethod]!==undefined)sums[s.paymentMethod]+=Number(s.total||0)});
       (appearichData.income||[]).forEach(r=>{if(sums[r.payment]!==undefined)sums[r.payment]+=Number(r.amount||0)});
       (appearichData.debt||[]).forEach(r=>{if(sums[r.payment]!==undefined)sums[r.payment]+=Number(r.amount||0)});
@@ -6544,7 +6628,7 @@ function updateLoyaltyUI() {
     const _originalResetNewSalePaymentMethod=resetNewSalePaymentMethod;
     resetNewSalePaymentMethod=function(){_originalResetNewSalePaymentMethod();selectedSalePayment='';document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(x=>x.classList.remove('active'));};
     const _originalSelectSalePayment=selectSalePayment;
-    selectSalePayment=function(type){if(!APPEARICH_PAYMENT_METHODS.includes(type))return alert('Choose MPESA, CRDB, LIPA NAMBA or SELCOM.');_originalSelectSalePayment(type)};
+    selectSalePayment=function(type){if(!APPEARICH_PAYMENT_METHODS.includes(type))return alert('Choose MPESA, CRDB, LIPA NAMBA, SELCOM or CASH.');_originalSelectSalePayment(type)};
 
     // Load APPEARICH data whenever the existing authenticated data load completes.
     const _originalLoadCurrentUserState=loadCurrentUserState;
@@ -6650,6 +6734,125 @@ function updateLoyaltyUI() {
         appearichData.importStarts[category]=start;appearichData.importedDocuments.unshift({id:'doc-'+Date.now(),name:file.name,category,startDate:start,records:valid.length,importedAt:new Date().toISOString()});await saveAppearichData();closeSheet('appearichImportModal');alert(`${valid.length} record(s) imported into ${category}. APPEARICH will count this category from ${start}.`);
       }catch(e){alert('Import failed: '+e.message)}
     }
+
+
+    function openInvestmentDashboard(){
+      let modal=document.getElementById('investmentDashboardModal');
+      if(!modal){
+        modal=document.createElement('div');modal.id='investmentDashboardModal';modal.className='modal-overlay';
+        modal.innerHTML=`<div class="sheet-content appearich-full-screen"><div class="sheet-close" onclick="closeSheet('investmentDashboardModal')">×</div><div class="modal-sticky-header"><div class="sheet-title">Investment</div></div><div id="investmentDashboardContent"></div></div>`;
+        document.body.appendChild(modal);
+      }
+      renderInvestmentDashboard(); modal.classList.add('active');
+    }
+    function renderInvestmentDashboard(){
+      const inv=(appearichData.investments||[]).filter(x=>x.kind==='investment'||!x.kind);
+      const returns=(appearichData.investments||[]).filter(x=>x.kind==='profit'||x.kind==='return');
+      const withdrawals=appearichData.investmentWithdrawals||[];
+      const invested=inv.reduce((a,x)=>a+Number(x.amount||0),0);
+      const totalReturn=returns.reduce((a,x)=>a+Number(x.amount||0),0);
+      const withdrawn=withdrawals.reduce((a,x)=>a+Number(x.amount||0),0);
+      const remaining=invested+totalReturn-withdrawn;
+      document.getElementById('investmentDashboardContent').innerHTML=`
+        <div class="appearich-overview-grid">
+          <div class="appearich-stat"><div class="appearich-stat-label">TOTAL INVESTED</div><div class="appearich-stat-value">${appearichMoney(invested)}</div></div>
+          <div class="appearich-stat"><div class="appearich-stat-label">TOTAL RETURN</div><div class="appearich-stat-value">${appearichMoney(totalReturn)}</div></div>
+          <div class="appearich-stat"><div class="appearich-stat-label">TOTAL WITHDRAWN</div><div class="appearich-stat-value">${appearichMoney(withdrawn)}</div></div>
+          <div class="appearich-stat"><div class="appearich-stat-label">AMOUNT REMAINING</div><div class="appearich-stat-value">${appearichMoney(remaining)}</div></div>
+        </div>
+        <div class="appearich-screen-grid">
+          <button class="appearich-feature-card" onclick="openInvestmentEntry('investment')"><i class="fa-solid fa-plus"></i><strong>Add Investment</strong><span>Amount Invested + Date</span></button>
+          <button class="appearich-feature-card" onclick="openInvestmentEntry('return')"><i class="fa-solid fa-arrow-trend-up"></i><strong>Add Return</strong><span>Record an investment return</span></button>
+          <button class="appearich-feature-card" onclick="openInvestmentEntry('withdrawal')"><i class="fa-solid fa-arrow-up-from-bracket"></i><strong>Withdraw Amount</strong><span>Reduce amount remaining</span></button>
+        </div>
+        <div class="sales-entry-card" style="margin-top:12px"><h3>Investment History</h3>
+        ${[...inv.map(x=>({...x,_label:'Invested'})),...returns.map(x=>({...x,_label:'Return'})),...withdrawals.map(x=>({...x,_label:'Withdrawn'}))].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>`<div class="expense-meta">${x.date||''} — ${x._label}: <strong>${appearichMoney(x.amount)}</strong> <button class="small-action" onclick="editInvestmentEntry('${x.id}','${x._label}')">Edit</button> <button class="small-action delete" onclick="deleteInvestmentEntry('${x.id}','${x._label}')">Delete</button></div>`).join('')||'<div class="expense-meta">No investment records.</div>'}
+        </div>`;
+    }
+    function openInvestmentEntry(kind,id=''){
+      let modal=document.getElementById('investmentEntryModal');
+      if(!modal){
+        modal=document.createElement('div');modal.id='investmentEntryModal';modal.className='modal-overlay';
+        modal.innerHTML=`<div class="sheet-content appearich-full-screen"><div class="sheet-close" onclick="closeSheet('investmentEntryModal')">×</div><div class="modal-sticky-header"><div class="sheet-title" id="investmentEntryTitle">Investment</div></div><input type="hidden" id="investmentEntryKind"><input type="hidden" id="investmentEntryId"><div class="form-group"><label>Amount (TZS)</label><input id="investmentEntryAmount" class="number-control" type="number" min="0"></div><div class="form-group"><label>Date</label><input id="investmentEntryDate" class="date-control" type="date"></div><button class="sales-save-btn" onclick="saveInvestmentEntry()">Save</button></div>`;
+        document.body.appendChild(modal);
+      }
+      document.getElementById('investmentEntryKind').value=kind;document.getElementById('investmentEntryId').value=id;
+      document.getElementById('investmentEntryTitle').textContent=kind==='investment'?'Add Investment':kind==='return'?'Add Return':'Withdraw Amount';
+      document.getElementById('investmentEntryAmount').value='';document.getElementById('investmentEntryDate').value=appearichDate();
+      modal.classList.add('active');
+    }
+    async function saveInvestmentEntry(){
+      const kind=document.getElementById('investmentEntryKind').value,id=document.getElementById('investmentEntryId').value,amount=Number(document.getElementById('investmentEntryAmount').value||0),date=document.getElementById('investmentEntryDate').value;
+      if(amount<=0||!date)return alert('Enter an amount and date.');
+      if(kind==='withdrawal'){
+        const invested=(appearichData.investments||[]).filter(x=>x.kind==='investment'||!x.kind).reduce((a,x)=>a+Number(x.amount||0),0);
+        const returns=(appearichData.investments||[]).filter(x=>x.kind==='profit'||x.kind==='return').reduce((a,x)=>a+Number(x.amount||0),0);
+        const withdrawn=(appearichData.investmentWithdrawals||[]).reduce((a,x)=>a+Number(x.amount||0),0);
+        if(amount>invested+returns-withdrawn)return alert('Withdrawal cannot be greater than the amount remaining.');
+        if(!Array.isArray(appearichData.investmentWithdrawals))appearichData.investmentWithdrawals=[];
+        appearichData.investmentWithdrawals.unshift({id:id||'wd-'+Date.now(),amount,date});
+      }else{
+        if(!Array.isArray(appearichData.investments))appearichData.investments=[];
+        const r={id:id||'inv-'+Date.now(),name:kind==='return'?'Investment Return':'Investment',amount,date,kind:kind==='return'?'profit':'investment'};
+        const i=appearichData.investments.findIndex(x=>x.id===r.id);if(i>=0)appearichData.investments[i]=r;else appearichData.investments.unshift(r);
+      }
+      await saveAppearichData();closeSheet('investmentEntryModal');renderInvestmentDashboard();
+    }
+    function editInvestmentEntry(id,label){
+      if(label==='Withdrawn') return openInvestmentEntry('withdrawal',id);
+      return openInvestmentEntry(label==='Return'?'return':'investment',id);
+    }
+    async function deleteInvestmentEntry(id,label){
+      if(label==='Withdrawn')appearichData.investmentWithdrawals=(appearichData.investmentWithdrawals||[]).filter(x=>x.id!==id);
+      else appearichData.investments=(appearichData.investments||[]).filter(x=>x.id!==id);
+      await saveAppearichData();renderInvestmentDashboard();
+    }
+
+
+    async function savePerfumeCardImage(input){
+      const file=input?.files?.[0];if(!file)return;
+      const card=appearichData.cards.find(x=>x.id==='perfumes');if(!card)return;
+      const reader=new FileReader();reader.onload=async e=>{card.image=e.target.result;await saveAppearichData();renderAppearichHome();};reader.readAsDataURL(file);
+    }
+    async function removePerfumeCardImage(){
+      const card=appearichData.cards.find(x=>x.id==='perfumes');if(!card)return;
+      card.image='/images/home-hero.jpg';await saveAppearichData();renderAppearichHome();openAppearichPerfumesScreen();
+    }
+
+    // Correct payment button mapping and enforce no preselection for every new sale.
+    const _apSelectSalePayment=selectSalePayment;
+    selectSalePayment=function(type){
+      if(!APPEARICH_PAYMENT_METHODS.includes(type)) return alert('Choose MPESA, CRDB, LIPA NAMBA, SELCOM or CASH.');
+      selectedSalePayment=type;
+      document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(x=>x.classList.remove('active'));
+      const ids={MPESA:'saleMpesaBtn',CRDB:'saleCrdbBtn','LIPA NAMBA':'saleLipaBtn',SELCOM:'saleSelcomBtn',CASH:'saleCashBtn'};
+      document.getElementById(ids[type])?.classList.add('active');
+    };
+
+    // Proper parent/child navigation for the APPEARICH full-screen flow.
+    let appearichScreenStack=[];
+    function apShowModal(id,parentId=null){
+      if(parentId) appearichScreenStack.push(parentId);
+      document.querySelectorAll('.modal-overlay.active').forEach(x=>{if(x.id!==id)x.classList.remove('active')});
+      document.getElementById(id)?.classList.add('active');
+    }
+    function apCloseModal(id,parentId=null){
+      document.getElementById(id)?.classList.remove('active');
+      const parent=parentId||appearichScreenStack.pop();
+      if(parent)document.getElementById(parent)?.classList.add('active');
+    }
+    const _apOpenBudgetModal=openBudgetModal;
+    openBudgetModal=function(){apShowModal('appearichBudgetModal','appearichHomeParent');_apOpenBudgetModal();};
+    const _apOpenAppearichMain=openAppearichMainScreen;
+    openAppearichMainScreen=function(){apShowModal('appearichMainModal','appearichHomeParent');_apOpenAppearichMain();};
+    const _apOpenPerfumes=openAppearichPerfumesScreen;
+    openAppearichPerfumesScreen=function(){apShowModal('appearichPerfumesModal','appearichMainModal');_apOpenPerfumes();};
+    const _apOpenOverview=openAppearichOverview;
+    openAppearichOverview=function(){apShowModal('appearichOverviewModal','appearichHomeParent');_apOpenOverview();};
+
+    // Make all new full-screen screens behave as screens rather than bottom sheets.
+    document.querySelectorAll('.appearich-full-screen').forEach(el=>{el.style.height='100vh';el.style.maxHeight='100vh';el.style.borderRadius='0';});
+
 
     // Initialize the APPEARICH home without changing the existing screen framework.
     document.addEventListener('DOMContentLoaded',()=>{appearichEnsureDefaults();renderAppearichHome();});
