@@ -8,7 +8,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Glamo Scents - Perfume Sales Tracking</title>
+  <title>Appearich - Perfume Sales Tracking</title>
 
   
 
@@ -24,13 +24,13 @@
 
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-  <meta name="apple-mobile-web-app-title" content="Glamo Scents">
+  <meta name="apple-mobile-web-app-title" content="Appearich">
 
-  <link rel="apple-touch-icon" href="/images/splash-logo.png">
+  <link rel="apple-touch-icon" href="/images/appearich-logo.png">
 
-  <link rel="icon" type="image/png" sizes="192x192" href="/images/splash-logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/appearich-logo.png">
 
-  <link rel="icon" type="image/png" sizes="512x512" href="/images/splash-logo.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/appearich-logo.png">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -1907,20 +1907,17 @@
 .history-note{font-size:.68rem;color:var(--text-sub);margin-top:6px;line-height:1.35}
 
   </style>
-
     .home-media-controls{display:flex;justify-content:flex-end;margin:-12px 0 18px;}
-
     .home-media-controls .reorder-btn{font-size:.7rem;padding:7px 12px;}
 
 </head>
-
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <body>
 
   <div id="splash-screen">
 
-    <img src="/images/appearich-logo.png" alt="Glamo Scents Splash Logo" class="splash-logo">
+    <img src="/images/appearich-logo.png" alt="Appearich Splash Logo" class="splash-logo">
 
   </div>
 
@@ -1938,7 +1935,7 @@
 
       <div id="authTitle" class="auth-title">Welcome Back</div>
 
-      <div id="authSub" class="auth-sub">Sign in to your Glamo Scents account</div>
+      <div id="authSub" class="auth-sub">Sign in to your Appearich account</div>
 
       
 
@@ -2000,7 +1997,7 @@
 
       <div class="auth-title">Reset Password</div>
 
-      <div class="auth-sub">Enter a new password for your Glamo Scents account</div>
+      <div class="auth-sub">Enter a new password for your Appearich account</div>
 
       <div class="form-group">
 
@@ -2040,9 +2037,9 @@
 
       <div class="brand-logo-wrap">
 
-        <img src="/images/splash-logo.png" alt="Header Logo" class="brand-logo-img">
+        <img src="/images/appearich-logo.png" alt="Header Logo" class="brand-logo-img">
 
-        <div class="brand-name">Glamo Scents</div>
+        <div class="brand-name">Appearich</div>
 
       </div>
 
@@ -2074,7 +2071,7 @@
 
       <div class="hero-greeting" id="heroGreeting">Welcome!</div>
 
-      <div class="hero-tagline">Glamo Scents — Track Every Sale. Grow Every Scent.</div>
+      <div class="hero-tagline">Appearich — Track Every Sale. Grow Every Scent.</div>
 
     </div>
 
@@ -2400,6 +2397,7 @@
 
           <div id="saleMobileBox" style="display:contents">
 
+
           <div class="payment-main-grid" style="margin-top:8px;">
 
             <button id="saleCrdbBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CRDB')">CRDB</button>
@@ -2431,7 +2429,6 @@
       </button>
 
       <button type="button" id="saleCancelBtn" class="reorder-btn" style="width:100%;margin-top:8px;display:none;" onclick="cancelSaleEdit()">Cancel Edit</button>
-
     <button type="button" id="importSalesBtn" class="sales-save-btn" style="margin-top:10px;background:transparent;color:var(--accent-gold);border:1px solid var(--accent-gold);" onclick="openSalesImport()"><i class="fa-solid fa-file-import"></i> IMPORT SALES</button>
 
     </div>
@@ -2484,7 +2481,7 @@
 
       </div>
 
-      <h1 class="ai-title">Glamo Scents <br><span>AI Guide</span></h1>
+      <h1 class="ai-title">Appearich <br><span>AI Guide</span></h1>
 
       <p class="ai-sub">Tap anywhere on the teaser card above or below to test the matrix preparation status.</p>
 
@@ -2622,7 +2619,7 @@
 
     </div>
 
-    <a href="https://wa.me/255764519027?text=Hello%20Glamo Scents%20Help%20Center!%20I%20need%20assistance." target="_blank" class="whatsapp-support-btn">
+    <a href="https://wa.me/255764519027?text=Hello%20Appearich%20Help%20Center!%20I%20need%20assistance." target="_blank" class="whatsapp-support-btn">
 
       <i class="fa-brands fa-whatsapp" style="font-size:1.3rem;"></i> WhatsApp Help Center
 
@@ -3532,7 +3529,7 @@ let historyMode = 'daily';
 
         .subscribe((status) => {
 
-          if (status === 'SUBSCRIBED') console.log('Glamo Scents realtime synchronization active.');
+          if (status === 'SUBSCRIBED') console.log('Appearich realtime synchronization active.');
 
           if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.error('Realtime subscription error:', status);
 
@@ -3644,7 +3641,7 @@ let historyMode = 'daily';
 
       document.getElementById('authTitle').innerText = 'Welcome Back';
 
-      document.getElementById('authSub').innerText = 'Sign in to your Glamo Scents account';
+      document.getElementById('authSub').innerText = 'Sign in to your Appearich account';
 
       document.getElementById('authSubmitBtn').innerText = 'Sign In';
 
@@ -3670,7 +3667,7 @@ let historyMode = 'daily';
 
       document.getElementById('authTitle').innerText = isRegisterMode ? 'Create Account' : 'Welcome Back';
 
-      document.getElementById('authSub').innerText = isRegisterMode ? 'Sign up to start using Glamo Scents' : 'Sign in to your Glamo Scents account';
+      document.getElementById('authSub').innerText = isRegisterMode ? 'Sign up to start using Appearich' : 'Sign in to your Appearich account';
 
       document.getElementById('authSubmitBtn').innerText = isRegisterMode ? 'Register' : 'Sign In';
 
@@ -3727,6 +3724,7 @@ let historyMode = 'daily';
         alert('Registration successful!');
 
       } else {
+
 
         const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
 
@@ -3967,9 +3965,7 @@ let historyMode = 'daily';
         else if (method.includes('mpesa') || method.includes('m-pesa')) totals.MPESA += amount;
 
         else if (method.includes('crdb')) totals.CRDB += amount;
-
         else if (method.includes('halopesa') || method.includes('halo pesa')) totals.Halopesa += amount;
-
         else if (method.includes('mixx') || method.includes('yas')) totals['MIXX by Yas'] += amount;
 
       });
@@ -4091,9 +4087,7 @@ let historyMode = 'daily';
           <td>${paymentDisplay(paymentSummary.MPESA)}</td>
 
           <td>${paymentDisplay(paymentSummary.CRDB)}</td>
-
           <td>${paymentDisplay(paymentSummary.Halopesa)}</td>
-
           <td>${paymentDisplay(paymentSummary['MIXX by Yas'])}</td>
 
         </tr></tbody></table>`;
@@ -4330,7 +4324,7 @@ let historyMode = 'daily';
 
       const doc=new window.jspdf.jsPDF();
 
-      doc.setFontSize(18); doc.text('GLAMO SCENTS',14,18);
+      doc.setFontSize(18); doc.text('APPEARICH',14,18);
 
       doc.setFontSize(12); doc.text('SALES & EXPENSES RECONCILIATION REPORT',14,27);
 
@@ -4353,9 +4347,7 @@ let historyMode = 'daily';
         paymentDisplay(paymentSummary.MPESA),
 
         paymentDisplay(paymentSummary.CRDB),
-
         paymentDisplay(paymentSummary.Halopesa),
-
         paymentDisplay(paymentSummary['MIXX by Yas'])
 
       ]]);
@@ -4461,12 +4453,11 @@ let historyMode = 'daily';
       selectedSalePayment = type;
 
       document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(x => x.classList.remove('active'));
-
       const btnMap = { Cash:'saleCashBtn', MPESA:'saleMpesaBtn', CRDB:'saleCrdbBtn', Halopesa:'saleHalopesaBtn', 'MIXX by Yas':'saleMixxBtn' };
-
       const btn = document.getElementById(btnMap[type]);
-
       if (btn) btn.classList.add('active');
+
+
 
     }
 
@@ -4519,6 +4510,9 @@ const quantity = Number(document.getElementById('saleQuantity').value || 0);
       }
 
       const finalPaymentMethod = selectedSalePayment;
+
+
+
 
       const totalCalculated = quantity * price;
 
@@ -4623,18 +4617,21 @@ quantity: quantity,
       calculateCurrentTotal();
 
       const normalizedPayment = String(sale.paymentMethod || '').trim().toLowerCase();
-
       if (normalizedPayment.includes('crdb')) selectSalePayment('CRDB');
-
       else if (normalizedPayment.includes('mpesa') || normalizedPayment.includes('m-pesa')) selectSalePayment('MPESA');
-
       else if (normalizedPayment.includes('halopesa') || normalizedPayment.includes('halo pesa')) selectSalePayment('Halopesa');
-
       else if (normalizedPayment.includes('mixx') || normalizedPayment.includes('yas')) selectSalePayment('MIXX by Yas');
-
       else if (normalizedPayment === 'cash' || normalizedPayment.includes('cash')) selectSalePayment('Cash');
-
       else resetNewSalePaymentMethod();
+
+
+
+
+
+
+
+
+
 
       switchTab('screen-perfumes');
 
@@ -6361,861 +6358,476 @@ function updateLoyaltyUI() {
   </script>
 
 </body>
-
 <script>
-
   /* ==================== PERSISTENT HOME MEDIA + IMPORTED SALES EXTENSION ==================== */
-
   (() => {
-
     const DB_NAME = 'appearich-app-persistent-v1';
-
     const DB_VERSION = 1;
-
     const ASSET_STORE = 'assets';
-
     const IMPORT_STORE = 'import_batches';
 
     let extDBPromise = null;
 
     function extUserKey() {
-
       return currentUser?.id || 'anonymous';
-
     }
 
     function openExtDB() {
-
       if (extDBPromise) return extDBPromise;
-
       extDBPromise = new Promise((resolve, reject) => {
-
         const req = indexedDB.open(DB_NAME, DB_VERSION);
-
         req.onupgradeneeded = () => {
-
           const db = req.result;
-
           if (!db.objectStoreNames.contains(ASSET_STORE)) db.createObjectStore(ASSET_STORE, { keyPath: 'key' });
-
           if (!db.objectStoreNames.contains(IMPORT_STORE)) db.createObjectStore(IMPORT_STORE, { keyPath: 'id' });
-
         };
-
         req.onsuccess = () => resolve(req.result);
-
         req.onerror = () => reject(req.error);
-
       });
-
       return extDBPromise;
-
     }
 
     async function extPut(storeName, value) {
-
       const db = await openExtDB();
-
       return new Promise((resolve, reject) => {
-
         const tx = db.transaction(storeName, 'readwrite');
-
         tx.objectStore(storeName).put(value);
-
         tx.oncomplete = () => resolve();
-
         tx.onerror = () => reject(tx.error);
-
       });
-
     }
 
     async function extGet(storeName, key) {
-
       const db = await openExtDB();
-
       return new Promise((resolve, reject) => {
-
         const tx = db.transaction(storeName, 'readonly');
-
         const req = tx.objectStore(storeName).get(key);
-
         req.onsuccess = () => resolve(req.result);
-
         req.onerror = () => reject(req.error);
-
       });
-
     }
 
     async function extGetAll(storeName) {
-
       const db = await openExtDB();
-
       return new Promise((resolve, reject) => {
-
         const tx = db.transaction(storeName, 'readonly');
-
         const req = tx.objectStore(storeName).getAll();
-
         req.onsuccess = () => resolve(req.result || []);
-
         req.onerror = () => reject(req.error);
-
       });
-
     }
 
     async function extDelete(storeName, key) {
-
       const db = await openExtDB();
-
       return new Promise((resolve, reject) => {
-
         const tx = db.transaction(storeName, 'readwrite');
-
         tx.objectStore(storeName).delete(key);
-
         tx.oncomplete = () => resolve();
-
         tx.onerror = () => reject(tx.error);
-
       });
-
     }
 
     function fileToDataUrl(file) {
-
       return new Promise((resolve, reject) => {
-
         const r = new FileReader();
-
         r.onload = () => resolve(r.result);
-
         r.onerror = () => reject(r.error);
-
         r.readAsDataURL(file);
-
       });
-
     }
 
     async function fetchAsDataUrl(url) {
-
       const response = await fetch(url, { cache: 'no-store' });
-
       if (!response.ok) throw new Error(`Could not load ${url}`);
-
       return fileToDataUrl(await response.blob());
-
     }
 
     function assetKey(name) {
-
       return `${extUserKey()}:${name}`;
-
     }
 
     async function saveAsset(name, dataUrl) {
-
       await extPut(ASSET_STORE, {
-
         key: assetKey(name),
-
         user_id: extUserKey(),
-
         name,
-
         dataUrl,
-
         updated_at: new Date().toISOString()
-
       });
-
     }
 
     async function getAsset(name) {
-
       return extGet(ASSET_STORE, assetKey(name));
-
     }
 
     async function ensureDefaultAsset(name, defaultUrl) {
-
       const existing = await getAsset(name);
-
       if (existing?.dataUrl) return existing.dataUrl;
-
       try {
-
         const dataUrl = await fetchAsDataUrl(defaultUrl);
-
         await saveAsset(name, dataUrl);
-
         return dataUrl;
-
       } catch (e) {
-
         console.warn('Default asset could not be persisted:', name, e);
-
         return null;
-
       }
-
     }
 
     async function hydrateHomeMedia() {
-
       if (!currentUser) return;
-
       try {
-
         const hero = await ensureDefaultAsset('hero', '/images/home-hero.jpg');
-
         const card1 = await ensureDefaultAsset('card1', '/images/glamo1.jpg');
-
         const card2 = await ensureDefaultAsset('card2', '/images/glamo2.jpg');
 
         const heroEl = document.querySelector('.hero-banner');
-
         if (heroEl && hero) {
-
           heroEl.style.backgroundImage =
-
             `linear-gradient(135deg, rgba(212,175,55,.3) 0%, rgba(0,0,0,.7) 100%), url("${hero}")`;
-
         }
 
         const cards = document.querySelectorAll('.offer-card-bg');
-
         if (cards[0] && card1) cards[0].style.backgroundImage = `url("${card1}")`;
-
         if (cards[1] && card2) cards[1].style.backgroundImage = `url("${card2}")`;
-
       } catch (e) {
-
         console.error('Home media persistence error:', e);
-
       }
-
     }
 
     window.openHomeMediaManager = () => {
-
       document.getElementById('homeMediaModal')?.classList.add('active');
-
     };
 
     window.closeHomeMediaManager = () => {
-
       document.getElementById('homeMediaModal')?.classList.remove('active');
-
     };
 
     window.saveHomeImageFromInput = async (name, input) => {
-
       const file = input?.files?.[0];
-
       if (!file || !currentUser) return;
-
       try {
-
         const dataUrl = await fileToDataUrl(file);
-
         await saveAsset(name, dataUrl);
-
         await hydrateHomeMedia();
-
         const msg = document.getElementById('homeMediaMessage');
-
         if (msg) msg.textContent = 'Image saved successfully.';
-
       } catch (e) {
-
         alert('Could not save image: ' + (e.message || e));
-
       }
-
     };
 
     function parseNumber(v) {
-
       if (typeof v === 'number') return v;
-
       return Number(String(v ?? '').replace(/[,\sTZS/=]/gi, '').trim()) || 0;
-
     }
 
     function normalizeKey(v) {
-
       return String(v ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
-
     }
 
     function findColumn(headers, candidates) {
-
       const normalized = headers.map(normalizeKey);
-
       for (const candidate of candidates) {
-
         const idx = normalized.indexOf(normalizeKey(candidate));
-
         if (idx >= 0) return headers[idx];
-
       }
-
       for (let i = 0; i < normalized.length; i++) {
-
         if (candidates.some(c => normalized[i].includes(normalizeKey(c)))) return headers[i];
-
       }
-
       return null;
-
     }
 
     function normalizeDate(v) {
-
       if (!v) return '';
-
       if (v instanceof Date && !isNaN(v)) return v.toISOString().slice(0,10);
-
       const s = String(v).trim();
-
       if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-
       const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-
       if (m) return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
-
       const d = new Date(s);
-
       return isNaN(d) ? '' : d.toISOString().slice(0,10);
-
     }
 
     function rowsFromCSV(text) {
-
       const lines = text.split(/\r?\n/).filter(x => x.trim());
-
       if (!lines.length) return [];
-
       const parseLine = line => {
-
         const out = [];
-
         let cur = '', quoted = false;
-
         for (let i=0;i<line.length;i++) {
-
           const c=line[i];
-
           if (c === '"') {
-
             if (quoted && line[i+1] === '"') { cur += '"'; i++; }
-
             else quoted = !quoted;
-
           } else if (c === ',' && !quoted) { out.push(cur.trim()); cur=''; }
-
           else cur += c;
-
         }
-
         out.push(cur.trim());
-
         return out;
-
       };
-
       const headers = parseLine(lines[0]);
-
       return lines.slice(1).map(line => {
-
         const vals=parseLine(line), obj={};
-
         headers.forEach((h,i)=>obj[h]=vals[i] ?? '');
-
         return obj;
-
       });
-
     }
 
     async function parseImportFile(file) {
-
       const name = file.name.toLowerCase();
-
       if (name.endsWith('.csv') || name.endsWith('.txt')) {
-
         return rowsFromCSV(await file.text());
-
       }
-
       if (name.endsWith('.json')) {
-
         const data = JSON.parse(await file.text());
-
         return Array.isArray(data) ? data : (Array.isArray(data.sales) ? data.sales : []);
-
       }
-
       if (typeof XLSX === 'undefined') throw new Error('Spreadsheet reader is not available.');
-
       const buffer = await file.arrayBuffer();
-
       const wb = XLSX.read(buffer, { type:'array', cellDates:true });
-
       const first = wb.Sheets[wb.SheetNames[0]];
-
       return XLSX.utils.sheet_to_json(first, { defval:'' });
-
     }
 
     function mapImportedRows(rows) {
-
       if (!rows.length) throw new Error('The selected file contains no sales rows.');
-
       const headers = Object.keys(rows[0]);
-
       const buyingCol = findColumn(headers, ['Buying Price','BuyingPrice','Cost Price','Cost','Purchase Price','PurchasePrice']);
-
       const sellingCol = findColumn(headers, ['Selling Price','SellingPrice','Sale Price','SalePrice','Price']);
-
       const dateCol = findColumn(headers, ['Sale Date','Date','Transaction Date','TransactionDate']);
-
       const perfumeCol = findColumn(headers, ['Perfume Name','Perfume','Product','Product Name','Name']);
-
       const qtyCol = findColumn(headers, ['Quantity','Qty','Units']);
-
       const mlsCol = findColumn(headers, ['MLS','ML','Size']);
-
       const paymentCol = findColumn(headers, ['Payment Method','Payment','Method']);
 
       if (!buyingCol || !sellingCol) {
-
         throw new Error('The file must contain Buying Price and Selling Price columns.');
-
       }
 
       return rows.map((row, index) => {
-
         const buying = parseNumber(row[buyingCol]);
-
         const selling = parseNumber(row[sellingCol]);
-
         const profit = selling - buying;
-
         if (profit < 0) console.warn('Imported negative profit at row', index + 2);
-
         return {
-
           id: crypto.randomUUID ? crypto.randomUUID() : `imp-${Date.now()}-${index}`,
-
           perfumeName: String(row[perfumeCol] ?? 'Imported Sale').trim() || 'Imported Sale',
-
           mls: String(row[mlsCol] ?? '').trim(),
-
           quantity: Math.max(1, parseNumber(row[qtyCol]) || 1),
-
           buyingPrice: buying,
-
           sellingPrice: selling,
-
           price: selling,
-
           total: profit,
-
           paymentMethod: String(row[paymentCol] ?? 'Imported').trim() || 'Imported',
-
           date: normalizeDate(row[dateCol]) || todayISO()
-
         };
-
       });
-
     }
 
     window.openSalesImport = () => {
-
       const modal = document.getElementById('salesImportModal');
-
       if (modal) modal.classList.add('active');
-
       const start = document.getElementById('importStartDate');
-
       if (start && !start.value) start.value = todayISO();
-
       const msg = document.getElementById('salesImportMessage');
-
       if (msg) msg.textContent = '';
-
     };
 
     window.closeSalesImport = () => {
-
       document.getElementById('salesImportModal')?.classList.remove('active');
-
     };
 
     async function rebuildImportedSalesView() {
-
       if (!currentUser) return;
-
       const batches = (await extGetAll(IMPORT_STORE)).filter(b => b.user_id === extUserKey());
-
       const imported = [];
-
       batches.forEach(batch => {
-
         (batch.sales || []).forEach(s => {
-
           if ((s.date || '') >= (batch.startDate || '9999-12-31')) {
-
             imported.push({
-
               ...s,
-
               id: `imported:${batch.id}:${s.id}`,
-
               imported: true,
-
               importBatchId: batch.id,
-
               importStartDate: batch.startDate
-
             });
-
           }
-
         });
-
       });
-
       // Remove previous imported entries, then append only counted imported sales.
-
       activeOrders = activeOrders.filter(s => !s.imported).concat(imported)
-
         .sort((a,b) => String(b.date).localeCompare(String(a.date)));
-
       renderRecordedSales();
-
       renderBookings();
-
       renderSalesProgress();
-
       updateLoyaltyUI();
-
       if (typeof renderHistory === 'function') renderHistory();
-
     }
 
     async function rebuildImportedSalesOnly() {
-
       try { await rebuildImportedSalesView(); } catch(e) { console.error(e); }
-
     }
 
     window.processSalesImport = async () => {
-
       const file = document.getElementById('importSalesFile')?.files?.[0];
-
       const startDate = document.getElementById('importStartDate')?.value;
-
       const msg = document.getElementById('salesImportMessage');
-
       if (!file) { if(msg) msg.textContent='Please choose a sales document.'; return; }
-
       if (!startDate) { if(msg) msg.textContent='Please select the Start Date.'; return; }
 
       try {
-
         const rows = await parseImportFile(file);
-
         const sales = mapImportedRows(rows);
-
         const batch = {
-
           id: crypto.randomUUID ? crypto.randomUUID() : `batch-${Date.now()}`,
-
           user_id: extUserKey(),
-
           fileName: file.name,
-
           fileType: file.type || 'application/octet-stream',
-
           uploadedAt: new Date().toISOString(),
-
           relevantDate: sales.map(s=>s.date).filter(Boolean).sort()[0] || startDate,
-
           startDate,
-
           sales
-
         };
-
         await extPut(IMPORT_STORE, batch);
-
         await rebuildImportedSalesView();
-
         if (msg) msg.textContent = `${sales.length} sale(s) imported. Profit is counted from ${startDate}.`;
-
         document.getElementById('importSalesFile').value = '';
-
         document.getElementById('importStartDate').value = startDate;
-
         await renderImportDocuments();
-
       } catch(e) {
-
         console.error('Sales import failed:', e);
-
         if (msg) msg.textContent = 'Import failed: ' + (e.message || e);
-
       }
-
     };
 
     async function getUserImportBatches() {
-
       return (await extGetAll(IMPORT_STORE))
-
         .filter(b => b.user_id === extUserKey())
-
         .sort((a,b) => String(b.relevantDate).localeCompare(String(a.relevantDate)));
-
     }
 
     async function renderImportDocuments() {
-
       let host = document.getElementById('importDocumentsList');
-
       if (!host) return;
-
       const batches = await getUserImportBatches();
-
       if (!batches.length) {
-
         host.innerHTML = '<div class="history-empty">No imported sales documents.</div>';
-
         return;
-
       }
-
       host.innerHTML = batches.map(b => `
-
         <div class="sales-entry-card">
-
           <div style="display:flex;justify-content:space-between;gap:8px;font-weight:900;">
-
             <span>${escapeHtml(b.fileName)}</span>
-
             <span>${escapeHtml(b.relevantDate || '—')}</span>
-
           </div>
-
           <div class="history-note">Sales: ${b.sales.length} | Profit Start Date: <strong>${escapeHtml(b.startDate)}</strong></div>
-
           <div class="sale-actions">
-
             <button class="small-action" onclick="editImportedBatch('${b.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
-
             <button class="small-action delete" onclick="deleteImportedBatch('${b.id}')"><i class="fa-solid fa-trash"></i> Delete</button>
-
           </div>
-
         </div>
-
       `).join('');
-
     }
 
     window.editImportedBatch = async (id) => {
-
       const b = await extGet(IMPORT_STORE, id);
-
       if (!b) return;
-
       const newDate = prompt(`Profit Start Date for ${b.fileName}:`, b.startDate);
-
       if (!newDate) return;
-
       if (!/^\d{4}-\d{2}-\d{2}$/.test(newDate)) { alert('Please use a valid date.'); return; }
-
       b.startDate = newDate;
-
       await extPut(IMPORT_STORE, b);
-
       await rebuildImportedSalesView();
-
       await renderImportDocuments();
-
     };
 
     window.deleteImportedBatch = async (id) => {
-
       const b = await extGet(IMPORT_STORE, id);
-
       if (!b) return;
-
       if (!confirm(`Delete imported document "${b.fileName}" and its imported sales?`)) return;
-
       await extDelete(IMPORT_STORE, id);
-
       await rebuildImportedSalesView();
-
       await renderImportDocuments();
-
     };
 
     function ensureImportDocumentList() {
-
       const perfumes = document.getElementById('screen-perfumes');
-
       if (!perfumes || document.getElementById('importDocumentsCard')) return;
-
       const card = document.createElement('div');
-
       card.id = 'importDocumentsCard';
-
       card.className = 'progress-panel';
-
       card.innerHTML = '<h3>Imported Sales Documents</h3><div id="importDocumentsList"></div>';
-
       perfumes.appendChild(card);
-
       renderImportDocuments();
-
     }
 
     // Wrap the existing Supabase sales sync without replacing its normal behavior.
-
     if (typeof syncSalesFromSupabase === 'function') {
-
       const originalSyncSalesFromSupabase = syncSalesFromSupabase;
-
       syncSalesFromSupabase = async function(...args) {
-
         await originalSyncSalesFromSupabase.apply(this, args);
-
         await rebuildImportedSalesOnly();
-
         await renderImportDocuments();
-
       };
-
     }
 
     // Wrap login state loading so persistent per-user assets/imports hydrate after login.
-
     if (typeof loadCurrentUserState === 'function') {
-
       const originalLoadCurrentUserState = loadCurrentUserState;
-
       loadCurrentUserState = async function(...args) {
-
         const result = await originalLoadCurrentUserState.apply(this, args);
-
         await hydrateHomeMedia();
-
         await rebuildImportedSalesOnly();
-
         ensureImportDocumentList();
-
         return result;
-
       };
-
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
-
       try {
-
         ensureImportDocumentList();
-
         if (currentUser) {
-
           await hydrateHomeMedia();
-
           await rebuildImportedSalesOnly();
-
         }
-
       } catch(e) { console.warn('Persistent extension init:', e); }
-
     });
 
     // If the app switches to the Home screen after login, refresh the persisted images.
-
     const originalSwitchTab = window.switchTab;
-
     if (typeof originalSwitchTab === 'function') {
-
       window.switchTab = function(...args) {
-
         const result = originalSwitchTab.apply(this,args);
-
         setTimeout(() => {
-
           if (currentUser) hydrateHomeMedia();
-
           if (document.getElementById('screen-perfumes')?.classList.contains('active')) ensureImportDocumentList();
-
         }, 0);
-
         return result;
-
       };
-
     }
-
   })();
-
   </script>
-
   <!-- IMPORT SALES / HOME MEDIA EXTENSIONS -->
-
   <div id="salesImportModal" class="modal-overlay">
-
     <div class="sheet-content">
-
       <button class="sheet-close" onclick="closeSalesImport()"><i class="fa-solid fa-xmark"></i></button>
-
       <div class="modal-sticky-header"><div class="sheet-title">Import Sales</div></div>
-
       <div class="form-group"><label>Sales Document</label><input id="importSalesFile" type="file" accept=".xlsx,.xls,.csv,.txt,.json"></div>
-
       <div class="form-group"><label>Profit Start Date</label><input id="importStartDate" class="date-control" type="date"></div>
-
       <div class="history-note">Buying Price and Selling Price are required. Profit = Selling Price − Buying Price, and that profit becomes the Sale Amount. Records before the selected Start Date are kept in the imported document but are excluded from application totals.</div>
-
       <button type="button" class="sales-save-btn" onclick="processSalesImport()"><i class="fa-solid fa-upload"></i> Import</button>
-
       <div id="salesImportMessage" class="history-note" style="margin-top:10px;"></div>
-
     </div>
-
   </div>
-
   <div id="homeMediaModal" class="modal-overlay">
-
     <div class="sheet-content">
-
       <button class="sheet-close" onclick="closeHomeMediaManager()"><i class="fa-solid fa-xmark"></i></button>
-
       <div class="modal-sticky-header"><div class="sheet-title">Home Images</div></div>
-
       <div class="form-group"><label>Hero Image</label><input id="heroImageFile" type="file" accept="image/*" onchange="saveHomeImageFromInput('hero',this)"></div>
-
       <div class="form-group"><label>Perfume Card Image</label><input id="cardImageFile1" type="file" accept="image/*" onchange="saveHomeImageFromInput('card1',this)"></div>
-
       <div class="form-group"><label>Sales Progress Card Image</label><input id="cardImageFile2" type="file" accept="image/*" onchange="saveHomeImageFromInput('card2',this)"></div>
-
       <div id="homeMediaMessage" class="history-note"></div>
-
     </div>
-
   </div>
 
 </html>
