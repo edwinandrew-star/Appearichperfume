@@ -8,7 +8,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>APPEARICH — Financial & Business Management</title>
+  <title>APPEARICH - Financial & Business Management</title>
 
   
 
@@ -28,9 +28,9 @@
 
   <link rel="apple-touch-icon" href="/images/appearich-logo.png">
 
-  <link rel="icon" type="image/png" sizes="192x192" href="/images/appearich-logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/splash-logo.png">
 
-  <link rel="icon" type="image/png" sizes="512x512" href="/images/appearich-logo.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/splash-logo.png">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -41,9 +41,6 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   
 
@@ -775,17 +772,6 @@
 
       position: relative;
 
-    }
-
-    .sheet-content.appearich-full-screen {
-      height: 100vh;
-      max-height: 100vh;
-      border-radius: 0;
-      border: none;
-      max-width: 480px;
-      padding: 0 18px 40px 18px;
-      width: 100%;
-      overflow-y: auto;
     }
 
     .sheet-content.full-screen {
@@ -1921,44 +1907,27 @@
 .history-note{font-size:.68rem;color:var(--text-sub);margin-top:6px;line-height:1.35}
 
   
-    /* APPEARICH additions */
-    .appearich-overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-    .appearich-stat{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:11px;box-shadow:0 3px 10px var(--shadow-color)}
-    .appearich-stat-label{font-size:.68rem;color:var(--text-sub);font-weight:800}
-    .appearich-stat-value{font-size:.9rem;font-weight:900;margin-top:4px}
-    .appearich-home-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
-    .appearich-home-action-btn{border:1px solid var(--card-border);background:var(--card-bg);color:var(--text-color);border-radius:16px;padding:14px 10px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:.78rem;cursor:pointer;}
-    .appearich-home-action-btn i{color:var(--accent-gold);font-size:1rem;}
-    .appearich-subtitle{font-size:.75rem;color:var(--muted-text);margin:4px 0 14px;}
-    .appearich-screen-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-    .appearich-feature-card{min-height:135px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text-color);border-radius:18px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;}
-    .appearich-feature-card i{font-size:1.8rem;color:var(--accent-gold);}
-    .appearich-feature-card span{font-size:.68rem;color:var(--muted-text);line-height:1.35;}
-    .appearich-perfume-profit-card{padding:18px;border:1px solid var(--card-border);border-radius:18px;background:var(--card-bg);margin:10px 0 14px;}
-    .appearich-horizontal-cards{display:flex;gap:10px;overflow-x:auto;padding:2px 1px 10px;scroll-snap-type:x mandatory}
-    .appearich-horizontal-cards::-webkit-scrollbar{height:4px}.appearich-horizontal-cards::-webkit-scrollbar-thumb{background:var(--accent-gold);border-radius:10px}
-    .appearich-card{min-width:170px;width:170px;height:150px;flex:0 0 170px;position:relative;border-radius:18px;overflow:hidden;border:1.5px solid var(--card-border);box-shadow:0 4px 12px var(--shadow-color);scroll-snap-align:start;cursor:pointer}
-    .appearich-card-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.65)}
-    .appearich-card-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
-    .appearich-card-title{font-size:1rem;font-weight:900;color:#fff}.appearich-card-desc{font-size:.68rem;color:#FFD700;margin-top:2px}.appearich-card-manage{position:absolute;top:8px;right:8px;border:0;background:rgba(0,0,0,.6);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;z-index:3}
-    .add-card-btn{width:100%;border:1.5px dashed var(--accent-gold);background:var(--card-bg);color:var(--accent-gold);padding:10px;border-radius:14px;font-weight:900;cursor:pointer}
-    .appearich-record-list{margin-top:10px}.appearich-record{background:var(--card-bg-sub);border:1px solid var(--card-border);border-radius:12px;padding:10px;margin-bottom:8px}.appearich-record-head{display:flex;justify-content:space-between;gap:10px}.appearich-record-name{font-weight:900;font-size:.82rem}.appearich-record-meta{font-size:.68rem;color:var(--text-sub);margin-top:3px}.appearich-record-amount{font-weight:900;color:var(--accent-gold);white-space:nowrap}.appearich-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.appearich-action-row{display:flex;gap:6px;margin-top:7px}.appearich-action-row button{flex:1}
-
-    .appearich-import-btn{width:100%;border:1.5px solid var(--accent-gold);background:var(--card-bg);color:var(--accent-gold);padding:11px;border-radius:14px;font-weight:900;cursor:pointer;margin:8px 0 12px}
-    .import-help{font-size:.7rem;color:var(--text-sub);line-height:1.45;margin:6px 0 12px}
-    .import-preview{max-height:220px;overflow:auto;border:1px solid var(--card-border);border-radius:12px;background:var(--card-bg-sub);margin:8px 0;padding:8px;font-size:.68rem}
-    .import-preview table{width:100%;border-collapse:collapse}.import-preview th,.import-preview td{padding:6px;border-bottom:1px solid var(--card-border);text-align:left;white-space:nowrap}
-    .import-status{font-size:.72rem;color:var(--text-sub);padding:8px 0}.import-counting-box{background:var(--card-bg-sub);border:1px solid var(--card-border);border-radius:12px;padding:10px;margin-top:8px}
-
-
-    /* APPEARICH FINAL REFINEMENT OVERRIDES */
-    .splash-screen{background:#fff!important;}
-    .splash-screen img,.splash-logo{background:transparent!important;box-shadow:none!important;border:0!important;}
-    .appearich-home-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;}
-    .appearich-home-action-btn{width:100%!important;}
-    .appearich-card{min-width:220px!important;}
-    .modal-overlay .sheet-content.appearich-full-screen{height:100vh!important;max-height:100vh!important;border-radius:0!important;width:100%!important;max-width:520px!important;}
-    #appearichOverviewModal .sheet-content,#appearichBudgetModal .sheet-content,#appearichMainModal .sheet-content,#appearichPerfumesModal .sheet-content,#investmentDashboardModal .sheet-content,#investmentEntryModal .sheet-content{height:100vh!important;max-height:100vh!important;border-radius:0!important;}
+<style>
+.ap-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.ap-stat{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:11px 7px;text-align:center}
+.ap-stat-label{font-size:.62rem;font-weight:800;color:var(--text-sub);text-transform:uppercase}
+.ap-stat-value{font-size:.9rem;font-weight:900;margin-top:5px}
+.ap-card-scroll{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.ap-card-scroll::-webkit-scrollbar{display:none}
+.ap-home-card{flex:0 0 118px;height:106px;border:1px solid var(--card-border);border-radius:16px;background:var(--card-bg);overflow:hidden;position:relative;cursor:pointer}
+.ap-home-card img{width:100%;height:66px;object-fit:cover;background:var(--card-bg-sub)}
+.ap-home-card span{display:block;padding:7px;font-size:.72rem;font-weight:900}
+.ap-add-card{border:1px dashed var(--accent-gold);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--accent-gold)}
+.ap-add-card i{margin-bottom:5px}
+.ap-expand-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.ap-expand-head{width:100%;border:0;background:transparent;color:var(--text-main);padding:14px;display:flex;justify-content:space-between;font-weight:900}
+.ap-expand-body{display:none;padding:0 14px 14px}.ap-expand-card.open .ap-expand-body{display:block}
+.ap-list-row{background:var(--card-bg-sub);border:1px solid var(--card-border);border-radius:11px;padding:10px;margin-top:8px}
+.ap-list-row small{display:block;color:var(--text-sub);font-size:.68rem;margin-top:3px}
+.ap-actions{display:flex;gap:7px;margin-top:8px}.ap-actions button{flex:1}
+.ap-danger{color:#e74c3c!important;border-color:#e74c3c!important}
+.ap-hidden{display:none!important}
+</style>
 
 </style>
 
@@ -1968,7 +1937,7 @@
 
   <div id="splash-screen">
 
-    <img src="/images/appearich-logo.png" alt="APPEARICH Splash Logo" class="splash-logo">
+    <img src="/images/splash-logo.png" alt="APPEARICH Splash Logo" class="splash-logo">
 
   </div>
 
@@ -2088,7 +2057,7 @@
 
       <div class="brand-logo-wrap">
 
-        <img src="/images/appearich-logo.png" alt="Header Logo" class="brand-logo-img">
+        <img src="/images/splash-logo.png" alt="Header Logo" class="brand-logo-img">
 
         <div class="brand-name">APPEARICH</div>
 
@@ -2114,102 +2083,26 @@
 
   </header>
 
-  <!-- SCREEN 1: HOME / APPEARICH -->
+  <!-- SCREEN 1: HOME -->
+
   <div id="screen-home" class="app-screen">
-    <div class="hero-banner">
-      <div class="hero-greeting" id="heroGreeting">Welcome!</div>
-      <div class="hero-tagline">APPEARICH — Manage Every Part of Your Business.</div>
+      <div class="hero-banner">
+        <div class="hero-greeting" id="heroGreeting">Welcome!</div>
+        <div class="hero-tagline">APPEARICH — Manage Every Transaction. Grow Every Business.</div>
+      </div>
+      <div class="section-title"><i class="fa-solid fa-chart-pie" style="color:var(--accent-gold)"></i> Overview</div>
+      <div class="ap-overview">
+        <div class="ap-stat"><div class="ap-stat-label">Profit</div><div id="apOverviewProfit" class="ap-stat-value">0</div></div>
+        <div class="ap-stat"><div class="ap-stat-label">Appearich</div><div id="apOverviewAppearich" class="ap-stat-value">0</div></div>
+        <div class="ap-stat"><div class="ap-stat-label">Total Investment</div><div id="apOverviewInvestment" class="ap-stat-value">0</div></div>
+      </div>
+      <div class="ap-card-scroll" id="apHomeCards"></div>
+      <button class="reorder-btn" style="width:100%;margin-bottom:12px" onclick="switchTab('screen-expenses');renderExpenses()">Expenses</button>
+      <button class="history-home-btn" style="width:100%;margin-bottom:12px" onclick="openHistory()">HISTORY</button>
+      <button class="logout-main-btn" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
     </div>
 
-    <div class="section-title" style="margin-top:10px;"><i class="fa-solid fa-layer-group" style="color:var(--accent-gold);"></i> Business</div>
-    <div id="appearichCards" class="appearich-horizontal-cards"></div>
-    <button class="add-card-btn" onclick="openAppearichCardModal()"><i class="fa-solid fa-plus"></i> Add Card</button>
-
-    <div class="appearich-home-actions">
-      <button class="appearich-home-action-btn" onclick="openAppearichOverview()"><i class="fa-solid fa-chart-pie"></i><span>Overview</span></button>
-      <button class="appearich-home-action-btn" onclick="openMonthlyReview()"><i class="fa-solid fa-calendar-days"></i><span>Monthly Review</span></button>
-    </div>
-
-    <button class="appearich-import-btn" onclick="openAppearichImportModal()"><i class="fa-solid fa-file-arrow-up"></i> Import Document & Set Starting Point</button>
-    <button class="history-home-btn" onclick="openHistory()"><i class="fa-solid fa-clock-rotate-left"></i> HISTORY</button>
-    <button class="logout-main-btn" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
-  </div>
-
-  <!-- APPEARICH FULL-SCREEN SCREENS -->
-  <div id="appearichOverviewModal" class="modal-overlay"><div class="sheet-content appearich-full-screen">
-    <div class="sheet-close" onclick="closeSheet('appearichOverviewModal')">×</div>
-    <div class="modal-sticky-header"><div class="sheet-title"><i class="fa-solid fa-chart-pie" style="color:var(--accent-gold);"></i> Overview</div></div>
-    <div id="appearichOverviewContent"></div>
-  </div></div>
-
-  <div id="appearichMainModal" class="modal-overlay"><div class="sheet-content appearich-full-screen">
-    <div class="sheet-close" onclick="closeSheet('appearichMainModal')">×</div>
-    <div class="modal-sticky-header"><div class="sheet-title">Appearich</div></div>
-    <div class="appearich-subtitle">Business areas</div>
-    <div class="appearich-screen-grid">
-      <button class="appearich-feature-card" onclick="openAppearichPerfumesScreen()"><i class="fa-solid fa-spray-can-sparkles"></i><strong>Perfumes</strong><span>Sales, buying price, selling price & profit</span></button>
-    </div>
-  </div></div>
-
-  <div id="appearichPerfumesModal" class="modal-overlay"><div class="sheet-content appearich-full-screen">
-    <div class="sheet-close" onclick="closeSheet('appearichPerfumesModal')">×</div>
-    <div class="modal-sticky-header"><div class="sheet-title">Perfumes</div></div>
-    <div class="appearich-perfume-profit-card"><div class="appearich-stat-label">TOTAL PROFIT</div><div id="appearichPerfumeProfitTotal" class="appearich-stat-value">0</div><div class="expense-meta">Selling Price − Buying Price, multiplied by quantity.</div></div>
-    <div class="form-group" style="margin-top:10px"><label>Perfume Card Image</label><input id="appearichPerfumeCardImage" type="file" accept="image/*" onchange="savePerfumeCardImage(this)"></div>
-    <button class="reorder-btn" style="width:100%;margin-bottom:8px" onclick="removePerfumeCardImage()">Remove Image</button>
-    <button class="sales-save-btn" onclick="closeSheet('appearichPerfumesModal');switchTab('screen-perfumes');">Open Perfume Sales</button>
-    <div id="appearichPerfumeStructure"></div>
-  </div></div>
-
-  <!-- APPEARICH MODALS -->
-  <div id="appearichCardModal" class="modal-overlay"><div class="sheet-content">
-    <div class="sheet-close" onclick="closeSheet('appearichCardModal')">×</div>
-    <div class="modal-sticky-header"><div class="sheet-title" id="appearichCardModalTitle">Add Card</div></div>
-    <input type="hidden" id="appearichCardId">
-    <div class="form-group"><label>Card Name</label><input id="appearichCardName" placeholder="e.g. Income"></div>
-    <div class="form-group"><label>Short Description</label><input id="appearichCardDesc" placeholder="What this card does"></div>
-    <div class="form-group"><label>Destination / Action</label><select id="appearichCardAction" class="select-control"><option value="income">Income</option><option value="budget">Budget</option><option value="investment">Investments</option><option value="appearich">Appearich</option><option value="perfumes">Perfumes</option><option value="investment">Investment</option><option value="accounts">Accounts</option><option value="quick">Quick Review</option><option value="monthly">Monthly Review</option><option value="history">History</option></select></div>
-    <div class="form-group"><label>Card Image</label><input id="appearichCardImage" type="file" accept="image/*"></div>
-    <button class="sales-save-btn" onclick="saveAppearichCard()">Save Card</button>
-    <button id="appearichRemoveImageBtn" class="reorder-btn" style="width:100%;margin-top:8px;display:none" onclick="removeAppearichCardImage()">Remove Image</button>
-    <button id="appearichDeleteCardBtn" class="small-action delete" style="width:100%;margin-top:8px;display:none" onclick="deleteAppearichCard()">Delete Card</button>
-  </div></div>
-
-  <div id="appearichImportModal" class="modal-overlay"><div class="sheet-content">
-    <div class="sheet-close" onclick="closeSheet('appearichImportModal')">×</div>
-    <div class="modal-sticky-header"><div class="sheet-title">Import Document</div></div>
-    <div class="import-help">Upload a CSV, Excel, JSON, TXT, DOCX or PDF document. Choose where its records belong, then choose the date from which APPEARICH should start counting that category.</div>
-    <div class="form-group"><label>Document</label><input id="appearichImportFile" type="file" accept=".csv,.xlsx,.xls,.json,.txt,.docx,.pdf,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
-    <div class="form-group"><label>Include Document In</label><select id="appearichImportCategory" class="select-control" onchange="updateImportStartLabel()"><option value="sales">Sales Records</option><option value="income">Income Records</option><option value="expenses">Expenses</option><option value="investment">Investment</option><option value="capital">Capital Injection</option><option value="debt">Debt Collection</option></select></div>
-    <div class="import-counting-box"><label style="font-size:.72rem;font-weight:900;display:block;margin-bottom:5px" id="importStartLabel">Start counting Sales, Income & Profit from:</label><input id="appearichImportStartDate" class="date-control" type="date"></div>
-    <button class="reorder-btn" style="width:100%;margin-top:10px" onclick="previewAppearichImport()"><i class="fa-solid fa-eye"></i> Preview Document</button>
-    <div id="appearichImportStatus" class="import-status"></div><div id="appearichImportPreview" class="import-preview" style="display:none"></div>
-    <button class="sales-save-btn" onclick="importAppearichDocument()"><i class="fa-solid fa-file-import"></i> Import Records</button>
-  </div></div>
-
-  <div id="appearichRecordModal" class="modal-overlay"><div class="sheet-content appearich-full-screen">
-    <div class="sheet-close" onclick="closeSheet('appearichRecordModal')">×</div>
-    <div class="modal-sticky-header"><div class="sheet-title" id="appearichRecordTitle">Add Record</div></div>
-    <input type="hidden" id="appearichRecordType"><input type="hidden" id="appearichRecordId">
-    <div id="appearichRecordFields"></div>
-    <button class="sales-save-btn" onclick="saveAppearichRecord()">Save</button>
-  </div></div>
-
-  <div id="appearichBudgetModal" class="modal-overlay"><div class="sheet-content appearich-full-screen">
-    <div class="sheet-close" onclick="closeSheet('appearichBudgetModal')">×</div>
-    <div class="modal-sticky-header"><div class="sheet-title">Budget</div></div>
-    <div id="appearichBudgetContent"></div>
-  </div></div>
-
-  <div id="appearichAccountsModal" class="modal-overlay"><div class="sheet-content appearich-full-screen">
-    <div class="sheet-close" onclick="closeSheet('appearichAccountsModal')">×</div>
-    <div class="modal-sticky-header"><div class="sheet-title">Accounts</div></div>
-    <div id="appearichAccountsContent"></div>
-  </div></div>
-
-<!-- SCREEN: HISTORY & FINANCIAL RECONCILIATION -->
-
-  <div id="screen-history" class="app-screen history-screen">
+    <div id="screen-history" class="app-screen history-screen">
 
     <div class="section-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent-gold);"></i> HISTORY</div>
 
@@ -2394,15 +2287,19 @@
           <label>Price per Unit (TZS) *</label>
 
           <input id="salePrice" class="number-control" type="number" min="0" step="100" placeholder="25000" oninput="calculateCurrentTotal()">
-          </div>
-          <div class="form-group">
-            <label>Buying Price / Unit (TZS)</label>
-            <input id="saleBuyingPrice" class="number-control" type="number" min="0" step="100" placeholder="0">
 
         </div>
 
       </div>
 
+      <div class="form-group">
+        <label>Buying Price per Unit (TZS) *</label>
+        <input id="saleBuyingPrice" class="number-control" type="number" min="0" step="100" placeholder="0" oninput="calculateCurrentTotal()">
+      </div>
+      <div class="form-group">
+        <label>Profit (Auto)</label>
+        <input id="saleProfitCalculated" class="number-control" type="number" readonly disabled placeholder="0">
+      </div>
       <div class="form-group">
 
         <label>Total Price (TZS)</label>
@@ -2416,11 +2313,40 @@
         <label>Method of Payment *</label>
 
         <div id="salePaymentOptions" class="payment-main-grid">
-          <button id="saleMpesaBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('MPESA')">MPESA</button>
-          <button id="saleCrdbBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CRDB')">CRDB</button>
-          <button id="saleLipaBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('LIPA NAMBA')">LIPA NAMBA</button>
-          <button id="saleSelcomBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('SELCOM')">SELCOM</button>
-          <button id="saleCashBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CASH')">CASH</button>
+
+          <button id="saleCashBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('Cash')">
+
+            <i class="fa-solid fa-money-bill-wave" style="color:var(--accent-gold);"></i>
+
+            <span>Cash</span>
+
+          </button>
+
+          <button id="saleMpesaBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('MPESA')">
+
+            <i class="fa-solid fa-mobile-screen-button" style="color:var(--accent-gold);"></i>
+
+            <span>MPESA</span>
+
+          </button>
+
+        </div>
+
+          <div id="saleMobileBox" style="display:contents">
+
+
+          <div class="payment-main-grid" style="margin-top:8px;">
+
+            <button id="saleCrdbBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CRDB')">CRDB</button>
+
+            <button id="saleHalopesaBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('Halopesa')">Halopesa</button>
+
+            <button id="saleMixxBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('MIXX by Yas')">MIXX by Yas</button>
+
+            <button type="button" class="pay-option-btn" style="display:none">HaloPesa</button>
+
+          </div>
+
         </div>
 
       </div>
@@ -2673,7 +2599,7 @@
 
   <!-- SCREEN 6: STOCKS -->
 
-  <div id="screen-stocks" class="app-screen">
+  <div id="screen-stocks" class="app-screen ap-hidden">
 
     <div class="section-title">
 
@@ -2945,13 +2871,7 @@
 
     </button>
 
-    <button id="nav-stocks-btn" class="nav-item" style="display:none" onclick="switchTab('screen-stocks', this)">
-
-      <i class="fa-solid fa-boxes-stacked"></i>
-
-      <span>Stocks</span>
-
-    </button>
+    
 
   </nav>
 
@@ -4334,7 +4254,7 @@ let historyMode = 'daily';
 
       const doc=new window.jspdf.jsPDF();
 
-      doc.setFontSize(18); doc.text('GLAMO SCENTS',14,18);
+      doc.setFontSize(18); doc.text('APPEARICH',14,18);
 
       doc.setFontSize(12); doc.text('SALES & EXPENSES RECONCILIATION REPORT',14,27);
 
@@ -4380,7 +4300,7 @@ let historyMode = 'daily';
 
       ]);
 
-      doc.save(`Appearich_Reconciliation_${r.from}_${r.to}.pdf`);
+      doc.save(`Glamo_Scents_Reconciliation_${r.from}_${r.to}.pdf`);
 
     }
 
@@ -4396,7 +4316,7 @@ let historyMode = 'daily';
 
       }
 
-      historyRealtimeChannel=supabaseClient.channel(`appearich-history-${currentUser.id}`)
+      historyRealtimeChannel=supabaseClient.channel(`glamo-history-${currentUser.id}`)
 
         .on('postgres_changes',{event:'*',schema:'public',table:'capital_injections',filter:`user_id=eq.${currentUser.id}`},()=>{syncHistoryEntries().then(renderHistory).catch(console.error)})
 
@@ -6365,497 +6285,152 @@ function updateLoyaltyUI() {
 
     }
 
-  
-    /* ================= APPEARICH DATA LAYER ================= */
-    const APPEARICH_PAYMENT_METHODS = ['MPESA','CRDB','LIPA NAMBA','SELCOM','CASH'];
-    let appearichData = {cards:[], income:[], investments:[], capital:[], debt:[], saleBuyingPrices:{}, expensePayments:{}, importStarts:{sales:'',income:'',expenses:'',investment:'',capital:'',debt:''}, importedDocuments:[],investmentWithdrawals:[]};
-    let appearichCardEditingId = null;
-
-    const APPEARICH_DEFAULT_CARDS = [
-      {id:'income',name:'Income',desc:'Record and manage income',action:'income',image:'/images/home-hero.jpg',system:true},
-      {id:'perfumes',name:'Perfumes',desc:'Sales, buying price, selling price & profit',action:'perfumes',image:'/images/home-hero.jpg',system:true},
-      {id:'investment',name:'Investment',desc:'Investments, returns & withdrawals',action:'investment',image:'/images/home-hero.jpg',system:true},
-      {id:'budget',name:'Budget',desc:'Tithe, expenses, investment & Appearich',action:'budget',image:'/images/home-hero.jpg',system:true},
-      {id:'appearich',name:'Appearich',desc:'Open Appearich business areas',action:'appearich',image:'/images/home-hero.jpg',system:true},
-      {id:'accounts',name:'Accounts',desc:'Payment account totals',action:'accounts',image:'/images/home-hero.jpg',system:true},
-      {id:'quick',name:'Quick Review',desc:'Quick sales review',action:'quick',image:'/images/home-hero.jpg',system:true},
-      {id:'monthly',name:'Monthly Review',desc:'Monthly financial review',action:'monthly',image:'/images/home-hero.jpg',system:true},
-      {id:'history',name:'History',desc:'Full financial history & reports',action:'history',image:'/images/home-hero.jpg',system:true}
-    ];
-
-    function appearichEnsureDefaults(){
-      if(!Array.isArray(appearichData.cards)) appearichData.cards=[];
-      const existing=appearichData.cards.slice();
-      const ordered=APPEARICH_DEFAULT_CARDS.map(d=>{
-        const found=existing.find(c=>c.id===d.id);
-        return found ? {...d,...found,system:true} : {...d};
-      });
-      const custom=existing.filter(c=>!APPEARICH_DEFAULT_CARDS.some(d=>d.id===c.id));
-      appearichData.cards=[...ordered,...custom];
-    }
-
-    function appearichTotals(){
-      const sales=(activeOrders||[]).filter(x=>apDateAllowed(x.date,'sales'));
-      const totalSales=sales.reduce((a,s)=>a+Number(s.total||0),0);
-      const income=appearichData.income.filter(x=>apDateAllowed(x.date,'income')).reduce((a,x)=>a+Number(x.amount||0),0);
-      const expensesTotal=(expenses||[]).filter(x=>apDateAllowed(x.date,'expenses')).reduce((a,x)=>a+Number(x.amount||0),0);
-      const investment=appearichData.investments.filter(x=>x.kind!=='profit'&&apDateAllowed(x.date,'investment')).reduce((a,x)=>a+Number(x.amount||0),0);
-      const investmentProfit=appearichData.investments.filter(x=>x.kind==='profit'&&apDateAllowed(x.date,'investment')).reduce((a,x)=>a+Number(x.amount||0),0);
-      const capital=appearichData.capital.filter(x=>apDateAllowed(x.date,'capital')).reduce((a,x)=>a+Number(x.amount||0),0);
-      const debt=appearichData.debt.filter(x=>apDateAllowed(x.date,'debt')).reduce((a,x)=>a+Number(x.amount||0),0);
-      const buying=sales.reduce((a,s)=>a+Number(appearichData.saleBuyingPrices[s.id]||0)*Number(s.quantity||1),0);
-      const perfumeProfit=sales.reduce((a,s)=>a+(Number(s.price||0)-Number(appearichData.saleBuyingPrices[s.id]||0))*Number(s.quantity||1),0);
-      const totalIncome=income+totalSales+debt+investmentProfit;
-      const tithe=totalIncome*.10;
-      const profit=perfumeProfit+income+investmentProfit-expensesTotal-tithe;
-      return {sales:totalSales,income,totalIncome,expenses:expensesTotal,investment,investmentProfit,capital,debt,buying,perfumeProfit,tithe,profit,position:totalIncome+capital-expensesTotal-investment};
-    }
-
-    function renderAppearichHome(){
-      appearichEnsureDefaults();
-      const ov=document.getElementById('appearichOverview'), cards=document.getElementById('appearichCards');
-      if(!cards)return;
-      const t=appearichTotals();
-      cards.innerHTML=appearichData.cards.map(c=>{
-        const bg=c.image||'/images/appearich-card-default.jpg';
-        return `<div class="appearich-card" onclick="openAppearichCardAction('${escapeAttr(c.id)}')"><div class="appearich-card-bg" style="background-image:url('${escapeAttr(bg)}')"></div><button class="appearich-card-manage" onclick="event.stopPropagation();openAppearichCardModal('${escapeAttr(c.id)}')"><i class="fa-solid fa-gear"></i></button><div class="appearich-card-overlay"><div class="appearich-card-title">${escapeHtml(c.name)}</div><div class="appearich-card-desc">${escapeHtml(c.desc||'')}</div></div></div>`;
-      }).join('');
-    }
-
-    function openAppearichOverview(){
-      const t=appearichTotals();
-      const stats=[['Profit',t.profit],['Appearich',t.capital],['Total Investment',t.investment]];
-      document.getElementById('appearichOverviewContent').innerHTML=`<div class="appearich-overview-grid">${stats.map(([l,v])=>`<div class="appearich-stat"><div class="appearich-stat-label">${l}</div><div class="appearich-stat-value">${appearichMoney(v)}</div></div>`).join('')}</div>`;
-      document.getElementById('appearichOverviewModal').classList.add('active');
-    }
-
-    function openAppearichMainScreen(){
-      document.getElementById('appearichMainModal').classList.add('active');
-    }
-
-    function openAppearichPerfumesScreen(){
-      const t=appearichTotals();
-      document.getElementById('appearichPerfumeProfitTotal').textContent=appearichMoney(t.perfumeProfit);
-      const sales=(activeOrders||[]).filter(x=>apDateAllowed(x.date,'sales'));
-      document.getElementById('appearichPerfumeStructure').innerHTML=`
-        <div class="sales-entry-card" style="margin-top:12px">
-          <h3>Profit Structure</h3>
-          <div class="expense-meta">Total Selling Value: <strong>${appearichMoney(t.sales)}</strong></div>
-          <div class="expense-meta">Total Buying Cost: <strong>${appearichMoney(t.buying)}</strong></div>
-          <div class="expense-meta">TOTAL PROFIT: <strong>${appearichMoney(t.perfumeProfit)}</strong></div>
-          <div class="expense-meta">Formula: (Selling Price − Buying Price) × Quantity</div>
-          <div class="expense-meta">Sales Records: <strong>${sales.length}</strong></div>
-        </div>`;
-      document.getElementById('appearichPerfumesModal').classList.add('active');
-    }
-
-    function openAppearichCardAction(id){
-      const c=appearichData.cards.find(x=>x.id===id);if(!c)return;
-      if(c.action==='income') return openAppearichRecordModal('income');
-      if(c.action==='perfumes') return openAppearichPerfumesScreen();
-      if(c.action==='investment') return openInvestmentDashboard();
-      if(c.action==='budget') return openBudgetModal();
-      if(c.action==='accounts') return openAccountsModal();
-      if(c.action==='appearich') return openAppearichMainScreen();
-      if(c.action==='quick') return switchTab('screen-sales-progress');
-      if(c.action==='monthly') return openMonthlyReview();
-      if(c.action==='history') return openHistory();
-    }
-
-    function openAppearichCardModal(id=null){
-      appearichCardEditingId=id;
-      const c=id?appearichData.cards.find(x=>x.id===id):null;
-      document.getElementById('appearichCardModalTitle').textContent=c?'Manage Card':'Add Card';
-      document.getElementById('appearichCardName').value=c?.name||'';
-      document.getElementById('appearichCardDesc').value=c?.desc||'';
-      document.getElementById('appearichCardAction').value=c?.action||'income';
-      document.getElementById('appearichCardImage').value='';
-      document.getElementById('appearichRemoveImageBtn').style.display=c?.image?'block':'none';
-      document.getElementById('appearichDeleteCardBtn').style.display=c?.system?'none':(c?'block':'none');
-      document.getElementById('appearichCardModal').classList.add('active');
-    }
-
-    function fileToDataUrl(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
-    async function compressImage(file){
-      const src=await fileToDataUrl(file);
-      return await new Promise(resolve=>{const img=new Image();img.onload=()=>{const max=900,scale=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};img.src=src});
-    }
-    async function saveAppearichCard(){
-      const name=document.getElementById('appearichCardName').value.trim();if(!name)return alert('Enter a card name.');
-      let c=appearichCardEditingId?appearichData.cards.find(x=>x.id===appearichCardEditingId):null;
-      if(!c){c={id:'custom-'+Date.now(),system:false};appearichData.cards.push(c)}
-      c.name=name;c.desc=document.getElementById('appearichCardDesc').value.trim();c.action=document.getElementById('appearichCardAction').value;
-      const file=document.getElementById('appearichCardImage').files[0];if(file)c.image=await compressImage(file);
-      await saveAppearichData();closeSheet('appearichCardModal');
-    }
-    async function removeAppearichCardImage(){const c=appearichData.cards.find(x=>x.id===appearichCardEditingId);if(!c)return;c.image='';await saveAppearichData();closeSheet('appearichCardModal')}
-    async function deleteAppearichCard(){const c=appearichData.cards.find(x=>x.id===appearichCardEditingId);if(!c||c.system)return;if(!confirm('Remove this card?'))return;appearichData.cards=appearichData.cards.filter(x=>x.id!==c.id);await saveAppearichData();closeSheet('appearichCardModal')}
-
-    function openAppearichRecordModal(type,id=null){
-      const titles={income:'Income',investment:'Investment',capital:'Capital Injection',debt:'Debt Collection'};
-      document.getElementById('appearichRecordTitle').textContent=(id?'Edit ':'Add ')+titles[type];
-      document.getElementById('appearichRecordType').value=type;
-      document.getElementById('appearichRecordId').value=id||'';
-      const list=appearichData[type==='investment'?'investments':type==='income'?'income':type];
-      const r=id?list.find(x=>x.id===id):null;
-      let html='';
-      html+='<div class="form-group"><label>'+(type==='debt'?'Debt Name / Description':'Description / Source')+'</label><input id="apRecName" value="'+escapeAttr(r?.name||'')+'"></div>';
-      html+='<div class="appearich-mini-grid"><div class="form-group"><label>Amount (TZS)</label><input id="apRecAmount" class="number-control" type="number" min="0" value="'+(r?.amount??'')+'"></div><div class="form-group"><label>Date</label><input id="apRecDate" class="date-control" type="date" value="'+escapeAttr(r?.date||appearichDate())+'"></div></div>';
-      if(type==='investment') html+='<div class="form-group"><label>Type</label><select id="apRecKind" class="select-control"><option value="investment">Investment</option><option value="profit">Investment Profit</option></select></div>';
-      if(type==='capital') html+='<div class="form-group"><label>Category</label><input id="apRecCategory" value="'+escapeAttr(r?.category||'Perfume')+'" placeholder="Perfume, Equipment, Marketing..."></div>';
-      if(type==='debt'){
-        html+='<div class="form-group"><label>Payment Method</label><select id="apRecPayment" class="select-control"><option value="">Choose payment method</option>';
-        APPEARICH_PAYMENT_METHODS.forEach(x=>{html+='<option value="'+x+'" '+(r?.payment===x?'selected':'')+'>'+x+'</option>'});
-        html+='</select></div><div class="form-group"><label>Notes</label><textarea id="apRecNotes" rows="2">'+escapeHtml(r?.notes||'')+'</textarea></div>';
-      }
-      document.getElementById('appearichRecordFields').innerHTML=html;
-      document.getElementById('appearichRecordModal').classList.add('active');
-    }
-    function openInvestmentChoice(){openAppearichRecordModal('investment')}
-    async function saveAppearichRecord(){
-      const type=document.getElementById('appearichRecordType').value,id=document.getElementById('appearichRecordId').value;const listKey=type==='investment'?'investments':type;const list=appearichData[listKey];
-      const amount=Number(document.getElementById('apRecAmount').value||0);const name=document.getElementById('apRecName').value.trim();const date=document.getElementById('apRecDate').value;
-      if(!name||amount<=0||!date)return alert('Please complete the record.');
-      const r={id:id||('rec-'+Date.now()),name,amount,date};if(type==='investment')r.kind=document.getElementById('apRecKind').value;if(type==='capital')r.category=document.getElementById('apRecCategory').value.trim()||'Other';if(type==='debt'){r.payment=document.getElementById('apRecPayment').value;if(!r.payment)return alert('Choose a payment method.');r.notes=document.getElementById('apRecNotes').value.trim()}
-      const i=list.findIndex(x=>x.id===r.id);if(i>=0)list[i]=r;else list.unshift(r);await saveAppearichData();closeSheet('appearichRecordModal');
-    }
-    async function deleteAppearichRecord(type,id){const k=type==='investment'?'investments':type;appearichData[k]=appearichData[k].filter(x=>x.id!==id);await saveAppearichData()}
-
-    function openBudgetModal(){
-      const t=appearichTotals();
-      document.getElementById('appearichBudgetContent').innerHTML=`
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Tithe <i class="fa-solid fa-chevron-down"></i></div>
-          <div class="accordion-content active" id="budgetTithePanel">
-            <div class="appearich-stat"><div class="appearich-stat-label">Total Income</div><div class="appearich-stat-value">${appearichMoney(t.totalIncome)}</div></div>
-            <div class="expense-meta">Tithe = 10% of Total Income</div>
-            <div class="appearich-stat"><div class="appearich-stat-label">Calculated Tithe</div><div class="appearich-stat-value">${appearichMoney(t.tithe)}</div></div>
-            <div class="history-period-tabs" style="margin-top:10px">
-              <button class="history-period-tab active" onclick="renderBudgetTitheReview('daily')">DAILY</button>
-              <button class="history-period-tab" onclick="renderBudgetTitheReview('monthly')">MONTHLY</button>
-            </div>
-            <div id="budgetTitheReview"></div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Expenses <i class="fa-solid fa-chevron-down"></i></div>
-          <div class="accordion-content">
-            <button class="sales-save-btn" onclick="openBudgetAmountModal('expense')">Add Expense Amount</button>
-            <div id="budgetExpenseReview" style="margin-top:10px"></div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Investment <i class="fa-solid fa-chevron-down"></i></div>
-          <div class="accordion-content">
-            <button class="sales-save-btn" onclick="openBudgetAmountModal('investment')">Add Investment Amount</button>
-            <div id="budgetInvestmentReview" style="margin-top:10px"></div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Appearich <i class="fa-solid fa-chevron-down"></i></div>
-          <div class="accordion-content">
-            <button class="sales-save-btn" onclick="openBudgetAmountModal('capital')">Add Appearich Amount</button>
-            <div id="budgetCapitalReview" style="margin-top:10px"></div>
-          </div>
-        </div>`;
-      document.getElementById('appearichBudgetModal').classList.add('active');
-      renderBudgetReviews();
-    }
-
-    function renderBudgetReviews(){
-      const period='monthly';
-      const byMonth=(arr)=>arr.filter(x=>x.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-      const exp=byMonth(expenses||[]).slice(0,12);
-      const inv=byMonth((appearichData.investments||[]).filter(x=>x.kind!=='profit'&&x.kind!=='return')).slice(0,12);
-      const cap=byMonth(appearichData.capital||[]).slice(0,12);
-      const er=document.getElementById('budgetExpenseReview'),ir=document.getElementById('budgetInvestmentReview'),cr=document.getElementById('budgetCapitalReview');
-      if(er) er.innerHTML=`<div class="expense-meta">Recent records</div>${exp.map(x=>`<div class="expense-meta">${escapeHtml(x.date||'')} — ${appearichMoney(x.amount)} <button class="small-action" onclick="editExpense('${x.id}')">Edit</button> <button class="small-action delete" onclick="deleteExpense('${x.id}')">Delete</button></div>`).join('')||'<div class="expense-meta">No expense records.</div>'}`;
-      if(ir) ir.innerHTML=`<div class="expense-meta">Recent records</div>${inv.map(x=>`<div class="expense-meta">${escapeHtml(x.date||'')} — ${appearichMoney(x.amount)}</div>`).join('')||'<div class="expense-meta">No investment records.</div>'}`;
-      if(cr) cr.innerHTML=`<div class="expense-meta">Recent records</div>${cap.map(x=>`<div class="expense-meta">${escapeHtml(x.date||'')} — ${appearichMoney(x.amount)}</div>`).join('')||'<div class="expense-meta">No Appearich records.</div>'}`;
-    }
-
-    function renderBudgetTitheReview(mode){
-      const arr={};
-      const sales=(activeOrders||[]).filter(x=>apDateAllowed(x.date,'sales'));
-      sales.forEach(x=>{const d=String(x.date||''); const k=mode==='monthly'?d.slice(0,7):d; arr[k]=(arr[k]||0)+Number(x.total||0)*.10;});
-      (appearichData.income||[]).forEach(x=>{const d=String(x.date||''); const k=mode==='monthly'?d.slice(0,7):d; arr[k]=(arr[k]||0)+Number(x.amount||0)*.10;});
-      const el=document.getElementById('budgetTitheReview'); if(el) el.innerHTML=Object.entries(arr).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,v])=>`<div class="expense-meta">${d} — ${appearichMoney(v)}</div>`).join('')||'<div class="expense-meta">No tithe records.</div>';
-    }
-
-    function openBudgetAmountModal(type){
-      let id='budgetAmountModal';
-      let modal=document.getElementById(id);
-      if(!modal){
-        modal=document.createElement('div'); modal.id=id; modal.className='modal-overlay';
-        modal.innerHTML=`<div class="sheet-content appearich-full-screen"><div class="sheet-close" onclick="closeSheet('${id}')">×</div><div class="modal-sticky-header"><div class="sheet-title" id="budgetAmountTitle">Add Amount</div></div><div class="form-group"><label>Amount (TZS)</label><input id="budgetAmountValue" class="number-control" type="number" min="0"></div><div class="form-group"><label>Date</label><input id="budgetAmountDate" class="date-control" type="date"></div><input type="hidden" id="budgetAmountType"><input type="hidden" id="budgetAmountId"><button class="sales-save-btn" onclick="saveBudgetAmount()">Save</button></div>`;
-        document.body.appendChild(modal);
-      }
-      document.getElementById('budgetAmountType').value=type;
-      document.getElementById('budgetAmountId').value='';
-      document.getElementById('budgetAmountTitle').textContent=type==='expense'?'Add Expense Amount':type==='investment'?'Add Investment Amount':'Add Appearich Amount';
-      document.getElementById('budgetAmountValue').value='';
-      document.getElementById('budgetAmountDate').value=appearichDate();
-      modal.classList.add('active');
-    }
-
-    async function saveBudgetAmount(){
-      const type=document.getElementById('budgetAmountType').value, amount=Number(document.getElementById('budgetAmountValue').value||0), date=document.getElementById('budgetAmountDate').value;
-      if(amount<=0||!date)return alert('Enter an amount and date.');
-      try{
-        if(type==='expense'){
-          const payload={user_id:currentUser.id,name:'Budget Expense',date,amount,category:'Business Operations',notes:''};
-          const {error}=await supabaseClient.from('expenses').insert(payload); if(error)throw error; await syncExpensesFromSupabase();
-        } else if(type==='investment'){
-          appearichData.investments.unshift({id:'budget-inv-'+Date.now(),name:'Budget Investment',amount,date,kind:'investment'}); await saveAppearichData();
-        } else {
-          appearichData.capital.unshift({id:'budget-cap-'+Date.now(),name:'Appearich',amount,date,category:'Appearich'}); await saveAppearichData();
-        }
-        closeSheet('budgetAmountModal'); openBudgetModal();
-      }catch(e){alert('Could not save: '+e.message)}
-    }
-
-    function openAccountsModal(){
-      const sums={MPESA:0,CRDB:0,'LIPA NAMBA':0,SELCOM:0,CASH:0};
-      (activeOrders||[]).forEach(s=>{if(sums[s.paymentMethod]!==undefined)sums[s.paymentMethod]+=Number(s.total||0)});
-      (appearichData.income||[]).forEach(r=>{if(sums[r.payment]!==undefined)sums[r.payment]+=Number(r.amount||0)});
-      (appearichData.debt||[]).forEach(r=>{if(sums[r.payment]!==undefined)sums[r.payment]+=Number(r.amount||0)});
-      Object.values(appearichData.expensePayments||{}).forEach(r=>{if(sums[r.payment]!==undefined)sums[r.payment]-=Number(r.amount||0)});
-      document.getElementById('appearichAccountsContent').innerHTML=Object.entries(sums).map(([k,v])=>`<div class="appearich-stat" style="margin-bottom:8px"><div class="appearich-stat-label">${k}</div><div class="appearich-stat-value">${appearichMoney(v)}</div></div>`).join('');
-      document.getElementById('appearichAccountsModal').classList.add('active');
-    }
-
-    // Ensure every NEW perfume sale begins without a reused payment method.
-    const _originalResetNewSalePaymentMethod=resetNewSalePaymentMethod;
-    resetNewSalePaymentMethod=function(){_originalResetNewSalePaymentMethod();selectedSalePayment='';document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(x=>x.classList.remove('active'));};
-    const _originalSelectSalePayment=selectSalePayment;
-    selectSalePayment=function(type){if(!APPEARICH_PAYMENT_METHODS.includes(type))return alert('Choose MPESA, CRDB, LIPA NAMBA, SELCOM or CASH.');_originalSelectSalePayment(type)};
-
-    // Load APPEARICH data whenever the existing authenticated data load completes.
-    const _originalLoadCurrentUserState=loadCurrentUserState;
-    loadCurrentUserState=async function(userId){const r=await _originalLoadCurrentUserState(userId);await syncAppearichData();return r;};
-
-    // Buying price is stored in APPEARICH data so the existing sales table does not need to be restructured.
-    const _originalSaveSale=saveSale;
-    saveSale=async function(){
-      const buying=Number(document.getElementById('saleBuyingPrice')?.value||0);
-      const beforeId=editingSaleId;
-      await _originalSaveSale();
-      const target=beforeId||activeOrders?.[0]?.id;if(target){appearichData.saleBuyingPrices[target]=buying;await saveAppearichData(false)}
-      renderAppearichHome();
-    };
-
-    // Default the new buying-price field when editing an existing sale.
-    const _originalEditSale=editSale;
-    editSale=function(id){_originalEditSale(id);const el=document.getElementById('saleBuyingPrice');if(el)el.value=Number(appearichData.saleBuyingPrices?.[id]||0)};
-
-    // New income records have a payment method and are kept in the synced APPEARICH data row.
-    const _oldOpenIncome=openAppearichRecordModal;
-    openAppearichRecordModal=function(type,id=null){_oldOpenIncome(type,id);if(type==='income'){const wrap=document.getElementById('appearichRecordFields');if(wrap&&!wrap.innerHTML.includes('apRecPayment'))wrap.innerHTML+=`<div class="form-group"><label>Payment Method</label><select id="apRecPayment" class="select-control"><option value="">Choose payment method</option>${APPEARICH_PAYMENT_METHODS.map(x=>`<option>${x}</option>`).join('')}</select></div>`;}};
-    const _oldSaveRecord=saveAppearichRecord;
-    saveAppearichRecord=async function(){
-      const type=document.getElementById('appearichRecordType').value;
-      if(type==='income'){const p=document.getElementById('apRecPayment')?.value;if(!p)return alert('Choose a payment method.');}
-      await _oldSaveRecord();
-      if(type==='income'){const id=document.getElementById('appearichRecordId').value;const r=appearichData.income.find(x=>x.id===id||(!id&&x.name===document.getElementById('apRecName')?.value));if(r)r.payment=document.getElementById('apRecPayment')?.value;await saveAppearichData(false);renderAppearichHome();}
-    };
-
-    /* ================= DOCUMENT IMPORT & FINANCIAL STARTING POINT ================= */
-    let appearichImportRows=[];
-    function openAppearichImportModal(){
-      const f=document.getElementById('appearichImportFile'); if(f) f.value='';
-      document.getElementById('appearichImportCategory').value='sales';
-      document.getElementById('appearichImportStartDate').value=todayISO();
-      document.getElementById('appearichImportStatus').textContent=''; document.getElementById('appearichImportPreview').style.display='none';
-      appearichImportRows=[]; updateImportStartLabel(); document.getElementById('appearichImportModal').classList.add('active');
-    }
-    function updateImportStartLabel(){
-      const c=document.getElementById('appearichImportCategory').value, labels={sales:'Start counting Sales, Income & Profit from:',income:'Start counting Income from:',expenses:'Start counting Expenses from:',investment:'Start counting Investment from:',capital:'Start counting Capital Injection from:',debt:'Start counting Debt Collection from:'};
-      document.getElementById('importStartLabel').textContent=labels[c]||'Start counting from:';
-    }
-    function normalizeHeader(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'').trim()}
-    function pick(row, names){const map={};Object.keys(row||{}).forEach(k=>map[normalizeHeader(k)]=row[k]);for(const n of names){const v=map[normalizeHeader(n)];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v}return ''}
-    function parseDateValue(v){if(!v)return ''; if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10); const s=String(v).trim(); if(/^\d{4}-\d{1,2}-\d{1,2}/.test(s))return s.slice(0,10); const m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/); if(m){let y=Number(m[3]);if(y<100)y+=2000;return `${y}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`}; const d=new Date(s);return isNaN(d)?'':d.toISOString().slice(0,10)}
-    function numberValue(v){const n=Number(String(v??'').replace(/[,TZS ]/gi,''));return isFinite(n)?n:0}
-    async function extractImportRows(file){
-      const ext=file.name.toLowerCase().split('.').pop();
-      if(['xlsx','xls','csv'].includes(ext)){
-        const data=await file.arrayBuffer(); const wb=XLSX.read(data,{type:'array',cellDates:true}); const ws=wb.Sheets[wb.SheetNames[0]]; return XLSX.utils.sheet_to_json(ws,{defval:''});
-      }
-      if(ext==='json'){const txt=await file.text();const j=JSON.parse(txt);return Array.isArray(j)?j:(Array.isArray(j.records)?j.records:[j]);}
-      if(ext==='txt'){const txt=await file.text();return parseTextRows(txt);}
-      if(ext==='docx'){const r=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return parseTextRows(r.value);}
-      if(ext==='pdf'){
-        if(!window.pdfjsLib) throw new Error('PDF reader is still loading. Please try Preview again in a moment, or use CSV/Excel for best table accuracy.');
-        const pdf=await window.pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise; let txt='';
-        for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i);const c=await page.getTextContent();txt+=c.items.map(x=>x.str).join(' ')+'\n';}
-        return parseTextRows(txt);
-      }
-      throw new Error('Unsupported document type. Use CSV, Excel, JSON, TXT, DOCX or PDF.');
-    }
-    function parseTextRows(txt){
-      const lines=String(txt||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean); if(!lines.length)return [];
-      const delimiter=lines[0].includes('\t')?'\t':lines[0].includes(',')?',':null;
-      if(delimiter){const headers=lines[0].split(delimiter).map(x=>x.trim());return lines.slice(1).map(line=>{const vals=line.split(delimiter);const o={};headers.forEach((h,i)=>o[h]=(vals[i]||'').trim());return o})}
-      return lines.map((line,i)=>({Date:parseDateValue(line.match(/\d{1,4}[\/-]\d{1,2}[\/-]\d{1,4}/)?.[0]||''),Description:line,Amount:numberValue(line.match(/(?:TZS\s*)?([\d,]+(?:\.\d+)?)/i)?.[1]||0)}));
-    }
-    async function previewAppearichImport(){
-      const file=document.getElementById('appearichImportFile').files[0];if(!file)return alert('Choose a document first.');
-      const status=document.getElementById('appearichImportStatus'), box=document.getElementById('appearichImportPreview');status.textContent='Reading document…';
-      try{appearichImportRows=await extractImportRows(file); if(!appearichImportRows.length)throw new Error('No readable records were found.'); const headers=Object.keys(appearichImportRows[0]);box.innerHTML='<table><thead><tr>'+headers.slice(0,8).map(h=>`<th>${escapeHtml(h)}</th>`).join('')+'</tr></thead><tbody>'+appearichImportRows.slice(0,8).map(r=>'<tr>'+headers.slice(0,8).map(h=>`<td>${escapeHtml(String(r[h]??''))}</td>`).join('')+'</tr>').join('')+'</tbody></table>';box.style.display='block';status.textContent=`Found ${appearichImportRows.length} record(s). Preview shows the first ${Math.min(8,appearichImportRows.length)}.`;}catch(e){appearichImportRows=[];box.style.display='none';status.textContent='';alert('Could not read document: '+e.message)}
-    }
-    function mapImportedRow(row,category){
-      const date=parseDateValue(pick(row,['date','sale date','income date','expense date','investment date','transaction date','created at']));
-      const name=String(pick(row,['perfume name','perfume','product','name','description','source','debt name'])||'Imported Record').trim();
-      const amount=numberValue(pick(row,['amount','total','sale amount','income amount','expense amount','value']));
-      const qty=numberValue(pick(row,['quantity','qty','pcs']))||1;
-      const selling=numberValue(pick(row,['selling price','selling','price per unit','price','unit price']));
-      const buying=numberValue(pick(row,['buying price','buying cost','cost price','cost']));
-      const payment=String(pick(row,['payment method','payment','method'])).trim().toUpperCase();
-      const notes=String(pick(row,['notes','note','description','details'])).trim();
-      const mls=String(pick(row,['mls','ml','size','size in mls'])).trim();
-      return {date,name,amount:amount||selling*qty,qty,selling,buying,payment,notes,mls};
-    }
-    async function importAppearichDocument(){
-      const file=document.getElementById('appearichImportFile').files[0],category=document.getElementById('appearichImportCategory').value,start=document.getElementById('appearichImportStartDate').value;
-      if(!file)return alert('Choose a document first.'); if(!start)return alert('Choose the date from which this category should start counting.');
-      if(!appearichImportRows.length){await previewAppearichImport();if(!appearichImportRows.length)return;}
-      const mapped=appearichImportRows.map(r=>mapImportedRow(r,category)).filter(r=>r.date||r.amount||r.name);
-      const valid=mapped.filter(r=>!r.date||r.date>=start); if(!valid.length)return alert('No records in the document are on or after the selected starting date.');
-      try{
-        if(category==='sales'){
-          const rows=valid.map(r=>({user_id:currentUser.id,perfume_name:r.name,mls:r.mls,quantity:r.qty,price:r.selling,total:r.amount||r.selling*r.qty,payment_method:APPEARICH_PAYMENT_METHODS.includes(r.payment)?r.payment:'',sale_date:r.date||start,updated_at:new Date().toISOString()}));
-          const {data,error}=await supabaseClient.from('sales').insert(rows).select('id');if(error)throw error;
-          (data||[]).forEach((x,i)=>{appearichData.saleBuyingPrices[x.id]=valid[i].buying}); await syncSalesFromSupabase();
-        } else if(category==='expenses'){
-          const rows=valid.map(r=>({user_id:currentUser.id,name:r.name,date:r.date||start,amount:r.amount,category:'Business Operations',notes:r.notes}));const {error}=await supabaseClient.from('expenses').insert(rows);if(error)throw error;await syncExpensesFromSupabase();
-        } else {
-          const listKey=category==='investment'?'investments':category; const rows=valid.map(r=>({id:'import-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),name:r.name,amount:r.amount,date:r.date||start, ...(category==='investment'?{kind:'investment'}:{}),...(category==='capital'?{category:'Imported'}:{}),...(category==='debt'?{payment:APPEARICH_PAYMENT_METHODS.includes(r.payment)?r.payment:'',notes:r.notes}: {})})); appearichData[listKey].push(...rows);
-        }
-        appearichData.importStarts[category]=start;appearichData.importedDocuments.unshift({id:'doc-'+Date.now(),name:file.name,category,startDate:start,records:valid.length,importedAt:new Date().toISOString()});await saveAppearichData();closeSheet('appearichImportModal');alert(`${valid.length} record(s) imported into ${category}. APPEARICH will count this category from ${start}.`);
-      }catch(e){alert('Import failed: '+e.message)}
-    }
+  </script>
 
 
-    function openInvestmentDashboard(){
-      let modal=document.getElementById('investmentDashboardModal');
-      if(!modal){
-        modal=document.createElement('div');modal.id='investmentDashboardModal';modal.className='modal-overlay';
-        modal.innerHTML=`<div class="sheet-content appearich-full-screen"><div class="sheet-close" onclick="closeSheet('investmentDashboardModal')">×</div><div class="modal-sticky-header"><div class="sheet-title">Investment</div></div><div id="investmentDashboardContent"></div></div>`;
-        document.body.appendChild(modal);
-      }
-      renderInvestmentDashboard(); modal.classList.add('active');
-    }
-    function renderInvestmentDashboard(){
-      const inv=(appearichData.investments||[]).filter(x=>x.kind==='investment'||!x.kind);
-      const returns=(appearichData.investments||[]).filter(x=>x.kind==='profit'||x.kind==='return');
-      const withdrawals=appearichData.investmentWithdrawals||[];
-      const invested=inv.reduce((a,x)=>a+Number(x.amount||0),0);
-      const totalReturn=returns.reduce((a,x)=>a+Number(x.amount||0),0);
-      const withdrawn=withdrawals.reduce((a,x)=>a+Number(x.amount||0),0);
-      const remaining=invested+totalReturn-withdrawn;
-      document.getElementById('investmentDashboardContent').innerHTML=`
-        <div class="appearich-overview-grid">
-          <div class="appearich-stat"><div class="appearich-stat-label">TOTAL INVESTED</div><div class="appearich-stat-value">${appearichMoney(invested)}</div></div>
-          <div class="appearich-stat"><div class="appearich-stat-label">TOTAL RETURN</div><div class="appearich-stat-value">${appearichMoney(totalReturn)}</div></div>
-          <div class="appearich-stat"><div class="appearich-stat-label">TOTAL WITHDRAWN</div><div class="appearich-stat-value">${appearichMoney(withdrawn)}</div></div>
-          <div class="appearich-stat"><div class="appearich-stat-label">AMOUNT REMAINING</div><div class="appearich-stat-value">${appearichMoney(remaining)}</div></div>
-        </div>
-        <div class="appearich-screen-grid">
-          <button class="appearich-feature-card" onclick="openInvestmentEntry('investment')"><i class="fa-solid fa-plus"></i><strong>Add Investment</strong><span>Amount Invested + Date</span></button>
-          <button class="appearich-feature-card" onclick="openInvestmentEntry('return')"><i class="fa-solid fa-arrow-trend-up"></i><strong>Add Return</strong><span>Record an investment return</span></button>
-          <button class="appearich-feature-card" onclick="openInvestmentEntry('withdrawal')"><i class="fa-solid fa-arrow-up-from-bracket"></i><strong>Withdraw Amount</strong><span>Reduce amount remaining</span></button>
-        </div>
-        <div class="sales-entry-card" style="margin-top:12px"><h3>Investment History</h3>
-        ${[...inv.map(x=>({...x,_label:'Invested'})),...returns.map(x=>({...x,_label:'Return'})),...withdrawals.map(x=>({...x,_label:'Withdrawn'}))].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>`<div class="expense-meta">${x.date||''} — ${x._label}: <strong>${appearichMoney(x.amount)}</strong> <button class="small-action" onclick="editInvestmentEntry('${x.id}','${x._label}')">Edit</button> <button class="small-action delete" onclick="deleteInvestmentEntry('${x.id}','${x._label}')">Delete</button></div>`).join('')||'<div class="expense-meta">No investment records.</div>'}
-        </div>`;
-    }
-    function openInvestmentEntry(kind,id=''){
-      let modal=document.getElementById('investmentEntryModal');
-      if(!modal){
-        modal=document.createElement('div');modal.id='investmentEntryModal';modal.className='modal-overlay';
-        modal.innerHTML=`<div class="sheet-content appearich-full-screen"><div class="sheet-close" onclick="closeSheet('investmentEntryModal')">×</div><div class="modal-sticky-header"><div class="sheet-title" id="investmentEntryTitle">Investment</div></div><input type="hidden" id="investmentEntryKind"><input type="hidden" id="investmentEntryId"><div class="form-group"><label>Amount (TZS)</label><input id="investmentEntryAmount" class="number-control" type="number" min="0"></div><div class="form-group"><label>Date</label><input id="investmentEntryDate" class="date-control" type="date"></div><button class="sales-save-btn" onclick="saveInvestmentEntry()">Save</button></div>`;
-        document.body.appendChild(modal);
-      }
-      document.getElementById('investmentEntryKind').value=kind;document.getElementById('investmentEntryId').value=id;
-      document.getElementById('investmentEntryTitle').textContent=kind==='investment'?'Add Investment':kind==='return'?'Add Return':'Withdraw Amount';
-      document.getElementById('investmentEntryAmount').value='';document.getElementById('investmentEntryDate').value=appearichDate();
-      modal.classList.add('active');
-    }
-    async function saveInvestmentEntry(){
-      const kind=document.getElementById('investmentEntryKind').value,id=document.getElementById('investmentEntryId').value,amount=Number(document.getElementById('investmentEntryAmount').value||0),date=document.getElementById('investmentEntryDate').value;
-      if(amount<=0||!date)return alert('Enter an amount and date.');
-      if(kind==='withdrawal'){
-        const invested=(appearichData.investments||[]).filter(x=>x.kind==='investment'||!x.kind).reduce((a,x)=>a+Number(x.amount||0),0);
-        const returns=(appearichData.investments||[]).filter(x=>x.kind==='profit'||x.kind==='return').reduce((a,x)=>a+Number(x.amount||0),0);
-        const withdrawn=(appearichData.investmentWithdrawals||[]).reduce((a,x)=>a+Number(x.amount||0),0);
-        if(amount>invested+returns-withdrawn)return alert('Withdrawal cannot be greater than the amount remaining.');
-        if(!Array.isArray(appearichData.investmentWithdrawals))appearichData.investmentWithdrawals=[];
-        appearichData.investmentWithdrawals.unshift({id:id||'wd-'+Date.now(),amount,date});
-      }else{
-        if(!Array.isArray(appearichData.investments))appearichData.investments=[];
-        const r={id:id||'inv-'+Date.now(),name:kind==='return'?'Investment Return':'Investment',amount,date,kind:kind==='return'?'profit':'investment'};
-        const i=appearichData.investments.findIndex(x=>x.id===r.id);if(i>=0)appearichData.investments[i]=r;else appearichData.investments.unshift(r);
-      }
-      await saveAppearichData();closeSheet('investmentEntryModal');renderInvestmentDashboard();
-    }
-    function editInvestmentEntry(id,label){
-      if(label==='Withdrawn') return openInvestmentEntry('withdrawal',id);
-      return openInvestmentEntry(label==='Return'?'return':'investment',id);
-    }
-    async function deleteInvestmentEntry(id,label){
-      if(label==='Withdrawn')appearichData.investmentWithdrawals=(appearichData.investmentWithdrawals||[]).filter(x=>x.id!==id);
-      else appearichData.investments=(appearichData.investments||[]).filter(x=>x.id!==id);
-      await saveAppearichData();renderInvestmentDashboard();
-    }
+<script>
+(function(){
+const P=['MPESA','CRDB','LIPA NAMBA','SELCOM','CASH'];
+const $=id=>document.getElementById(id);
+const M=n=>typeof money==='function'?money(Number(n||0)):Number(n||0).toLocaleString()+' TZS';
+const T=()=>new Date().toISOString().slice(0,10);
+let stack=['screen-home'], cards=[
+{id:'income',n:'Income',a:'screen-income',i:'/images/income.png'},
+{id:'perfumes',n:'Perfumes',a:'screen-perfumes',i:'/images/perfumes.png'},
+{id:'investment',n:'Investment',a:'screen-investment',i:'/images/investment.png'},
+{id:'budget',n:'Budget',a:'screen-budget',i:'/images/budget.png'},
+{id:'appearich',n:'Appearich',a:'screen-appearich',i:'/images/appearich.png'},
+{id:'accounts',n:'Accounts',a:'screen-profile',i:'/images/accounts.png'},
+{id:'quick',n:'Quick Review',a:'screen-sales-progress',i:'/images/quick-review.png'},
+{id:'monthly',n:'Monthly Review',a:'screen-monthly-review',i:'/images/monthly-review.png'},
+{id:'history',n:'History',a:'screen-history',i:'/images/history.png'}];
 
+function addScreen(id,title,body){
+ if($(id)) return;
+ const d=document.createElement('div'); d.id=id; d.className='app-screen';
+ d.innerHTML='<div class="section-title">'+title+'</div>'+body; document.body.appendChild(d);
+}
+function build(){
+ addScreen('screen-income','Income',`
+ <div class="sales-entry-card">
+ <div class="form-group"><label>Amount (TZS)</label><input id="apIncomeAmount" class="number-control" type="number" min="0"></div>
+ <div class="form-group"><label>Source / Description</label><input id="apIncomeSource"></div>
+ <div class="form-row"><div class="form-group"><label>Date</label><input id="apIncomeDate" class="date-control" type="date"></div>
+ <div class="form-group"><label>Payment Method</label><select id="apIncomePayment" class="select-control"><option value="">Select</option>${P.map(x=>`<option>${x}</option>`).join('')}</select></div></div>
+ <button class="sales-save-btn" onclick="apSaveIncome()">Add Income</button></div><div id="apIncomeList"></div>`);
+ addScreen('screen-investment','Investment',`
+ <div class="ap-overview"><div class="ap-stat"><div class="ap-stat-label">Invested</div><div id="apInvTotal" class="ap-stat-value">0</div></div><div class="ap-stat"><div class="ap-stat-label">Return</div><div id="apRetTotal" class="ap-stat-value">0</div></div><div class="ap-stat"><div class="ap-stat-label">Withdrawn</div><div id="apWithTotal" class="ap-stat-value">0</div></div></div>
+ <div class="ap-stat" style="margin-bottom:12px"><div class="ap-stat-label">Amount Remaining</div><div id="apInvRemain" class="ap-stat-value">0</div></div>
+ <div class="sales-entry-card"><div class="form-row"><div class="form-group"><label>Amount Invested</label><input id="apInvAmount" class="number-control" type="number"></div><div class="form-group"><label>Return</label><input id="apInvReturn" class="number-control" type="number" value="0"></div></div><div class="form-group"><label>Date</label><input id="apInvDate" class="date-control" type="date"></div><button class="sales-save-btn" onclick="apSaveInvestment()">Add Investment</button></div>
+ <button class="reorder-btn" style="width:100%" onclick="apWithdraw()">Withdraw Amount</button><div id="apInvestmentList"></div>`);
+ addScreen('screen-budget','Budget',`
+ <div class="ap-expand-card"><button class="ap-expand-head" onclick="this.parentElement.classList.toggle('open')">Tithe <i class="fa-solid fa-chevron-down"></i></button><div class="ap-expand-body" id="apTithe"></div></div>
+ <div class="ap-expand-card"><button class="ap-expand-head" onclick="this.parentElement.classList.toggle('open')">Expenses <i class="fa-solid fa-chevron-down"></i></button><div class="ap-expand-body"><button class="reorder-btn" style="width:100%" onclick="switchTab('screen-expenses');renderExpenses()">Open Expenses</button></div></div>
+ <div class="ap-expand-card"><button class="ap-expand-head" onclick="this.parentElement.classList.toggle('open')">Investment <i class="fa-solid fa-chevron-down"></i></button><div class="ap-expand-body"><button class="reorder-btn" style="width:100%" onclick="switchTab('screen-investment')">Open Investment</button></div></div>
+ <div class="ap-expand-card"><button class="ap-expand-head" onclick="this.parentElement.classList.toggle('open')">Appearich <i class="fa-solid fa-chevron-down"></i></button><div class="ap-expand-body"><div class="form-group"><label>Allocation Amount</label><input id="apAllocAmount" class="number-control" type="number"></div><div class="form-row"><div class="form-group"><label>Date</label><input id="apAllocDate" class="date-control" type="date"></div><div class="form-group"><label>Description</label><input id="apAllocDesc"></div></div><button class="sales-save-btn" onclick="apAlloc()">Add Amount</button><div id="apAllocList"></div></div></div>`);
+ addScreen('screen-appearich','Appearich',`<div class="ap-home-card" style="width:100%;height:145px" onclick="switchTab('screen-perfumes')"><img src="/images/perfumes.png"><span>Perfumes — Open Perfume Sale</span></div><div id="apAppearichList"></div>`);
+ addScreen('screen-monthly-review','Monthly Review',`<div class="form-group"><label>Month</label><input id="apMonth" class="date-control" type="month" onchange="apMonthly()"></div><div id="apMonthlyContent"></div>`);
+ addScreen('screen-card-editor','Manage Cards',`<div id="apCardList"></div><button class="sales-save-btn" onclick="apAddCard()">+ Add Card</button>`);
+}
+async function loadCards(){
+ if(!currentUser)return;
+ try{const r=await supabaseClient.from('user_home_cards').select('*').eq('user_id',currentUser.id).order('position');
+  if(!r.error&&r.data?.length)cards=r.data.map(x=>({id:x.card_key,n:x.name,a:x.action,i:x.image_data||x.image_path}));
+ }catch(e){}
+ renderCards();
+}
+function renderCards(){
+ const el=$('apHomeCards');if(!el)return;
+ el.innerHTML=cards.map(c=>`<div class="ap-home-card" onclick="switchTab('${c.a}')"><img src="${c.i||'/images/appearich.png'}" onerror="this.src='/images/appearich.png'"><span>${c.n}</span></div>`).join('')+
+ `<div class="ap-home-card ap-add-card" onclick="switchTab('screen-card-editor');apCardsEdit()"><i class="fa-solid fa-plus"></i><span>Add Card</span></div>`;
+}
+async function saveCards(){
+ if(!currentUser)return;
+ try{await supabaseClient.from('user_home_cards').delete().eq('user_id',currentUser.id);
+ await supabaseClient.from('user_home_cards').insert(cards.map((c,i)=>({user_id:currentUser.id,card_key:c.id,name:c.n,action:c.a,image_data:c.i,position:i})));
+ }catch(e){console.warn(e)}
+}
+window.apAddCard=function(){
+ const n=prompt('Card name:');if(!n)return;const a=prompt('Destination screen id:','screen-income')||'screen-income';
+ const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const r=new FileReader();r.onload=async()=>{cards.push({id:'custom_'+Date.now(),n,a,i:r.result});await saveCards();renderCards();apCardsEdit()};r.readAsDataURL(f.files[0])};f.click();
+};
+window.apCardsEdit=function(){const e=$('apCardList');if(!e)return;e.innerHTML=cards.map((c,i)=>`<div class="ap-list-row"><strong>${c.n}</strong><small>${i+1}. ${c.a}</small><div class="ap-actions"><button class="reorder-btn" onclick="apRename(${i})">Rename</button><button class="reorder-btn" onclick="apImage(${i})">Image</button><button class="reorder-btn ap-danger" onclick="apRemove(${i})">Remove</button></div></div>`).join('')};
+window.apRename=async i=>{const n=prompt('New name:',cards[i].n);if(n){cards[i].n=n;await saveCards();renderCards();apCardsEdit()}};
+window.apRemove=async i=>{if(confirm('Remove card?')){cards.splice(i,1);await saveCards();renderCards();apCardsEdit()}};
+window.apImage=async i=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const r=new FileReader();r.onload=async()=>{cards[i].i=r.result;await saveCards();renderCards();apCardsEdit()};r.readAsDataURL(f.files[0])};f.click()};
 
-    async function savePerfumeCardImage(input){
-      const file=input?.files?.[0];if(!file)return;
-      const card=appearichData.cards.find(x=>x.id==='perfumes');if(!card)return;
-      const reader=new FileReader();reader.onload=async e=>{card.image=e.target.result;await saveAppearichData();renderAppearichHome();};reader.readAsDataURL(file);
-    }
-    async function removePerfumeCardImage(){
-      const card=appearichData.cards.find(x=>x.id==='perfumes');if(!card)return;
-      card.image='/images/home-hero.jpg';await saveAppearichData();renderAppearichHome();openAppearichPerfumesScreen();
-    }
+window.calculateCurrentTotal=function(){
+ const qn=Number($('saleQuantity')?.value||0),s=Number($('salePrice')?.value||0),b=Number($('saleBuyingPrice')?.value||0);
+ if($('saleTotalCalculated'))$('saleTotalCalculated').value=qn*s;if($('saleProfitCalculated'))$('saleProfitCalculated').value=(s-b)*qn;
+};
+window.selectSalePayment=function(v){selectedSalePayment=v;document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(b=>b.classList.toggle('active',b.textContent.trim()===v))};
+window.resetNewSalePaymentMethod=function(){selectedSalePayment='';document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(b=>b.classList.remove('active'))};
+window.saveSale=async function(){
+ const name=$('salePerfumeName')?.value.trim(),mls=$('saleMls')?.value,qty=Number($('saleQuantity')?.value||0),sell=Number($('salePrice')?.value||0),buy=Number($('saleBuyingPrice')?.value||0),date=$('saleDate')?.value||T();
+ if(!name||qty<=0||sell<0||buy<0||!selectedSalePayment)return alert('Complete the sale and select a payment method.');
+ const p={user_id:currentUser.id,perfume_name:name,mls,quantity:qty,price:sell,selling_price:sell,buying_price:buy,total:qty*sell,profit:(sell-buy)*qty,payment_method:selectedSalePayment,sale_date:date,updated_at:new Date().toISOString()};
+ const r=editingSaleId?await supabaseClient.from('sales').update(p).eq('id',editingSaleId).eq('user_id',currentUser.id):await supabaseClient.from('sales').insert(p);
+ if(r.error)return alert(r.error.message);editingSaleId=null;resetNewSalePaymentMethod();if(typeof syncSalesFromSupabase==='function')await syncSalesFromSupabase();apOverview();
+};
+window.apSaveIncome=async function(){
+ const amount=Number($('apIncomeAmount').value||0),source=$('apIncomeSource').value.trim(),date=$('apIncomeDate').value||T(),pm=$('apIncomePayment').value;
+ if(amount<=0||!source||!pm)return alert('Enter all income details and select payment method.');
+ const r=await supabaseClient.from('income_records').insert({user_id:currentUser.id,amount,source,date,payment_method:pm});
+ if(r.error)return alert(r.error.message);$('apIncomeAmount').value='';$('apIncomeSource').value='';$('apIncomePayment').value='';apIncome();apOverview();
+};
+window.apIncome=async function(){
+ const r=await supabaseClient.from('income_records').select('*').eq('user_id',currentUser.id).order('date',{ascending:false}),e=$('apIncomeList');
+ if(r.error){e.innerHTML='<div class="expense-empty">Run the supplied migration SQL first.</div>';return}
+ e.innerHTML=(r.data||[]).map(x=>`<div class="ap-list-row"><strong>${M(x.amount)}</strong><small>${x.source} • ${x.date} • ${x.payment_method}</small></div>`).join('')||'<div class="expense-empty">No income records.</div>';
+};
+window.apSaveInvestment=async function(){
+ const a=Number($('apInvAmount').value||0),ret=Number($('apInvReturn').value||0),date=$('apInvDate').value||T();if(a<=0)return alert('Enter a valid investment amount.');
+ const r=await supabaseClient.from('investments').insert({user_id:currentUser.id,amount_invested:a,return_amount:ret,date});if(r.error)return alert(r.error.message);apInvestment();apOverview();
+};
+window.apInvestment=async function(){
+ const [i,w]=await Promise.all([supabaseClient.from('investments').select('*').eq('user_id',currentUser.id).order('date',{ascending:false}),supabaseClient.from('investment_withdrawals').select('*').eq('user_id',currentUser.id)]);
+ const I=i.data||[],W=w.data||[],ti=I.reduce((s,x)=>s+Number(x.amount_invested||0),0),tr=I.reduce((s,x)=>s+Number(x.return_amount||0),0),tw=W.reduce((s,x)=>s+Number(x.amount||0),0);
+ $('apInvTotal').textContent=M(ti);$('apRetTotal').textContent=M(tr);$('apWithTotal').textContent=M(tw);$('apInvRemain').textContent=M(ti+tr-tw);
+ $('apInvestmentList').innerHTML=I.map(x=>`<div class="ap-list-row"><strong>${M(x.amount_invested)} invested • ${M(x.return_amount)} return</strong><small>${x.date}</small></div>`).join('')||'<div class="expense-empty">No investments.</div>';
+};
+window.apWithdraw=async function(){const a=Number(prompt('Withdrawal amount:','0'));if(a>0){const r=await supabaseClient.from('investment_withdrawals').insert({user_id:currentUser.id,amount:a,date:T()});if(r.error)alert(r.error.message);else{apInvestment();apOverview()}}};
+window.apAlloc=async function(){const a=Number($('apAllocAmount').value||0),d=$('apAllocDate').value||T(),desc=$('apAllocDesc').value.trim();if(a<=0)return alert('Enter a valid amount.');const r=await supabaseClient.from('appearich_allocations').insert({user_id:currentUser.id,amount:a,date:d,description:desc});if(r.error)alert(r.error.message);else apAllocations()};
+window.apAllocations=async function(){const r=await supabaseClient.from('appearich_allocations').select('*').eq('user_id',currentUser.id).order('date',{ascending:false}),h=(r.data||[]).map(x=>`<div class="ap-list-row"><strong>${M(x.amount)}</strong><small>${x.date} • ${x.description||''}</small></div>`).join('')||'<div class="expense-empty">No Appearich allocations.</div>';if($('apAllocList'))$('apAllocList').innerHTML=h;if($('apAppearichList'))$('apAppearichList').innerHTML=h};
+window.apBudget=async function(){const r=await supabaseClient.from('income_records').select('amount').eq('user_id',currentUser.id);const total=(r.data||[]).reduce((s,x)=>s+Number(x.amount||0),0);if($('apTithe'))$('apTithe').innerHTML=`<div class="ap-list-row"><strong>${M(total*.10)}</strong><small>Total Income ${M(total)} • Tithe 10%</small></div>`;apAllocations()};
+window.apOverview=async function(){
+ const [s,e,i,a]=await Promise.all([supabaseClient.from('sales').select('profit').eq('user_id',currentUser.id),supabaseClient.from('expenses').select('amount').eq('user_id',currentUser.id),supabaseClient.from('investments').select('amount_invested').eq('user_id',currentUser.id),supabaseClient.from('appearich_allocations').select('amount').eq('user_id',currentUser.id)]);
+ const profit=(s.data||[]).reduce((z,x)=>z+Number(x.profit||0),0)-(e.data||[]).reduce((z,x)=>z+Number(x.amount||0),0),app=(a.data||[]).reduce((z,x)=>z+Number(x.amount||0),0),inv=(i.data||[]).reduce((z,x)=>z+Number(x.amount_invested||0),0);
+ if($('apOverviewProfit'))$('apOverviewProfit').textContent=M(profit);if($('apOverviewAppearich'))$('apOverviewAppearich').textContent=M(app);if($('apOverviewInvestment'))$('apOverviewInvestment').textContent=M(inv);
+};
+window.apMonthly=async function(){
+ const month=$('apMonth')?.value||new Date().toISOString().slice(0,7),d=new Date(month+'-01T00:00:00'),from=month+'-01';d.setMonth(d.getMonth()+1);const to=d.toISOString().slice(0,10);
+ const [i,s,e]=await Promise.all([supabaseClient.from('income_records').select('*').eq('user_id',currentUser.id).gte('date',from).lt('date',to),supabaseClient.from('sales').select('*').eq('user_id',currentUser.id).gte('sale_date',from).lt('sale_date',to),supabaseClient.from('expenses').select('*').eq('user_id',currentUser.id).gte('date',from).lt('date',to)]);
+ const income=(i.data||[]).reduce((z,x)=>z+Number(x.amount||0),0),sales=(s.data||[]).reduce((z,x)=>z+Number(x.total||0),0),profit=(s.data||[]).reduce((z,x)=>z+Number(x.profit||0),0),exp=(e.data||[]).reduce((z,x)=>z+Number(x.amount||0),0);
+ $('apMonthlyContent').innerHTML=`<div class="ap-overview"><div class="ap-stat"><div class="ap-stat-label">Income</div><div class="ap-stat-value">${M(income)}</div></div><div class="ap-stat"><div class="ap-stat-label">Sales</div><div class="ap-stat-value">${M(sales)}</div></div><div class="ap-stat"><div class="ap-stat-label">Profit</div><div class="ap-stat-value">${M(profit)}</div></div></div><div class="ap-list-row"><strong>Expenses ${M(exp)}</strong><small>Tithe ${M(income*.10)}</small></div>`;
+};
 
-    // Correct payment button mapping and enforce no preselection for every new sale.
-    const _apSelectSalePayment=selectSalePayment;
-    selectSalePayment=function(type){
-      if(!APPEARICH_PAYMENT_METHODS.includes(type)) return alert('Choose MPESA, CRDB, LIPA NAMBA, SELCOM or CASH.');
-      selectedSalePayment=type;
-      document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(x=>x.classList.remove('active'));
-      const ids={MPESA:'saleMpesaBtn',CRDB:'saleCrdbBtn','LIPA NAMBA':'saleLipaBtn',SELCOM:'saleSelcomBtn',CASH:'saleCashBtn'};
-      document.getElementById(ids[type])?.classList.add('active');
-    };
+const oldSwitch=window.switchTab;
+window.switchTab=function(id,el){
+ const cur=document.querySelector('.app-screen.active')?.id;
+ if(cur&&cur!==id&&id!=='screen-home'&&stack[stack.length-1]!==cur)stack.push(cur);
+ if(id==='screen-home')stack=['screen-home'];
+ document.querySelectorAll('.app-screen').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));$(id)?.classList.add('active');if(el)el.classList.add('active');
+ if(id==='screen-home')apOverview();if(id==='screen-income')apIncome();if(id==='screen-investment')apInvestment();if(id==='screen-budget')apBudget();if(id==='screen-appearich')apAllocations();if(id==='screen-monthly-review'){if($('apMonth')&&!$('apMonth').value)$('apMonth').value=new Date().toISOString().slice(0,7);apMonthly()}
+};
+window.goBack=function(){const cur=document.querySelector('.app-screen.active')?.id;if(stack.length>1&&stack[stack.length-1]===cur)stack.pop();const p=stack[stack.length-1]||'screen-home';document.querySelectorAll('.app-screen').forEach(s=>s.classList.remove('active'));$(p)?.classList.add('active')};
 
-    // Proper parent/child navigation for the APPEARICH full-screen flow.
-    let appearichScreenStack=[];
-    function apShowModal(id,parentId=null){
-      if(parentId) appearichScreenStack.push(parentId);
-      document.querySelectorAll('.modal-overlay.active').forEach(x=>{if(x.id!==id)x.classList.remove('active')});
-      document.getElementById(id)?.classList.add('active');
-    }
-    function apCloseModal(id,parentId=null){
-      document.getElementById(id)?.classList.remove('active');
-      const parent=parentId||appearichScreenStack.pop();
-      if(parent)document.getElementById(parent)?.classList.add('active');
-    }
-    const _apOpenBudgetModal=openBudgetModal;
-    openBudgetModal=function(){apShowModal('appearichBudgetModal','appearichHomeParent');_apOpenBudgetModal();};
-    const _apOpenAppearichMain=openAppearichMainScreen;
-    openAppearichMainScreen=function(){apShowModal('appearichMainModal','appearichHomeParent');_apOpenAppearichMain();};
-    const _apOpenPerfumes=openAppearichPerfumesScreen;
-    openAppearichPerfumesScreen=function(){apShowModal('appearichPerfumesModal','appearichMainModal');_apOpenPerfumes();};
-    const _apOpenOverview=openAppearichOverview;
-    openAppearichOverview=function(){apShowModal('appearichOverviewModal','appearichHomeParent');_apOpenOverview();};
-
-    // Make all new full-screen screens behave as screens rather than bottom sheets.
-    document.querySelectorAll('.appearich-full-screen').forEach(el=>{el.style.height='100vh';el.style.maxHeight='100vh';el.style.borderRadius='0';});
-
-
-    // Initialize the APPEARICH home without changing the existing screen framework.
-    document.addEventListener('DOMContentLoaded',()=>{appearichEnsureDefaults();renderAppearichHome();});
+window.apInit=async function(){
+ build();
+ const cardsEl=$('apHomeCards');
+ if(cardsEl){renderCards();await loadCards()}
+ ['apIncomeDate','apInvDate','apAllocDate'].forEach(id=>{if($(id))$(id).value=T()});
+ const pm=$('salePaymentOptions');if(pm)pm.innerHTML=P.map(x=>`<button type="button" class="pay-option-btn" onclick="selectSalePayment('${x}')">${x}</button>`).join('');
+ apOverview();
+};
+const oldUI=window.setupUserInterface;
+window.setupUserInterface=function(){if(oldUI)oldUI();setTimeout(apInit,80)};
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{if(typeof currentUser!=='undefined'&&currentUser)apInit()},1000));
+})();
 </script>
 
 </body>
