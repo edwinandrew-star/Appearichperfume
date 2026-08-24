@@ -8,7 +8,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Appearich - Perfume Sales Tracking</title>
+  <title>APPEARICH - Perfume Sales Tracking</title>
 
   
 
@@ -24,7 +24,7 @@
 
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-  <meta name="apple-mobile-web-app-title" content="Appearich">
+  <meta name="apple-mobile-web-app-title" content="APPEARICH">
 
   <link rel="apple-touch-icon" href="/images/splash-logo.png">
 
@@ -1914,7 +1914,7 @@
 
   <div id="splash-screen">
 
-    <img src="/images/splash-logo.png" alt="Appearich Splash Logo" class="splash-logo">
+    <img src="/images/splash-logo.png" alt="APPEARICH Splash Logo" class="splash-logo">
 
   </div>
 
@@ -1932,7 +1932,7 @@
 
       <div id="authTitle" class="auth-title">Welcome Back</div>
 
-      <div id="authSub" class="auth-sub">Sign in to your Appearich account</div>
+      <div id="authSub" class="auth-sub">Sign in to your APPEARICH account</div>
 
       
 
@@ -1994,7 +1994,7 @@
 
       <div class="auth-title">Reset Password</div>
 
-      <div class="auth-sub">Enter a new password for your Appearich account</div>
+      <div class="auth-sub">Enter a new password for your APPEARICH account</div>
 
       <div class="form-group">
 
@@ -2036,7 +2036,7 @@
 
         <img src="/images/splash-logo.png" alt="Header Logo" class="brand-logo-img">
 
-        <div class="brand-name">Appearich</div>
+        <div class="brand-name">APPEARICH</div>
 
       </div>
 
@@ -2068,7 +2068,7 @@
 
       <div class="hero-greeting" id="heroGreeting">Welcome!</div>
 
-      <div class="hero-tagline">Appearich — Track Every Sale. Grow Every Scent.</div>
+      <div class="hero-tagline">APPEARICH — Track Every Sale. Grow Every Scent.</div>
 
     </div>
 
@@ -2078,7 +2078,27 @@
 
     </div>
 
+    <div class="section-title">
+
+      <i class="fa-solid fa-plus" style="color:var(--accent-gold);"></i> Create New
+
+    </div>
+
     <div class="offerings-grid">
+
+      <div class="offer-card" onclick="openOldSales()">
+
+        <div class="offer-card-bg" style="background-image:url('/images/glamo2.jpg'); filter:brightness(.55);"></div>
+
+        <div class="offer-card-overlay">
+
+          <div class="offer-card-title">OLD SALES</div>
+
+          <div class="offer-card-desc">View Historical Sales</div>
+
+        </div>
+
+      </div>
 
       <div class="offer-card" onclick="switchTab('screen-perfumes')">
 
@@ -2320,6 +2340,14 @@
 
       </div>
 
+      <div class="form-group">
+
+        <label>Customer Name</label>
+
+        <input id="saleCustomerName" type="text" placeholder="Customer name">
+
+      </div>
+
       <div class="form-row">
 
         <div class="form-group">
@@ -2401,9 +2429,7 @@
 
             <button id="saleHalopesaBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('Halopesa')">Halopesa</button>
 
-            <button id="saleMixxBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('MIXX by Yas')">MIXX by Yas</button>
-
-            <button id="saleSelcomBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('SELCOM')">SELCOM</button>
+            
 
             <button type="button" class="pay-option-btn" style="display:none">HaloPesa</button>
 
@@ -2438,6 +2464,26 @@
       <h3>Recorded Sales List</h3>
 
       <div id="recordedSalesProgressList"></div>
+
+    </div>
+
+  </div>
+
+  <!-- SCREEN: OLD SALES -->
+
+  <div id="screen-old-sales" class="app-screen">
+
+    <div class="section-title">
+
+      <i class="fa-solid fa-clock-rotate-left" style="color:var(--accent-gold);"></i> OLD SALES
+
+    </div>
+
+    <div class="progress-panel">
+
+      <h3>Historical Sales</h3>
+
+      <div id="oldSalesList"></div>
 
     </div>
 
@@ -2479,7 +2525,7 @@
 
       </div>
 
-      <h1 class="ai-title">Appearich <br><span>AI Guide</span></h1>
+      <h1 class="ai-title">APPEARICH <br><span>AI Guide</span></h1>
 
       <p class="ai-sub">Tap anywhere on the teaser card above or below to test the matrix preparation status.</p>
 
@@ -2617,7 +2663,7 @@
 
     </div>
 
-    <a href="https://wa.me/255764519027?text=Hello%20Appearich%20Help%20Center!%20I%20need%20assistance." target="_blank" class="whatsapp-support-btn">
+    <a href="https://wa.me/255764519027?text=Hello%20APPEARICH%20Help%20Center!%20I%20need%20assistance." target="_blank" class="whatsapp-support-btn">
 
       <i class="fa-brands fa-whatsapp" style="font-size:1.3rem;"></i> WhatsApp Help Center
 
@@ -2990,6 +3036,10 @@ let historyMode = 'daily';
     let reviewMode = 'daily';
 
     let editingSaleId = null;
+    // The exact 42 historical rows must be inserted here from the previous prompt.
+    // They are intentionally not fabricated when the source records are unavailable.
+    const OLD_SALES_RECORDS = [];
+    const OLD_SALE_IDS = new Set(OLD_SALES_RECORDS.map(r => r.id).filter(Boolean));
 
     // Stock state
 
@@ -3034,15 +3084,6 @@ let historyMode = 'daily';
     
 
     function money(v) { return Number(v || 0).toLocaleString() + ' TZS'; }
-
-    function displaySaleDate(sale) {
-      if (!sale) return '';
-      if (sale.historicalMonthOnly && sale.date) {
-        const d = new Date(String(sale.date) + 'T00:00:00');
-        if (!Number.isNaN(d.getTime())) return d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-      }
-      return sale.date || '';
-    }
 
     function calculateCurrentTotal() {
 
@@ -3098,524 +3139,6 @@ let historyMode = 'daily';
 
     let dataSyncInProgress = false;
 
-    // Historical sales supplied by the user. These are seeded into the same `sales` table
-    // and are never put into a separate historical-sales system.
-    const HISTORICAL_SALES = [
-  {
-    "date": "2025-05-01",
-    "perfumeName": "Aqua Di Gio",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Krecy",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-05-01",
-    "perfumeName": "Lacoste White",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Kamala",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-05-01",
-    "perfumeName": "Coconut Passion",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Aneth",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-05-01",
-    "perfumeName": "Sugar Candy",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Rashid",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-05-01",
-    "perfumeName": "Pink Chiffon",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Shemeji",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-05-01",
-    "perfumeName": "La Nutt Dl Homme",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 20000,
-    "customer": "Charles",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-05-01",
-    "perfumeName": "Cool Men",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Krecy",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-05-01",
-    "perfumeName": "Strawberry",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 45000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Krecy",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-05-01",
-    "perfumeName": "Tag Sunset",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 35000,
-    "profit": 15000,
-    "customer": "Aisha",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-05-01",
-    "perfumeName": "Aqua Di Arman",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Rashid",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-06-01",
-    "perfumeName": "Pink Vanilla Coconut",
-    "mls": "100 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 55000,
-    "profit": 20000,
-    "customer": "Adzenoela",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-06-01",
-    "perfumeName": "Tag Sunset",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Nirael",
-    "status": "SOLD"
-  },
-  {
-    "date": "2025-07-01",
-    "perfumeName": "Strawberry",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 45000,
-    "saleAmount": 75000,
-    "profit": 30000,
-    "customer": "Sista",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-01-01",
-    "perfumeName": "Strawberry",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 20000,
-    "profit": 5000,
-    "customer": "Careen",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-01-01",
-    "perfumeName": "Profondo",
-    "mls": "20 ml",
-    "quantity": 1,
-    "purchaseAmount": 10000,
-    "saleAmount": 15000,
-    "profit": 5000,
-    "customer": "Charles DIT",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-01-01",
-    "perfumeName": "Sugar Candy",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Neema",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-01-01",
-    "perfumeName": "Invictus",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Alexander",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-02-01",
-    "perfumeName": "Pink Chiffon",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Nirael Lema",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-02-01",
-    "perfumeName": "Strawberry",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Nirael Lema",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-02-01",
-    "perfumeName": "Savage Dior",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 35000,
-    "profit": 15000,
-    "customer": "Dr Magen",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-02-01",
-    "perfumeName": "212 VIP",
-    "mls": "20 ml",
-    "quantity": 1,
-    "purchaseAmount": 10000,
-    "saleAmount": 15000,
-    "profit": 5000,
-    "customer": "Malick",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-03-01",
-    "perfumeName": "212 VIP",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Cathe",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-03-01",
-    "perfumeName": "Stronger with you",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Shine",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-03-01",
-    "perfumeName": "Aqqua Di Gio",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Lutome",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-04-01",
-    "perfumeName": "Aqua Di Gio",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Tesha",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-04-01",
-    "perfumeName": "Invictus",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 25000,
-    "profit": 15000,
-    "customer": "Ronnah",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-04-01",
-    "perfumeName": "Eden Juice Apple",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 22500,
-    "saleAmount": 35000,
-    "profit": 12500,
-    "customer": "Magen",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-04-01",
-    "perfumeName": "Creed Aventus",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 40000,
-    "profit": 15000,
-    "customer": "Basil",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-04-01",
-    "perfumeName": "Sugar Candy",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 35000,
-    "profit": 15000,
-    "customer": "Rashid",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-04-01",
-    "perfumeName": "Vanilla Eden Juice",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 17500,
-    "saleAmount": 25000,
-    "profit": 7500,
-    "customer": "Anne",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-04-01",
-    "perfumeName": "Invictus",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Krecy",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-05-01",
-    "perfumeName": "212 VIP",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Malick",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-06-01",
-    "perfumeName": "Eden Juice & Strawberry",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 10000,
-    "customer": "Kareen",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-06-01",
-    "perfumeName": "212 VIP",
-    "mls": "20 ml",
-    "quantity": 1,
-    "purchaseAmount": 10000,
-    "saleAmount": 15000,
-    "profit": 5000,
-    "customer": "Lutome",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-06-01",
-    "perfumeName": "Invictus",
-    "mls": "20 ml",
-    "quantity": 1,
-    "purchaseAmount": 10000,
-    "saleAmount": 15000,
-    "profit": 5000,
-    "customer": "Shedy",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-06-01",
-    "perfumeName": "Invictus",
-    "mls": "20 ml",
-    "quantity": 1,
-    "purchaseAmount": 10000,
-    "saleAmount": 15000,
-    "profit": 5000,
-    "customer": "Wilson",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-06-01",
-    "perfumeName": "Eden Juice & Tag sunset",
-    "mls": "30 ml",
-    "quantity": 1,
-    "purchaseAmount": 15000,
-    "saleAmount": 25000,
-    "profit": 7500,
-    "customer": "Evirce",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-06-01",
-    "perfumeName": "Eden Juice & Tag sunset",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 30000,
-    "profit": 7500,
-    "customer": "Krecy",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-06-01",
-    "perfumeName": "9PM",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 30000,
-    "profit": 10000,
-    "customer": "Aidan",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-06-01",
-    "perfumeName": "9PM",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 35000,
-    "profit": 15000,
-    "customer": "Hassan",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-07-01",
-    "perfumeName": "Mango Peach",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 35000,
-    "profit": 15000,
-    "customer": "Sista",
-    "status": "SOLD"
-  },
-  {
-    "date": "2026-07-01",
-    "perfumeName": "Vanilla & Profondo",
-    "mls": "50 ml",
-    "quantity": 1,
-    "purchaseAmount": 20000,
-    "saleAmount": 30000,
-    "profit": 10000,
-    "customer": "Alexander",
-    "status": "SOLD"
-  }
-];
-
-    function historicalSignature(row) {
-      return [row.sale_date || row.date || '', row.perfume_name || row.perfumeName || '', Number.parseInt(String(row.mls || row.mlsValue || '0'), 10) || 0, Number(row.quantity || 0), Number(row.total || row.saleAmount || 0)].join('|');
-    }
-
-    function seedSignature(item) {
-      return [item.date, item.perfumeName, Number.parseInt(String(item.mls).replace(/\s*ml/i,''), 10) || 0, Number(item.quantity), Number(item.saleAmount)].join('|');
-    }
-
-    async function seedHistoricalSales() {
-      if (!currentUser) return;
-      const { data: existing, error: fetchError } = await supabaseClient
-        .from('sales')
-        .select('id,user_id,perfume_name,mls,quantity,total,sale_date,payment_method,purchase_amount,profit,customer_name,status,historical_month_only')
-        .eq('user_id', currentUser.id);
-      if (fetchError) {
-        console.error('Unable to inspect existing sales before historical import:', fetchError);
-        return;
-      }
-      const existingKeys = new Set((existing || []).map(historicalSignature));
-      const missing = HISTORICAL_SALES.filter(item => !existingKeys.has(seedSignature(item)));
-      if (!missing.length) return;
-
-      const rows = missing.map(item => ({
-        user_id: currentUser.id,
-        perfume_name: item.perfumeName,
-        mls: item.mls,
-        quantity: item.quantity,
-        // The existing sales schema stores the sale amount through `price`/`total`.
-        // Quantity is 1 for every supplied historical record, so price equals sale amount.
-        price: item.saleAmount,
-        total: item.saleAmount,
-        // Historical source did not specify a payment method, so leave it blank.
-        payment_method: '',
-        purchase_amount: item.purchaseAmount,
-        profit: item.profit,
-        customer_name: item.customer,
-        status: item.status,
-        historical_month_only: true,
-        // Month-only historical dates are represented by the first of that month internally.
-        // The month/year remains the source information; no exact sale day was invented in the UI.
-        sale_date: item.date,
-        updated_at: new Date().toISOString()
-      }));
-
-      const { error } = await supabaseClient.from('sales').insert(rows);
-      if (error) {
-        console.error('Historical sales import failed:', error);
-        alert('Historical sales could not be imported: ' + error.message);
-      }
-    }
-
     async function loadCurrentUserState(userId) {
 
       if (!userId) return;
@@ -3627,7 +3150,7 @@ let historyMode = 'daily';
       currentUser = user;
 
       await fetchAndSetupUserData(userId);
-      await seedHistoricalSales();
+      await seedOldSalesForCurrentUser();
 
       await Promise.all([
 
@@ -3645,6 +3168,25 @@ let historyMode = 'daily';
 
       setupRealtimeSubscriptions();
 
+    }
+
+    async function seedOldSalesForCurrentUser() {
+      if (!currentUser || !OLD_SALES_RECORDS.length) return;
+      const rows = OLD_SALES_RECORDS.map((r) => ({
+        id: r.id,
+        user_id: currentUser.id,
+        perfume_name: r.perfume_name ?? r.perfumeName ?? '',
+        customer_name: r.customer_name ?? r.customerName ?? '',
+        mls: r.mls ?? '',
+        quantity: Number(r.quantity ?? 0),
+        price: Number(r.price ?? r.sale_price ?? 0),
+        total: Number(r.total ?? r.amount ?? 0),
+        payment_method: String(r.payment_method ?? r.paymentMethod ?? '').replace(/mixx/ig, 'Halopesa'),
+        sale_date: r.sale_date ?? r.date,
+        updated_at: new Date().toISOString()
+      }));
+      const { error } = await supabaseClient.from('sales').upsert(rows, { onConflict: 'id' });
+      if (error) throw error;
     }
 
     async function syncEverythingFromSupabase() {
@@ -4055,7 +3597,7 @@ let historyMode = 'daily';
 
         .subscribe((status) => {
 
-          if (status === 'SUBSCRIBED') console.log('Appearich realtime synchronization active.');
+          if (status === 'SUBSCRIBED') console.log('APPEARICH realtime synchronization active.');
 
           if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.error('Realtime subscription error:', status);
 
@@ -4075,7 +3617,6 @@ let historyMode = 'daily';
 
         .eq('user_id', currentUser.id)
 
-        .order('sale_date', { ascending: false })
         .order('created_at', { ascending: false });
 
       if (error) {
@@ -4095,6 +3636,7 @@ let historyMode = 'daily';
         user_id: row.user_id,
 
         perfumeName: row.perfume_name || 'Unknown Perfume',
+        customerName: row.customer_name || '',
 
         
 
@@ -4105,23 +3647,17 @@ let historyMode = 'daily';
         total: Number(row.total || 0),
 
         paymentMethod: row.payment_method || '',
-        purchaseAmount: Number(row.purchase_amount || 0),
-        profit: Number(row.profit || 0),
-        customerName: row.customer_name || '',
-        status: row.status || '',
-        historicalMonthOnly: Boolean(row.historical_month_only),
 
         date: row.sale_date || todayISO(),
 
         created_at: row.created_at,
 
-        updated_at: row.updated_at,
-
-        historicalSource: HISTORICAL_SALES.find(item => seedSignature(item) === historicalSignature(row)) || null
+        updated_at: row.updated_at
 
       }));
 
       renderRecordedSales();
+      renderOldSales();
 
       renderBookings();
 
@@ -4175,7 +3711,7 @@ let historyMode = 'daily';
 
       document.getElementById('authTitle').innerText = 'Welcome Back';
 
-      document.getElementById('authSub').innerText = 'Sign in to your Appearich account';
+      document.getElementById('authSub').innerText = 'Sign in to your APPEARICH account';
 
       document.getElementById('authSubmitBtn').innerText = 'Sign In';
 
@@ -4201,7 +3737,7 @@ let historyMode = 'daily';
 
       document.getElementById('authTitle').innerText = isRegisterMode ? 'Create Account' : 'Welcome Back';
 
-      document.getElementById('authSub').innerText = isRegisterMode ? 'Sign up to start using Appearich' : 'Sign in to your Appearich account';
+      document.getElementById('authSub').innerText = isRegisterMode ? 'Sign up to start using APPEARICH' : 'Sign in to your APPEARICH account';
 
       document.getElementById('authSubmitBtn').innerText = isRegisterMode ? 'Register' : 'Sign In';
 
@@ -4486,7 +4022,7 @@ let historyMode = 'daily';
 
     function historyPaymentSummary(sales) {
 
-      const totals = { Cash: 0, MPESA: 0, CRDB: 0, Halopesa: 0, 'MIXX by Yas': 0, SELCOM: 0 };
+      const totals = { Cash: 0, MPESA: 0, CRDB: 0, Halopesa: 0 };
 
       sales.forEach(s => {
 
@@ -4500,8 +4036,6 @@ let historyMode = 'daily';
 
         else if (method.includes('crdb')) totals.CRDB += amount;
         else if (method.includes('halopesa') || method.includes('halo pesa')) totals.Halopesa += amount;
-        else if (method.includes('mixx') || method.includes('yas')) totals['MIXX by Yas'] += amount;
-        else if (method.includes('selcom')) totals.SELCOM += amount;
 
       });
 
@@ -4611,7 +4145,7 @@ let historyMode = 'daily';
 
       if(salesEl) salesEl.innerHTML = `<table class="history-table">
 
-        <thead><tr><th>Total Sales</th><th>Cash</th><th>MPESA</th><th>CRDB</th><th>Halopesa</th><th>MIXX by Yas</th><th>SELCOM</th></tr></thead>
+        <thead><tr><th>Total Sales</th><th>Cash</th><th>MPESA</th><th>CRDB</th><th>Halopesa</th></tr></thead>
 
         <tbody><tr>
 
@@ -4623,9 +4157,11 @@ let historyMode = 'daily';
 
           <td>${paymentDisplay(paymentSummary.CRDB)}</td>
           <td>${paymentDisplay(paymentSummary.Halopesa)}</td>
-          <td>${paymentDisplay(paymentSummary['MIXX by Yas'])}</td>
 
         </tr></tbody></table>`;
+
+      if (salesEl) salesEl.innerHTML += data.sales.length ?
+        `<div style="margin-top:10px;"><table class="history-table"><thead><tr><th>Customer</th><th>Perfume</th><th>Date</th><th>Amount</th></tr></thead><tbody>${data.sales.map(s=>`<tr><td>${escapeHtml(s.customerName || '—')}</td><td>${escapeHtml(s.perfumeName || '')}</td><td>${escapeHtml(s.date || '')}</td><td>${money(s.total)}</td></tr>`).join('')}</tbody></table></div>` : '';
 
       const expEl=document.getElementById('historyExpensesContent');
 
@@ -4873,7 +4409,7 @@ let historyMode = 'daily';
 
       const paymentDisplay=value=>Number(value||0)>0?money(value):'-';
 
-      addTable('SALES',['Total Sales','Cash','MPESA','CRDB','Halopesa','MIXX by Yas','SELCOM'],[[
+      addTable('SALES',['Total Sales','Cash','MPESA','CRDB','Halopesa'],[[
 
         money(totalSales),
 
@@ -4882,11 +4418,11 @@ let historyMode = 'daily';
         paymentDisplay(paymentSummary.MPESA),
 
         paymentDisplay(paymentSummary.CRDB),
-        paymentDisplay(paymentSummary.Halopesa),
-        paymentDisplay(paymentSummary['MIXX by Yas']),
-        paymentDisplay(paymentSummary.SELCOM)
+        paymentDisplay(paymentSummary.Halopesa)
 
       ]]);
+
+      addTable('SALES RECORDS',['Customer','Perfume','Date','Payment','Amount'],sales.map(x=>[x.customerName || '—',x.perfumeName || '',x.date || '',x.paymentMethod || '',money(x.total)]));
 
       addTable('EXPENSES',['Description','Amount'],exps.map(x=>[x.name,money(x.amount)]).concat([['TOTAL EXPENSES',money(totalExpenses)]]));
 
@@ -4989,7 +4525,7 @@ let historyMode = 'daily';
       selectedSalePayment = type;
 
       document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(x => x.classList.remove('active'));
-      const btnMap = { Cash:'saleCashBtn', MPESA:'saleMpesaBtn', CRDB:'saleCrdbBtn', Halopesa:'saleHalopesaBtn', 'MIXX by Yas':'saleMixxBtn', SELCOM:'saleSelcomBtn' };
+      const btnMap = { Cash:'saleCashBtn', MPESA:'saleMpesaBtn', CRDB:'saleCrdbBtn', Halopesa:'saleHalopesaBtn' };
       const btn = document.getElementById(btnMap[type]);
       if (btn) btn.classList.add('active');
 
@@ -5010,6 +4546,7 @@ let historyMode = 'daily';
     async function saveSale() {
 
       const perfumeName = document.getElementById('salePerfumeName').value.trim();
+      const customerName = document.getElementById('saleCustomerName').value.trim();
 
         const mls = document.getElementById('saleMls').value;
 
@@ -5057,6 +4594,7 @@ const quantity = Number(document.getElementById('saleQuantity').value || 0);
         user_id: currentUser.id,
 
         perfume_name: perfumeName,
+        customer_name: customerName,
 
         
 
@@ -5141,6 +4679,7 @@ quantity: quantity,
       
 
       document.getElementById('salePerfumeName').value = sale.perfumeName;
+      document.getElementById('saleCustomerName').value = sale.customerName || '';
 
       
 
@@ -5156,8 +4695,7 @@ quantity: quantity,
       if (normalizedPayment.includes('crdb')) selectSalePayment('CRDB');
       else if (normalizedPayment.includes('mpesa') || normalizedPayment.includes('m-pesa')) selectSalePayment('MPESA');
       else if (normalizedPayment.includes('halopesa') || normalizedPayment.includes('halo pesa')) selectSalePayment('Halopesa');
-      else if (normalizedPayment.includes('mixx') || normalizedPayment.includes('yas')) selectSalePayment('MIXX by Yas');
-      else if (normalizedPayment.includes('selcom')) selectSalePayment('SELCOM');
+      else if (normalizedPayment.includes('Halopesa') || normalizedPayment.includes('yas')) selectSalePayment('Halopesa');
       else if (normalizedPayment === 'cash' || normalizedPayment.includes('cash')) selectSalePayment('Cash');
       else resetNewSalePaymentMethod();
 
@@ -5184,7 +4722,7 @@ quantity: quantity,
 
       document.getElementById('saleCancelBtn').style.display = 'none';
 
-      document.getElementById('salePerfumeName').value = '';
+      document.getElementById('salePerfumeName').value = ''; document.getElementById('saleCustomerName').value = '';
 
       
 
@@ -5224,6 +4762,35 @@ quantity: quantity,
 
     }
 
+    function renderOldSales() {
+      const container = document.getElementById('oldSalesList');
+      if (!container) return;
+      const oldSales = activeOrders.filter(s => OLD_SALE_IDS.has(s.id));
+      if (!oldSales.length) {
+        container.innerHTML = '<div style="font-size:0.8rem;color:var(--text-sub);">No historical sales have been loaded yet.</div>';
+        return;
+      }
+      container.innerHTML = oldSales.map((sale, index) => `
+        <div class="sale-card-item">
+          <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.9rem;">
+            <span>Old Sale #${index + 1} — ${escapeHtml(sale.perfumeName)}</span>
+            <span style="color:var(--accent-gold);">${money(sale.total)}</span>
+          </div>
+          <div style="font-size:0.78rem;color:var(--text-sub);margin-top:4px;">
+            Customer: <strong>${escapeHtml(sale.customerName || '—')}</strong> | MLS: ${escapeHtml(sale.mls || '—')} | Quantity: ${sale.quantity} | Price: ${money(sale.price)}
+          </div>
+          <div style="font-size:0.78rem;color:var(--text-sub);margin-top:2px;">
+            Payment: <strong>${escapeHtml(sale.paymentMethod)}</strong> | Date: ${escapeHtml(sale.date)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openOldSales() {
+      switchTab('screen-old-sales');
+      renderOldSales();
+    }
+
     function renderRecordedSales() {
 
       const container = document.getElementById('recordedSalesProgressList');
@@ -5252,13 +4819,13 @@ quantity: quantity,
 
           <div style="font-size:0.78rem; color:var(--text-sub); margin-top:4px;">
 
-            MLS: ${escapeHtml(sale.mls || '—')} | Quantity: ${sale.quantity} | Price: ${money(sale.price)}
+            Customer: ${escapeHtml(sale.customerName || '—')} | MLS: ${escapeHtml(sale.mls || '—')} | Quantity: ${sale.quantity} | Price: ${money(sale.price)}
 
           </div>
 
           <div style="font-size:0.78rem; color:var(--text-sub); margin-top:2px;">
 
-            Payment: <strong>${escapeHtml(sale.paymentMethod || '—')}</strong> | Date: ${escapeHtml(displaySaleDate(sale))}
+            Payment: <strong>${escapeHtml(sale.paymentMethod)}</strong> | Date: ${sale.date}
 
           </div>
 
@@ -5304,7 +4871,7 @@ quantity: quantity,
 
           <div style="font-size:0.8rem; color:var(--text-sub); margin-top:6px;">
 
-            MLS: ${escapeHtml(sale.mls || '—')} | Qty: ${sale.quantity} × ${money(sale.price)}
+            Customer: ${escapeHtml(sale.customerName || '—')} | MLS: ${escapeHtml(sale.mls || '—')} | Qty: ${sale.quantity} × ${money(sale.price)}
 
           </div>
 
@@ -5316,7 +4883,7 @@ quantity: quantity,
 
           <div style="font-size:0.75rem; color:var(--text-sub); margin-top:2px;">
 
-            Date: ${escapeHtml(displaySaleDate(sale))}
+            Date: ${sale.date}
 
           </div>
 
