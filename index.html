@@ -2426,14 +2426,14 @@
 
           <div class="payment-main-grid" style="margin-top:8px;">
 
-            <button id="saleCrdbBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CRDB')">CRDB</button>
 
             <button id="saleLIPA-MPESABtn" type="button" class="pay-option-btn" onclick="selectSalePayment('LIPA-MPESA')">LIPA-MPESA</button>
+            <button id="saleCrdbBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CRDB')">CRDB</button>
 
-            <button id="saleMixxBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('Yas')">Yas</button>
+
 
             <button id="saleSelcomBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('SELCOM')">SELCOM</button>
-            <button type="button" class="pay-option-btn" style="display:none">LIPA-MPESA</button>
+
 
           </div>
 
@@ -4211,7 +4211,7 @@ let historyMode = 'daily';
 
     function historyPaymentSummary(sales) {
 
-      const totals = { Cash: 0, MPESA: 0, CRDB: 0, 'LIPA-MPESA': 0, 'Yas': 0, SELCOM: 0 };
+      const totals = { Cash: 0, MPESA: 0, 'LIPA-MPESA': 0, CRDB: 0, SELCOM: 0 };
 
       sales.forEach(s => {
 
@@ -4221,12 +4221,13 @@ let historyMode = 'daily';
 
         if (method === 'cash' || method.includes('cash')) totals.Cash += amount;
 
+        else if (method.includes('lipa-mpesa')) totals['LIPA-MPESA'] += amount;
         else if (method.includes('mpesa') || method.includes('m-pesa')) totals.MPESA += amount;
 
         else if (method.includes('crdb')) totals.CRDB += amount;
-        else if (method.includes('lipa-mpesa') || method.includes('lipa-mpesa')) totals['LIPA-MPESA'] += amount;
+
         else if (method.includes('selcom')) totals.SELCOM += amount;
-        else if (method.includes('mixx') || method.includes('yas')) totals['Yas'] += amount;
+
 
       });
 
@@ -4336,7 +4337,7 @@ let historyMode = 'daily';
 
       if(salesEl) salesEl.innerHTML = `<table class="history-table">
 
-        <thead><tr><th>Total Sales</th><th>Cash</th><th>MPESA</th><th>CRDB</th><th>LIPA-MPESA</th><th>Yas</th></tr></thead>
+        <thead><tr><th>Total Sales</th><th>Cash</th><th>MPESA</th><th>LIPA-MPESA</th><th>CRDB</th><th>SELCOM</th></tr></thead>
 
         <tbody><tr>
 
@@ -4346,10 +4347,11 @@ let historyMode = 'daily';
 
           <td>${paymentDisplay(paymentSummary.MPESA)}</td>
 
-          <td>${paymentDisplay(paymentSummary.CRDB)}</td>
+
           <td>${paymentDisplay(paymentSummary['LIPA-MPESA'])}</td>
+          <td>${paymentDisplay(paymentSummary.CRDB)}</td>
           <td>${paymentDisplay(paymentSummary.SELCOM)}</td>
-          <td>${paymentDisplay(paymentSummary['Yas'])}</td>
+
 
         </tr></tbody></table>`;
 
@@ -4599,7 +4601,7 @@ let historyMode = 'daily';
 
       const paymentDisplay=value=>Number(value||0)>0?money(value):'-';
 
-      addTable('SALES',['Total Sales','Cash','MPESA','CRDB','LIPA-MPESA','Yas','SELCOM'],[[
+      addTable('SALES',['Total Sales','Cash','MPESA','LIPA-MPESA','CRDB','SELCOM'],[[
 
         money(totalSales),
 
@@ -4607,10 +4609,11 @@ let historyMode = 'daily';
 
         paymentDisplay(paymentSummary.MPESA),
 
-        paymentDisplay(paymentSummary.CRDB),
         paymentDisplay(paymentSummary['LIPA-MPESA']),
-        paymentDisplay(paymentSummary['Yas'])
+        paymentDisplay(paymentSummary.CRDB),
 
+
+        paymentDisplay(paymentSummary.SELCOM)
       ]]);
 
       addTable('EXPENSES',['Description','Amount'],exps.map(x=>[x.name,money(x.amount)]).concat([['TOTAL EXPENSES',money(totalExpenses)]]));
@@ -4715,7 +4718,7 @@ let historyMode = 'daily';
       selectedSalePayment = type;
 
       document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(x => x.classList.remove('active'));
-      const btnMap = { Cash:'saleCashBtn', MPESA:'saleMpesaBtn', CRDB:'saleCrdbBtn', 'LIPA-MPESA':'saleLIPA-MPESABtn', 'Yas':'saleMixxBtn', SELCOM:'saleSelcomBtn' };
+      const btnMap = { Cash:'saleCashBtn', MPESA:'saleMpesaBtn', 'LIPA-MPESA':'saleLIPA-MPESABtn', CRDB:'saleCrdbBtn', SELCOM:'saleSelcomBtn' };
       const btn = document.getElementById(btnMap[type]);
       if (btn) btn.classList.add('active');
 
@@ -4884,9 +4887,9 @@ quantity: quantity,
       const normalizedPayment = String(sale.paymentMethod || '').trim().toLowerCase();
       if (normalizedPayment.includes('crdb')) selectSalePayment('CRDB');
       else if (normalizedPayment.includes('mpesa') || normalizedPayment.includes('m-pesa')) selectSalePayment('MPESA');
-      else if (normalizedPayment.includes('lipa-mpesa') || normalizedPayment.includes('lipa-mpesa')) selectSalePayment('LIPA-MPESA');
+      else if (normalizedPayment.includes('lipa-mpesa')) selectSalePayment('LIPA-MPESA');
       else if (normalizedPayment.includes('selcom')) selectSalePayment('SELCOM');
-      else if (normalizedPayment.includes('mixx') || normalizedPayment.includes('yas')) selectSalePayment('Yas');
+
       else if (normalizedPayment === 'cash' || normalizedPayment.includes('cash')) selectSalePayment('Cash');
       else resetNewSalePaymentMethod();
 
