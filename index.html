@@ -39,7 +39,6 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1909,47 +1908,26 @@
 .history-note{font-size:.68rem;color:var(--text-sub);margin-top:6px;line-height:1.35}
 
     /* OLD SALES - PRESERVED IMPORT HISTORY */
-
     .monthly-review-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-
     .old-sales-screen{padding-bottom:95px}
-
     .old-sales-toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
-
     .old-sales-import-btn{background:var(--accent-gold);color:#111;border:none;border-radius:12px;padding:10px 14px;font-weight:900;font-size:.78rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-
     .old-sales-search{flex:1;min-width:180px;background:var(--input-bg);border:1.5px solid var(--input-border);border-radius:12px;padding:10px 12px;color:var(--text-main);font-size:.82rem;outline:none}
-
     .old-sales-note{font-size:.7rem;color:var(--text-sub);line-height:1.4;margin-bottom:12px}
-
     .old-sales-batch{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 4px 12px var(--shadow-color)}
-
     .old-sales-batch-title{font-size:.82rem;font-weight:900;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-
     .old-sales-batch-meta{font-size:.68rem;color:var(--text-sub);font-weight:600}
-
     .old-sales-table-wrap{overflow-x:auto;max-height:62vh;overflow-y:auto;border:1px solid var(--card-border);border-radius:10px}
-
     .old-sales-table{width:max-content;min-width:100%;border-collapse:collapse;font-size:.72rem}
-
     .old-sales-table th{position:sticky;top:0;background:var(--card-bg-sub);color:var(--text-sub);font-size:.67rem;font-weight:900;text-align:left;padding:8px 7px;border-bottom:1px solid var(--card-border);white-space:nowrap;z-index:2}
-
     .old-sales-table td{padding:8px 7px;border-bottom:1px solid var(--card-border);vertical-align:top;white-space:nowrap}
-
     .old-sales-actions-cell{display:flex;gap:5px;align-items:center;white-space:nowrap}
-
     .old-sales-edit-input{min-width:90px;width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid var(--card-border);border-radius:8px;background:var(--card-bg-sub);color:var(--text-main);font-size:.72rem;outline:none}
-
     .old-sales-edit-input:focus{border-color:var(--accent-gold);box-shadow:0 0 0 2px var(--accent-gold-light)}
-
     .old-sales-table tr:last-child td{border-bottom:none}
-
     .old-sales-empty{color:var(--text-sub);text-align:center;padding:18px 8px;font-size:.78rem}
-
     .old-sales-count{font-size:.68rem;color:var(--text-sub);margin-bottom:10px}
-
     .old-sales-home-btn{width:100%;background:var(--card-bg);border:1.5px solid var(--accent-gold);color:var(--accent-gold);padding:11px;border-radius:14px;font-weight:900;font-size:.8rem;cursor:pointer;margin-top:4px}
-
   </style>
 
 </head>
@@ -2193,13 +2171,10 @@
       </div>
 
       <div class="monthly-review-actions">
-
       <button class="monthly-review-btn" onclick="openMonthlyReview()">Monthly Review</button>
 
       <button class="monthly-review-btn" onclick="openOldSales()">OLD SALES</button>
-
       <button class="monthly-review-btn" onclick="switchTab('screen-expenses'); renderExpenses();">Expenses</button>
-
       </div>
 
     </div>
@@ -2278,7 +2253,7 @@
 
     <div class="history-section-card" id="historyDebitCard">
 
-      &lt;button class="history-section-header" onclick="toggleHistorySection('historyDebitCard')"&gt;&lt;span class="history-section-title"&gt;&lt;i class="fa-solid fa-hand-holding-dollar"&gt;&lt;/i&gt; DEBT COLLECTION&lt;/span&gt;&lt;i class="fa-solid fa-chevron-down history-section-chevron"&gt;&lt;/i&gt;&lt;/button&gt;
+      <button class="history-section-header" onclick="toggleHistorySection('historyDebitCard')"><span class="history-section-title"><i class="fa-solid fa-hand-holding-dollar"></i> DEBIT COLLECTION</span><i class="fa-solid fa-chevron-down history-section-chevron"></i></button>
 
       <div class="history-section-content"><button class="history-add-btn" onclick="openHistoryEntryModal('debit')">+ ADD DEBIT COLLECTION</button><div id="historyDebitContent"></div></div>
 
@@ -2371,13 +2346,9 @@
       </div>
 
       <div class="form-group">
-
         <label>Customer Name</label>
-
         <input id="saleCustomerName" type="text" placeholder="e.g. John">
-
       </div>
-
       <div class="form-row">
 
         <div class="form-group">
@@ -2452,6 +2423,7 @@
 
           <div id="saleMobileBox" style="display:contents">
 
+
           <div class="payment-main-grid" style="margin-top:8px;">
 
             <button id="saleCrdbBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CRDB')">CRDB</button>
@@ -2461,7 +2433,6 @@
             <button id="saleMixxBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('Yas')">Yas</button>
 
             <button id="saleSelcomBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('SELCOM')">SELCOM</button>
-
             <button type="button" class="pay-option-btn" style="display:none">HaloPesa</button>
 
           </div>
@@ -2942,15 +2913,15 @@
 
       <div class="form-group"><label id="historyEntryNameLabel">Name</label><input id="historyEntryName" type="text"></div>
 
-      &lt;div class="form-group"&gt;&lt;label&gt;Amount (TZS)&lt;/label&gt;&lt;input id="historyEntryAmount" class="number-control" type="number" min="0" step="100" placeholder="0"&gt;&lt;/div&gt;
+      <div class="form-group"><label>Amount (TZS)</label><input id="historyEntryAmount" class="number-control" type="number" min="0" step="100" placeholder="0"></div>
 
-      &lt;div class="form-group"&gt;&lt;label&gt;Destination *&lt;/label&gt;&lt;div class="payment-main-grid"&gt;&lt;button type="button" id="historyDestinationBalance" class="pay-option-btn" onclick="selectHistoryDestination('balance')"&gt;&lt;i class="fa-solid fa-scale-balanced"&gt;&lt;/i&gt;&lt;span&gt;Add to Balance&lt;/span&gt;&lt;/button&gt;&lt;button type="button" id="historyDestinationCash" class="pay-option-btn" onclick="selectHistoryDestination('cash')"&gt;&lt;i class="fa-solid fa-wallet"&gt;&lt;/i&gt;&lt;span&gt;Add to Total Cash Available&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+      <div class="form-group"><label>Date</label><input id="historyEntryDate" class="date-control" type="date"></div>
 
-      &lt;div class="form-group"&gt;&lt;label&gt;Date&lt;/label&gt;&lt;input id="historyEntryDate" class="date-control" type="date"&gt;&lt;/div&gt;
+      <button class="sales-save-btn" onclick="saveHistoryEntry()">Save Entry</button>
 
-      &lt;button class="sales-save-btn" onclick="saveHistoryEntry()"&gt;Save Entry&lt;/button&gt;
+      <button id="historyEntryCancelEdit" class="reorder-btn" style="width:100%;margin-top:8px;display:none" onclick="cancelHistoryEntryEdit()">Cancel Edit</button>
 
-      &lt;button id="historyEntryCancelEdit" class="reorder-btn" style="width:100%;margin-top:8px;display:none" onclick="cancelHistoryEntryEdit()"&gt;Cancel Edit&lt;/button&gt;
+    </div>
 
   </div>
 
@@ -3001,51 +2972,30 @@
   </nav>
 
   <!-- SCREEN: OLD SALES / IMPORTED SALES HISTORY -->
-
   <div id="screen-old-sales" class="app-screen old-sales-screen">
-
     <div class="section-title">
-
       <i class="fa-solid fa-clock-rotate-left" style="color:var(--accent-gold);"></i> OLD SALES
-
     </div>
 
     <div class="sales-entry-card">
-
       <div class="old-sales-toolbar">
-
         <button class="old-sales-import-btn" type="button" onclick="document.getElementById('oldSalesFileInput').click()">
-
           <i class="fa-solid fa-file-excel"></i> Import Excel
-
         </button>
-
         <input id="oldSalesFileInput" type="file" accept=".xlsx,.xls" style="display:none" onchange="importOldSalesExcel(event)">
-
         <input id="oldSalesSearch" class="old-sales-search" type="search" placeholder="Search old sales..." oninput="renderOldSales()">
-
       </div>
-
       <div class="old-sales-note">
-
         Imported records stay in their original Excel order. Later imports are appended and do not replace earlier imports. Historical values are displayed as imported and are not sorted or recalculated.
-
       </div>
-
       <div id="oldSalesCount" class="old-sales-count"></div>
-
       <div id="oldSalesContent"></div>
-
     </div>
 
     <button class="old-sales-home-btn" onclick="switchTab('screen-home', document.getElementById('nav-home-btn'))">
-
       <i class="fa-solid fa-house"></i> Back to Home
-
     </button>
-
   </div>
-
   <script>
 
     const SUPABASE_URL = 'https://zudqubbglwphfxaviqsg.supabase.co';
@@ -3069,9 +3019,7 @@
     
 
     let oldSalesImports = [];
-
       oldSalesImports = [];
-
     let activeOrders = [];
 
     let expenses = [];
@@ -3093,8 +3041,6 @@ let historyMode = 'daily';
     let capitalInjections = [];
 
     let debitCollections = [];
-    let historyEntryDestination = null;
-    let historyEntryDestinations = JSON.parse(localStorage.getItem('appearich_history_entry_destinations') || '{}');
 
     let reviewMode = 'daily';
 
@@ -3530,12 +3476,11 @@ let historyMode = 'daily';
 
       document.getElementById('expenseDate').value = todayISO();
 
-      const sessionResultPromise = Promise.race([supabaseClient.auth.getSession(), new Promise(function(resolve){ setTimeout(function(){ resolve({ data: { session: null }, error: new Error('Session check timeout') }); }, 5000); })]);
+      const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
 
       const isPasswordRecovery = new URLSearchParams(window.location.search).has('code') || /type=recovery/i.test(window.location.hash) || window.location.hash.includes('access_token=');
 
       setTimeout(async () => {
-        const { data: { session }, error: sessionError } = await sessionResultPromise;
 
         document.getElementById('splash-screen').style.opacity = '0';
 
@@ -3676,7 +3621,6 @@ let historyMode = 'daily';
         user_id: row.user_id,
 
         customerName: row.customer_name || '',
-
         perfumeName: row.perfume_name || 'Unknown Perfume',
 
         
@@ -3732,7 +3676,6 @@ let historyMode = 'daily';
       switchTab('screen-home', document.getElementById('nav-home-btn'));
 
       loadOldSalesImports();
-
       document.getElementById('heroGreeting').innerText = `Welcome, ${currentUsername}!`;
 
       document.getElementById('profName').innerText = currentUsername;
@@ -3836,6 +3779,7 @@ let historyMode = 'daily';
         alert('Registration successful!');
 
       } else {
+
 
         const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
 
@@ -3942,353 +3886,207 @@ let historyMode = 'daily';
     }
 
     function oldSalesStorageKey() {
-
       return `appearich_old_sales_${currentUser?.id || 'guest'}`;
-
     }
 
     function loadOldSalesImports() {
-
       try {
-
         const saved = localStorage.getItem(oldSalesStorageKey());
-
         oldSalesImports = saved ? JSON.parse(saved) : [];
-
       } catch (e) {
-
         console.warn('Could not load Old Sales imports:', e);
-
         oldSalesImports = [];
-
       }
-
       renderOldSales();
-
     }
 
     function saveOldSalesImports() {
-
       try {
-
         localStorage.setItem(oldSalesStorageKey(), JSON.stringify(oldSalesImports));
-
       } catch (e) {
-
         console.error('Could not save Old Sales imports:', e);
-
         alert('Old Sales could not be saved on this device. Please check browser storage permissions.');
-
       }
-
     }
 
     function openOldSales() {
-
       switchTab('screen-old-sales', null);
-
       loadOldSalesImports();
-
       const search = document.getElementById('oldSalesSearch');
-
       if (search) search.focus();
-
     }
 
     async function importOldSalesExcel(event) {
-
       const input = event.target;
-
       const files = Array.from(input.files || []);
-
       if (!files.length) return;
 
       if (typeof XLSX === 'undefined') {
-
         alert('Excel import is unavailable because the Excel reader could not be loaded.');
-
         input.value = '';
-
         return;
-
       }
 
       let importedRows = 0;
-
       try {
-
         for (const file of files) {
-
           const buffer = await file.arrayBuffer();
-
           const workbook = XLSX.read(buffer, { type: 'array', cellDates: true });
-
           for (const sheetName of (workbook.SheetNames || [])) {
-
             const ws = workbook.Sheets[sheetName];
-
             if (!ws) continue;
 
             const matrix = XLSX.utils.sheet_to_json(ws, {
-
               header: 1,
-
               defval: '',
-
               raw: false,
-
               blankrows: true
-
             });
 
             if (!matrix.length) continue;
 
             let headerIndex = 0;
-
             while (headerIndex < matrix.length && matrix[headerIndex].every(v => String(v ?? '').trim() === '')) headerIndex++;
-
             if (headerIndex >= matrix.length) continue;
 
             const headers = matrix[headerIndex].map((v, i) => {
-
               const text = String(v ?? '').trim();
-
               return text || `Column ${i + 1}`;
-
             });
 
             const rows = matrix.slice(headerIndex + 1).map(row => {
-
               const cells = [];
-
               for (let i = 0; i < headers.length; i++) cells.push(row[i] ?? '');
-
               return cells;
-
             });
 
             if (!rows.length) continue;
 
             oldSalesImports.push({
-
               id: `${Date.now()}_${Math.random().toString(36).slice(2)}`,
-
               fileName: file.name,
-
               sheetName,
-
               importedAt: new Date().toISOString(),
-
               headers,
-
               rows
-
             });
-
             importedRows += rows.length;
-
           }
-
         }
 
         saveOldSalesImports();
-
         renderOldSales();
-
         alert(`${importedRows} old sales row${importedRows === 1 ? '' : 's'} imported successfully. Existing imports were kept.`);
-
       } catch (error) {
-
         console.error('Old Sales Excel import failed:', error);
-
         alert('Could not import the Excel file: ' + (error.message || 'Unknown error.'));
-
       } finally {
-
         input.value = '';
-
       }
-
     }
 
     function renderOldSales() {
-
       const container = document.getElementById('oldSalesContent');
-
       const countEl = document.getElementById('oldSalesCount');
-
       if (!container) return;
 
       const query = String(document.getElementById('oldSalesSearch')?.value || '').trim().toLowerCase();
-
       let visibleCount = 0;
-
       let globalNo = 0;
 
       if (!oldSalesImports.length) {
-
         if (countEl) countEl.textContent = 'No imported old sales yet.';
-
         container.innerHTML = '<div class="old-sales-empty">Import an Excel (.xlsx or .xls) file to view your historical sales.</div>';
-
         return;
-
       }
 
       const batches = oldSalesImports.map(batch => {
-
         const rows = Array.isArray(batch.rows) ? batch.rows : [];
-
         const headers = Array.isArray(batch.headers) ? batch.headers : [];
-
         const filtered = rows.map((row, index) => ({ row, index })).filter(item =>
-
           !query || item.row.some(cell => String(cell ?? '').toLowerCase().includes(query))
-
         );
 
         visibleCount += filtered.length;
 
         const headerHasNo = headers.some(h => String(h).trim().toLowerCase() === 'no.');
-
         const headerHtml = (headerHasNo ? [] : ['No.'])
-
           .concat(headers, ['Actions'])
-
           .map(h => `<th>${escapeHtml(String(h))}</th>`).join('');
 
         const bodyHtml = filtered.map(item => {
-
           const row = item.row;
-
           const originalIndex = item.index;
-
           globalNo++;
-
           const noCell = headerHasNo ? '' : `<td>${globalNo}</td>`;
-
           const cells = headers.map((_, i) => `<td>${escapeHtml(String(row[i] ?? ''))}</td>`).join('');
-
           const actions = `<td class="old-sales-actions-cell"><button class="small-action" type="button" onclick="editOldSalesRow('${escapeHtml(batch.id)}', ${originalIndex})"><i class="fa-solid fa-pen"></i> Edit</button><button class="small-action delete" type="button" onclick="deleteOldSalesRow('${escapeHtml(batch.id)}', ${originalIndex})"><i class="fa-solid fa-trash"></i> Delete</button></td>`;
-
           return `<tr id="old-sales-row-${escapeHtml(batch.id)}-${originalIndex}">${noCell}${cells}${actions}</tr>`;
-
         }).join('');
 
         if (!filtered.length) return '';
 
         return `
-
           <div class="old-sales-batch">
-
             <div class="old-sales-batch-title">
-
               <span>${escapeHtml(batch.fileName || 'Imported Excel')}</span>
-
               <span class="old-sales-batch-meta">${escapeHtml(batch.sheetName || '')}</span>
-
             </div>
-
             <div class="old-sales-table-wrap">
-
               <table class="old-sales-table">
-
                 <thead><tr>${headerHtml}</tr></thead>
-
                 <tbody>${bodyHtml}</tbody>
-
               </table>
-
             </div>
-
           </div>
-
         `;
-
       }).join('');
 
       const storedCount = oldSalesImports.reduce((n,b) => n + (Array.isArray(b.rows) ? b.rows.length : 0), 0);
-
       if (countEl) {
-
         countEl.textContent = query
-
           ? `${visibleCount} matching row${visibleCount === 1 ? '' : 's'} shown`
-
           : `${storedCount} historical row${storedCount === 1 ? '' : 's'} stored`;
-
       }
 
       container.innerHTML = batches || '<div class="old-sales-empty">No matching old sales found.</div>';
-
     }
 
     function editOldSalesRow(batchId, rowIndex) {
-
       const batch = oldSalesImports.find(b => String(b.id) === String(batchId));
-
       if (!batch || !Array.isArray(batch.rows) || !batch.rows[rowIndex]) return;
-
       const rowEl = document.getElementById(`old-sales-row-${batchId}-${rowIndex}`);
-
       if (!rowEl) return;
-
       const row = batch.rows[rowIndex];
-
       const headers = Array.isArray(batch.headers) ? batch.headers : [];
-
       const headerHasNo = headers.some(h => String(h).trim().toLowerCase() === 'no.');
-
       const noCell = headerHasNo ? '' : `<td>${rowIndex + 1}</td>`;
-
       const inputs = headers.map((h, i) => `<td><input class="old-sales-edit-input" data-old-sales-col="${i}" value="${escapeHtml(String(row[i] ?? ''))}" aria-label="${escapeHtml(String(h))}"></td>`).join('');
-
       rowEl.innerHTML = `${noCell}${inputs}<td class="old-sales-actions-cell"><button class="small-action" type="button" onclick="saveOldSalesRow('${escapeHtml(batchId)}', ${rowIndex})"><i class="fa-solid fa-check"></i> Save</button><button class="small-action" type="button" onclick="renderOldSales()"><i class="fa-solid fa-xmark"></i> Cancel</button></td>`;
-
       rowEl.querySelector('.old-sales-edit-input')?.focus();
-
     }
 
     function saveOldSalesRow(batchId, rowIndex) {
-
       const batch = oldSalesImports.find(b => String(b.id) === String(batchId));
-
       const rowEl = document.getElementById(`old-sales-row-${batchId}-${rowIndex}`);
-
       if (!batch || !rowEl) return;
-
       const inputs = Array.from(rowEl.querySelectorAll('.old-sales-edit-input'));
-
       if (!batch.rows[rowIndex]) return;
-
       inputs.forEach((input, i) => { batch.rows[rowIndex][i] = input.value; });
-
       saveOldSalesImports();
-
       renderOldSales();
-
     }
 
     function deleteOldSalesRow(batchId, rowIndex) {
-
       const batch = oldSalesImports.find(b => String(b.id) === String(batchId));
-
       if (!batch || !Array.isArray(batch.rows) || !batch.rows[rowIndex]) return;
-
       if (!confirm('Delete this imported historical sale? This cannot be undone.')) return;
-
       batch.rows.splice(rowIndex, 1);
-
       if (!batch.rows.length) {
-
         oldSalesImports = oldSalesImports.filter(b => String(b.id) !== String(batchId));
-
       }
-
       saveOldSalesImports();
-
       renderOldSales();
-
     }
 
     function openHistory() {
@@ -4426,11 +4224,8 @@ let historyMode = 'daily';
         else if (method.includes('mpesa') || method.includes('m-pesa')) totals.MPESA += amount;
 
         else if (method.includes('crdb')) totals.CRDB += amount;
-
         else if (method.includes('halopesa') || method.includes('halo pesa')) totals.Halopesa += amount;
-
         else if (method.includes('selcom')) totals.SELCOM += amount;
-
         else if (method.includes('mixx') || method.includes('yas')) totals['Yas'] += amount;
 
       });
@@ -4465,9 +4260,9 @@ let historyMode = 'daily';
 
         const dt=debits.reduce((a,x)=>a+Number(x.amount||0),0);
 
-        const balanceAdditions=caps.filter(e=&gt;getHistoryDestination('capital',e.id)==='balance').reduce((a,x)=&gt;a+Number(x.amount||0),0)+debits.filter(e=&gt;getHistoryDestination('debit',e.id)==='balance').reduce((a,x)=&gt;a+Number(x.amount||0),0);
+        return {date,st,et,ct,dt,balance:st-et};
 
-        return {date,st,et,ct,dt,balance:st-et+balanceAdditions};
+      });
 
     }
 
@@ -4495,27 +4290,27 @@ let historyMode = 'daily';
 
         .reduce((a,x)=>a+Number(x.total||0),0);
 
-      const balanceCapital=data.caps.filter(e=&gt;getHistoryDestination('capital',e.id)==='balance').reduce((a,x)=&gt;a+Number(x.amount||0),0);
+      const capital = data.caps.reduce((a,x)=>a+Number(x.amount||0),0);
 
-      const balanceDebit=data.debits.filter(e=&gt;getHistoryDestination('debit',e.id)==='balance').reduce((a,x)=&gt;a+Number(x.amount||0),0);
+      const debit = data.debits.reduce((a,x)=>a+Number(x.amount||0),0);
 
-      const cashCapital=data.caps.filter(e=&gt;getHistoryDestination('capital',e.id)==='cash').reduce((a,x)=&gt;a+Number(x.amount||0),0);
+      const cashAvailable = cashSales + capital + debit;
 
-      const cashDebit=data.debits.filter(e=&gt;getHistoryDestination('debit',e.id)==='cash').reduce((a,x)=&gt;a+Number(x.amount||0),0);
+      const cashAfterExpenses = cashAvailable - totalExpenses;
 
-      const cashAvailable=cashSales+cashCapital+cashDebit;
+      const crdbSales = data.sales.filter(s => String(s.paymentMethod||'').toLowerCase().includes('crdb'))
 
-      const baseBalance=totalSales-totalExpenses;
+        .reduce((a,x)=>a+Number(x.total||0),0);
 
-      const balance=baseBalance+balanceCapital+balanceDebit;
+      const crdbDeposit = crdbSales + cashAvailable;
 
-      const crdbSales=data.sales.filter(s=&gt;String(s.paymentMethod||'').toLowerCase().includes('crdb'))
+      const summary = document.getElementById('historyDailySummary');
 
-        .reduce((a,x)=&gt;a+Number(x.total||0),0);
+      if (summary) {
 
-      const crdbDeposit=cashAvailable-totalExpenses+crdbSales;
+        if (historyMode === 'daily') summary.innerHTML = '';
 
-      const summary=document.getElementById('historyDailySummary');
+        else {
 
           const rows=historyDailyRows(data);
 
@@ -4552,11 +4347,8 @@ let historyMode = 'daily';
           <td>${paymentDisplay(paymentSummary.MPESA)}</td>
 
           <td>${paymentDisplay(paymentSummary.CRDB)}</td>
-
           <td>${paymentDisplay(paymentSummary.Halopesa)}</td>
-
           <td>${paymentDisplay(paymentSummary.SELCOM)}</td>
-
           <td>${paymentDisplay(paymentSummary['Yas'])}</td>
 
         </tr></tbody></table>`;
@@ -4595,9 +4387,9 @@ let historyMode = 'daily';
 
           <button class="small-action delete" onclick="deleteHistoryEntry('debit','${e.id}')">Delete</button></td></tr>`).join('')}
 
-        &lt;tr class="history-total"&gt;&lt;td&gt;TOTAL DEBT COLLECTION&lt;/td&gt;&lt;td&gt;${money(debit)}&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;` :
+        <tr class="history-total"><td>TOTAL DEBIT COLLECTION</td><td>${money(debit)}</td><td></td></tr></tbody></table>` :
 
-        '&lt;div class="history-empty"&gt;No debt collections recorded for this period.&lt;/div&gt;';
+        '<div class="history-empty">No debit collections recorded for this period.</div>';
 
       const recon=document.getElementById('historyReconContent');
 
@@ -4607,33 +4399,33 @@ let historyMode = 'daily';
 
         <tr><td>Total Expenses</td><td>${money(totalExpenses)}</td></tr>
 
-        &lt;tr&gt;&lt;td&gt;Base Balance (Total Sales − Total Expenses)&lt;/td&gt;&lt;td&gt;${money(baseBalance)}&lt;/td&gt;&lt;/tr&gt;
+        <tr class="history-highlight"><td>BALANCE</td><td>${money(totalSales-totalExpenses)}</td></tr>
 
-        &lt;tr&gt;&lt;td&gt;Capital Injection → Balance&lt;/td&gt;&lt;td&gt;${money(balanceCapital)}&lt;/td&gt;&lt;/tr&gt;
+        <tr><td>Cash Sales</td><td>${money(cashSales)}</td></tr>
 
-        &lt;tr&gt;&lt;td&gt;Debt Collection → Balance&lt;/td&gt;&lt;td&gt;${money(balanceDebit)}&lt;/td&gt;&lt;/tr&gt;
+        <tr><td>Capital Injection</td><td>${money(capital)}</td></tr>
 
-        &lt;tr class="history-highlight"&gt;&lt;td&gt;BALANCE&lt;/td&gt;&lt;td&gt;${money(balance)}&lt;/td&gt;&lt;/tr&gt;
+        <tr><td>Debit Collection</td><td>${money(debit)}</td></tr>
 
-        &lt;tr&gt;&lt;td&gt;Cash Sales&lt;/td&gt;&lt;td&gt;${money(cashSales)}&lt;/td&gt;&lt;/tr&gt;
+        <tr class="history-highlight"><td>Total Cash Available</td><td>${money(cashAvailable)}</td></tr>
 
-        &lt;tr&gt;&lt;td&gt;Capital Injection → Cash&lt;/td&gt;&lt;td&gt;${money(cashCapital)}&lt;/td&gt;&lt;/tr&gt;
+        <tr><td>Less: Expenses</td><td>${money(totalExpenses)}</td></tr>
 
-        &lt;tr&gt;&lt;td&gt;Debt Collection → Cash&lt;/td&gt;&lt;td&gt;${money(cashDebit)}&lt;/td&gt;&lt;/tr&gt;
+        <tr class="history-highlight"><td>Cash After Expenses</td><td>${money(cashAfterExpenses)}</td></tr>
 
-        &lt;tr class="history-highlight"&gt;&lt;td&gt;Total Cash Available&lt;/td&gt;&lt;td&gt;${money(cashAvailable)}&lt;/td&gt;&lt;/tr&gt;
+        <tr><td>CRDB Sales</td><td>${money(crdbSales)}</td></tr>
 
-        &lt;tr&gt;&lt;td&gt;Total Expenses&lt;/td&gt;&lt;td&gt;${money(totalExpenses)}&lt;/td&gt;&lt;/tr&gt;
+        <tr class="history-highlight"><td>TOTAL CRDB DEPOSIT</td><td>${money(crdbDeposit)}</td></tr>
 
-        &lt;tr&gt;&lt;td&gt;CRDB Sales&lt;/td&gt;&lt;td&gt;${money(crdbSales)}&lt;/td&gt;&lt;/tr&gt;
-
-        &lt;tr class="history-highlight"&gt;&lt;td&gt;TOTAL CRDB DEPOSITED&lt;/td&gt;&lt;td&gt;${money(crdbDeposit)}&lt;/td&gt;&lt;/tr&gt;
-
-      &lt;/tbody&gt;&lt;/table&gt;`;
+      </tbody></table>`;
 
     }
 
     function toggleHistorySection(id) {
+
+      const el=document.getElementById(id);
+
+      if(el) el.classList.toggle('open');
 
     }
 
@@ -4659,17 +4451,11 @@ let historyMode = 'daily';
 
     }
 
-    function getHistoryDestination(type,id) { return historyEntryDestinations[`${type}:${id}`] || 'cash'; }
-
-    function setHistoryDestination(type,id,destination) { historyEntryDestinations[`${type}:${id}`]=destination; localStorage.setItem('appearich_history_entry_destinations',JSON.stringify(historyEntryDestinations)); }
-
-    function selectHistoryDestination(destination) { historyEntryDestination=destination; document.getElementById('historyDestinationBalance')?.classList.toggle('active',destination==='balance'); document.getElementById('historyDestinationCash')?.classList.toggle('active',destination==='cash'); }
-
     function openHistoryEntryModal(type) {
 
-      historyEditingType=type; historyEditingId=null; historyEntryDestination=null;
+      historyEditingType=type; historyEditingId=null;
 
-      document.getElementById('historyEntryTitle').textContent=type==='capital'?'Add Capital Injection':'Add Debt Collection';
+      document.getElementById('historyEntryTitle').textContent=type==='capital'?'Add Capital Injection':'Add Debit Collection';
 
       document.getElementById('historyEntryNameLabel').textContent=type==='capital'?'Name':'Customer / Description';
 
@@ -4681,8 +4467,6 @@ let historyMode = 'daily';
 
       document.getElementById('historyEntryCancelEdit').style.display='none';
 
-      selectHistoryDestination('');
-
       document.getElementById('historyEntryModal').classList.add('active');
 
     }
@@ -4691,13 +4475,13 @@ let historyMode = 'daily';
 
       const arr=type==='capital'?capitalInjections:debitCollections;
 
-      const e=arr.find(x=&gt;String(x.id)===String(id));
+      const e=arr.find(x=>String(x.id)===String(id));
 
       if(!e)return;
 
-      historyEditingType=type; historyEditingId=id; historyEntryDestination=getHistoryDestination(type,id);
+      historyEditingType=type; historyEditingId=id;
 
-      document.getElementById('historyEntryTitle').textContent=type==='capital'?'Edit Capital Injection':'Edit Debt Collection';
+      document.getElementById('historyEntryTitle').textContent=type==='capital'?'Edit Capital Injection':'Edit Debit Collection';
 
       document.getElementById('historyEntryNameLabel').textContent=type==='capital'?'Name':'Customer / Description';
 
@@ -4706,8 +4490,6 @@ let historyMode = 'daily';
       document.getElementById('historyEntryAmount').value=e.amount||0;
 
       document.getElementById('historyEntryDate').value=e.date||todayISO();
-
-      selectHistoryDestination(historyEntryDestination);
 
       document.getElementById('historyEntryCancelEdit').style.display='block';
 
@@ -4725,7 +4507,7 @@ let historyMode = 'daily';
 
       const date=document.getElementById('historyEntryDate').value;
 
-      if(!name || amount&lt;=0 || !date || !['balance','cash'].includes(historyEntryDestination)){alert('Please enter a name/description, valid amount, date and destination.');return;}
+      if(!name || amount<=0 || !date){alert('Please enter a name/description, valid amount and date.');return;}
 
       const table=historyEditingType==='capital'?'capital_injections':'debit_collections';
 
@@ -4737,9 +4519,19 @@ let historyMode = 'daily';
 
         if(historyEditingId) res=await supabaseClient.from(table).update({name,amount,date}).eq('id',historyEditingId).eq('user_id',currentUser.id);
 
-        else res=await supabaseClient.from(table).insert(payload).select().single();
+        else res=await supabaseClient.from(table).insert(payload);
 
         if(res.error) throw res.error;
+
+        await syncHistoryEntries();
+
+        closeSheet('historyEntryModal');
+
+        renderHistory();
+
+      } catch(e){ console.error(e); alert('Could not save entry: '+e.message); }
+
+    }
 
     async function deleteHistoryEntry(type,id) {
 
@@ -4753,8 +4545,6 @@ let historyMode = 'daily';
 
         if(error)throw error;
 
-        delete historyEntryDestinations[`${type}:${id}`]; localStorage.setItem('appearich_history_entry_destinations',JSON.stringify(historyEntryDestinations));
-
         await syncHistoryEntries(); renderHistory();
 
       } catch(e){console.error(e);alert('Could not delete entry: '+e.message);}
@@ -4763,11 +4553,13 @@ let historyMode = 'daily';
 
     function cancelHistoryEntryEdit() {
 
-      historyEditingType=null; historyEditingId=null; historyEntryDestination=null;
+      historyEditingType=null; historyEditingId=null;
 
       closeSheet('historyEntryModal');
 
     }
+
+    async function generateHistoryPDF() {
 
       if(!window.jspdf || !window.jspdf.jsPDF){alert('PDF library is not available.');return;}
 
@@ -4781,13 +4573,13 @@ let historyMode = 'daily';
 
       const cashSales=sales.filter(s=>String(s.paymentMethod||'').toLowerCase()==='cash').reduce((a,x)=>a+Number(x.total||0),0);
 
-      const balanceCapital=caps.filter(e=&gt;getHistoryDestination('capital',e.id)==='balance').reduce((a,x)=&gt;a+Number(x.amount||0),0);
+      const capital=caps.reduce((a,x)=>a+Number(x.amount||0),0);
 
-      const balanceDebit=debits.filter(e=&gt;getHistoryDestination('debit',e.id)==='balance').reduce((a,x)=&gt;a+Number(x.amount||0),0);
+      const debit=debits.reduce((a,x)=>a+Number(x.amount||0),0);
 
-      const cashCapital=caps.filter(e=&gt;getHistoryDestination('capital',e.id)==='cash').reduce((a,x)=&gt;a+Number(x.amount||0),0); const cashDebit=debits.filter(e=&gt;getHistoryDestination('debit',e.id)==='cash').reduce((a,x)=&gt;a+Number(x.amount||0),0); const cashAvailable=cashSales+cashCapital+cashDebit;
+      const cashAvailable=cashSales+capital+debit;
 
-      const balance=totalSales-totalExpenses+balanceCapital+balanceDebit; const cashAfter=cashAvailable-totalExpenses;
+      const cashAfter=cashAvailable-totalExpenses;
 
       const crdb=sales.filter(s=>String(s.paymentMethod||'').toLowerCase().includes('crdb')).reduce((a,x)=>a+Number(x.total||0),0);
 
@@ -4816,9 +4608,7 @@ let historyMode = 'daily';
         paymentDisplay(paymentSummary.MPESA),
 
         paymentDisplay(paymentSummary.CRDB),
-
         paymentDisplay(paymentSummary.Halopesa),
-
         paymentDisplay(paymentSummary['Yas'])
 
       ]]);
@@ -4827,17 +4617,17 @@ let historyMode = 'daily';
 
       addTable('CAPITAL INJECTION',['Name','Amount'],caps.map(x=>[x.name,money(x.amount)]).concat([['TOTAL CAPITAL',money(capital)]]));
 
-      addTable('DEBT COLLECTION',['Customer / Description','Amount'],debits.map(x=&gt;[x.name,money(x.amount)]).concat([['TOTAL DEBT COLLECTION',money(debit)]]));
+      addTable('DEBIT COLLECTION',['Customer / Description','Amount'],debits.map(x=>[x.name,money(x.amount)]).concat([['TOTAL DEBIT COLLECTION',money(debit)]]));
 
       addTable('FINANCIAL RECONCILIATION',['Calculation','Amount'],[
 
-        ['Total Sales',money(totalSales)],['Total Expenses',money(totalExpenses)],['Base Balance',money(totalSales-totalExpenses)],['Capital Injection → Balance',money(balanceCapital)],['Debt Collection → Balance',money(balanceDebit)],['BALANCE',money(balance)],
+        ['Total Sales',money(totalSales)],['Total Expenses',money(totalExpenses)],['BALANCE',money(totalSales-totalExpenses)],
 
-        ['Cash Sales',money(cashSales)],['Capital Injection → Cash',money(cashCapital)],['Debt Collection → Cash',money(cashDebit)],
+        ['Cash Sales',money(cashSales)],['Capital Injection',money(capital)],['Debit Collection',money(debit)],
 
-        ['Total Cash Available',money(cashAvailable)],['Total Expenses',money(totalExpenses)],
+        ['Total Cash Available',money(cashAvailable)],['Less Expenses',money(totalExpenses)],['Cash After Expenses',money(cashAfter)],
 
-        ['CRDB Sales',money(crdb)],['TOTAL CRDB DEPOSITED',money(cashAvailable-totalExpenses+crdb)],
+        ['CRDB Sales',money(crdb)],['TOTAL CRDB DEPOSIT',money(crdb)]
 
       ]);
 
@@ -4886,7 +4676,6 @@ let historyMode = 'daily';
       if (screenId === 'screen-bookings') renderBookings();
 
       if (screenId === 'screen-old-sales') renderOldSales();
-
       if (screenId === 'screen-history') renderHistory();
 
       if (screenId === 'screen-stocks') renderStocksArea();
@@ -4926,12 +4715,11 @@ let historyMode = 'daily';
       selectedSalePayment = type;
 
       document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(x => x.classList.remove('active'));
-
       const btnMap = { Cash:'saleCashBtn', MPESA:'saleMpesaBtn', CRDB:'saleCrdbBtn', Halopesa:'saleHalopesaBtn', 'Yas':'saleMixxBtn', SELCOM:'saleSelcomBtn' };
-
       const btn = document.getElementById(btnMap[type]);
-
       if (btn) btn.classList.add('active');
+
+
 
     }
 
@@ -4948,7 +4736,6 @@ let historyMode = 'daily';
     async function saveSale() {
 
       const customerName = document.getElementById('saleCustomerName')?.value.trim() || '';
-
       const perfumeName = document.getElementById('salePerfumeName').value.trim();
 
         const mls = document.getElementById('saleMls').value;
@@ -4987,6 +4774,9 @@ const quantity = Number(document.getElementById('saleQuantity').value || 0);
 
       const finalPaymentMethod = selectedSalePayment;
 
+
+
+
       const totalCalculated = quantity * price;
 
       const recordData = {
@@ -4994,7 +4784,6 @@ const quantity = Number(document.getElementById('saleQuantity').value || 0);
         user_id: currentUser.id,
 
         customer_name: customerName,
-
         perfume_name: perfumeName,
 
         
@@ -5080,7 +4869,6 @@ quantity: quantity,
       
 
       document.getElementById('saleCustomerName').value = sale.customerName || '';
-
       document.getElementById('salePerfumeName').value = sale.perfumeName;
 
       
@@ -5094,20 +4882,22 @@ quantity: quantity,
       calculateCurrentTotal();
 
       const normalizedPayment = String(sale.paymentMethod || '').trim().toLowerCase();
-
       if (normalizedPayment.includes('crdb')) selectSalePayment('CRDB');
-
       else if (normalizedPayment.includes('mpesa') || normalizedPayment.includes('m-pesa')) selectSalePayment('MPESA');
-
       else if (normalizedPayment.includes('halopesa') || normalizedPayment.includes('halo pesa')) selectSalePayment('Halopesa');
-
       else if (normalizedPayment.includes('selcom')) selectSalePayment('SELCOM');
-
       else if (normalizedPayment.includes('mixx') || normalizedPayment.includes('yas')) selectSalePayment('Yas');
-
       else if (normalizedPayment === 'cash' || normalizedPayment.includes('cash')) selectSalePayment('Cash');
-
       else resetNewSalePaymentMethod();
+
+
+
+
+
+
+
+
+
 
       switchTab('screen-perfumes');
 
@@ -5124,7 +4914,6 @@ quantity: quantity,
       document.getElementById('saleCancelBtn').style.display = 'none';
 
       document.getElementById('saleCustomerName').value = '';
-
       document.getElementById('salePerfumeName').value = '';
 
       
@@ -5200,7 +4989,6 @@ quantity: quantity,
           <div style="font-size:0.78rem; color:var(--text-sub); margin-top:2px;">
 
           <div style="font-size:0.78rem; color:var(--text-sub); margin-top:2px;">Customer: <strong>${escapeHtml(sale.customerName || '—')}</strong></div>
-
             Payment: <strong>${escapeHtml(sale.paymentMethod)}</strong> | Date: ${sale.date}
 
           </div>
@@ -5260,7 +5048,6 @@ quantity: quantity,
           <div style="font-size:0.75rem; color:var(--text-sub); margin-top:2px;">
 
           <div style="font-size:0.75rem; color:var(--text-sub); margin-top:2px;">Customer: <strong>${escapeHtml(sale.customerName || '—')}</strong></div>
-
             Date: ${sale.date}
 
           </div>
