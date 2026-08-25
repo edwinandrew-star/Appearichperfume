@@ -4211,7 +4211,7 @@ let historyMode = 'daily';
 
     function historyPaymentSummary(sales) {
 
-      const totals = { Cash: 0, MPESA: 0, CRDB: 0, LIPA-MPESA: 0, 'Yas': 0, SELCOM: 0 };
+      const totals = { Cash: 0, MPESA: 0, CRDB: 0, 'LIPA-MPESA': 0, 'Yas': 0, SELCOM: 0 };
 
       sales.forEach(s => {
 
@@ -4224,7 +4224,7 @@ let historyMode = 'daily';
         else if (method.includes('mpesa') || method.includes('m-pesa')) totals.MPESA += amount;
 
         else if (method.includes('crdb')) totals.CRDB += amount;
-        else if (method.includes('lipa-mpesa') || method.includes('lipa-mpesa')) totals.LIPA-MPESA += amount;
+        else if (method.includes('lipa-mpesa') || method.includes('lipa-mpesa')) totals['LIPA-MPESA'] += amount;
         else if (method.includes('selcom')) totals.SELCOM += amount;
         else if (method.includes('mixx') || method.includes('yas')) totals['Yas'] += amount;
 
@@ -4347,7 +4347,7 @@ let historyMode = 'daily';
           <td>${paymentDisplay(paymentSummary.MPESA)}</td>
 
           <td>${paymentDisplay(paymentSummary.CRDB)}</td>
-          <td>${paymentDisplay(paymentSummary.LIPA-MPESA)}</td>
+          <td>${paymentDisplay(paymentSummary['LIPA-MPESA'])}</td>
           <td>${paymentDisplay(paymentSummary.SELCOM)}</td>
           <td>${paymentDisplay(paymentSummary['Yas'])}</td>
 
@@ -4581,7 +4581,7 @@ let historyMode = 'daily';
 
       const cashAfter=cashAvailable-totalExpenses;
 
-      const crdb=sales.filter(s=>String(s.paymentMethod||'').toLowerCase().includes('crdb')).reduce((a,x)=>a+Number(x.total||0),0);
+      const crdb=sales.filter(s=>String(s.paymentMethod||'').toLowerCase().includes('crdb')).reduce((a,x)=>a+Number(x.total||0),0);      const crdbDeposit=crdb+cashAvailable;
 
       const doc=new window.jspdf.jsPDF();
 
@@ -4608,7 +4608,7 @@ let historyMode = 'daily';
         paymentDisplay(paymentSummary.MPESA),
 
         paymentDisplay(paymentSummary.CRDB),
-        paymentDisplay(paymentSummary.LIPA-MPESA),
+        paymentDisplay(paymentSummary['LIPA-MPESA']),
         paymentDisplay(paymentSummary['Yas'])
 
       ]]);
@@ -4715,7 +4715,7 @@ let historyMode = 'daily';
       selectedSalePayment = type;
 
       document.querySelectorAll('#salePaymentOptions .pay-option-btn').forEach(x => x.classList.remove('active'));
-      const btnMap = { Cash:'saleCashBtn', MPESA:'saleMpesaBtn', CRDB:'saleCrdbBtn', LIPA-MPESA:'saleLIPA-MPESABtn', 'Yas':'saleMixxBtn', SELCOM:'saleSelcomBtn' };
+      const btnMap = { Cash:'saleCashBtn', MPESA:'saleMpesaBtn', CRDB:'saleCrdbBtn', 'LIPA-MPESA':'saleLIPA-MPESABtn', 'Yas':'saleMixxBtn', SELCOM:'saleSelcomBtn' };
       const btn = document.getElementById(btnMap[type]);
       if (btn) btn.classList.add('active');
 
