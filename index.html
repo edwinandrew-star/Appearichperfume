@@ -4581,7 +4581,7 @@ let historyMode = 'daily';
 
       const cashAfter=cashAvailable-totalExpenses;
 
-      const crdb=sales.filter(s=>String(s.paymentMethod||'').toLowerCase().includes('crdb')).reduce((a,x)=>a+Number(x.total||0),0);      const crdbDeposit=crdb+cashAvailable;
+      const crdb=sales.filter(s=>String(s.paymentMethod||'').toLowerCase().includes('crdb')).reduce((a,x)=>a+Number(x.total||0),0);
 
       const doc=new window.jspdf.jsPDF();
 
