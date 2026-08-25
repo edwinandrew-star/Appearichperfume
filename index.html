@@ -1921,6 +1921,9 @@
     .old-sales-table{width:max-content;min-width:100%;border-collapse:collapse;font-size:.72rem}
     .old-sales-table th{position:sticky;top:0;background:var(--card-bg-sub);color:var(--text-sub);font-size:.67rem;font-weight:900;text-align:left;padding:8px 7px;border-bottom:1px solid var(--card-border);white-space:nowrap;z-index:2}
     .old-sales-table td{padding:8px 7px;border-bottom:1px solid var(--card-border);vertical-align:top;white-space:nowrap}
+    .old-sales-actions-cell{display:flex;gap:5px;align-items:center;white-space:nowrap}
+    .old-sales-edit-input{min-width:90px;width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid var(--card-border);border-radius:8px;background:var(--card-bg-sub);color:var(--text-main);font-size:.72rem;outline:none}
+    .old-sales-edit-input:focus{border-color:var(--accent-gold);box-shadow:0 0 0 2px var(--accent-gold-light)}
     .old-sales-table tr:last-child td{border-bottom:none}
     .old-sales-empty{color:var(--text-sub);text-align:center;padding:18px 8px;font-size:.78rem}
     .old-sales-count{font-size:.68rem;color:var(--text-sub);margin-bottom:10px}
@@ -4000,22 +4003,25 @@ let historyMode = 'daily';
       const batches = oldSalesImports.map(batch => {
         const rows = Array.isArray(batch.rows) ? batch.rows : [];
         const headers = Array.isArray(batch.headers) ? batch.headers : [];
-        const filtered = rows.filter(row =>
-          !query || row.some(cell => String(cell ?? '').toLowerCase().includes(query))
+        const filtered = rows.map((row, index) => ({ row, index })).filter(item =>
+          !query || item.row.some(cell => String(cell ?? '').toLowerCase().includes(query))
         );
 
         visibleCount += filtered.length;
 
         const headerHasNo = headers.some(h => String(h).trim().toLowerCase() === 'no.');
         const headerHtml = (headerHasNo ? [] : ['No.'])
-          .concat(headers)
+          .concat(headers, ['Actions'])
           .map(h => `<th>${escapeHtml(String(h))}</th>`).join('');
 
-        const bodyHtml = filtered.map(row => {
+        const bodyHtml = filtered.map(item => {
+          const row = item.row;
+          const originalIndex = item.index;
           globalNo++;
           const noCell = headerHasNo ? '' : `<td>${globalNo}</td>`;
           const cells = headers.map((_, i) => `<td>${escapeHtml(String(row[i] ?? ''))}</td>`).join('');
-          return `<tr>${noCell}${cells}</tr>`;
+          const actions = `<td class="old-sales-actions-cell"><button class="small-action" type="button" onclick="editOldSalesRow('${escapeHtml(batch.id)}', ${originalIndex})"><i class="fa-solid fa-pen"></i> Edit</button><button class="small-action delete" type="button" onclick="deleteOldSalesRow('${escapeHtml(batch.id)}', ${originalIndex})"><i class="fa-solid fa-trash"></i> Delete</button></td>`;
+          return `<tr id="old-sales-row-${escapeHtml(batch.id)}-${originalIndex}">${noCell}${cells}${actions}</tr>`;
         }).join('');
 
         if (!filtered.length) return '';
@@ -4045,6 +4051,44 @@ let historyMode = 'daily';
 
       container.innerHTML = batches || '<div class="old-sales-empty">No matching old sales found.</div>';
     }
+
+    function editOldSalesRow(batchId, rowIndex) {
+      const batch = oldSalesImports.find(b => String(b.id) === String(batchId));
+      if (!batch || !Array.isArray(batch.rows) || !batch.rows[rowIndex]) return;
+      const rowEl = document.getElementById(`old-sales-row-${batchId}-${rowIndex}`);
+      if (!rowEl) return;
+      const row = batch.rows[rowIndex];
+      const headers = Array.isArray(batch.headers) ? batch.headers : [];
+      const headerHasNo = headers.some(h => String(h).trim().toLowerCase() === 'no.');
+      const noCell = headerHasNo ? '' : `<td>${rowIndex + 1}</td>`;
+      const inputs = headers.map((h, i) => `<td><input class="old-sales-edit-input" data-old-sales-col="${i}" value="${escapeHtml(String(row[i] ?? ''))}" aria-label="${escapeHtml(String(h))}"></td>`).join('');
+      rowEl.innerHTML = `${noCell}${inputs}<td class="old-sales-actions-cell"><button class="small-action" type="button" onclick="saveOldSalesRow('${escapeHtml(batchId)}', ${rowIndex})"><i class="fa-solid fa-check"></i> Save</button><button class="small-action" type="button" onclick="renderOldSales()"><i class="fa-solid fa-xmark"></i> Cancel</button></td>`;
+      rowEl.querySelector('.old-sales-edit-input')?.focus();
+    }
+
+    function saveOldSalesRow(batchId, rowIndex) {
+      const batch = oldSalesImports.find(b => String(b.id) === String(batchId));
+      const rowEl = document.getElementById(`old-sales-row-${batchId}-${rowIndex}`);
+      if (!batch || !rowEl) return;
+      const inputs = Array.from(rowEl.querySelectorAll('.old-sales-edit-input'));
+      if (!batch.rows[rowIndex]) return;
+      inputs.forEach((input, i) => { batch.rows[rowIndex][i] = input.value; });
+      saveOldSalesImports();
+      renderOldSales();
+    }
+
+    function deleteOldSalesRow(batchId, rowIndex) {
+      const batch = oldSalesImports.find(b => String(b.id) === String(batchId));
+      if (!batch || !Array.isArray(batch.rows) || !batch.rows[rowIndex]) return;
+      if (!confirm('Delete this imported historical sale? This cannot be undone.')) return;
+      batch.rows.splice(rowIndex, 1);
+      if (!batch.rows.length) {
+        oldSalesImports = oldSalesImports.filter(b => String(b.id) !== String(batchId));
+      }
+      saveOldSalesImports();
+      renderOldSales();
+    }
+
     function openHistory() {
 
       const screen = document.getElementById('screen-history');
