@@ -2428,12 +2428,12 @@
 
             <button id="saleCrdbBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('CRDB')">CRDB</button>
 
-            <button id="saleHalopesaBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('Halopesa')">Halopesa</button>
+            <button id="saleLIPA-MPESABtn" type="button" class="pay-option-btn" onclick="selectSalePayment('LIPA-MPESA')">LIPA-MPESA</button>
 
             <button id="saleMixxBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('Yas')">Yas</button>
 
             <button id="saleSelcomBtn" type="button" class="pay-option-btn" onclick="selectSalePayment('SELCOM')">SELCOM</button>
-            <button type="button" class="pay-option-btn" style="display:none">HaloPesa</button>
+            <button type="button" class="pay-option-btn" style="display:none">LIPA-MPESA</button>
 
           </div>
 
@@ -4211,7 +4211,8 @@ let historyMode = 'daily';
 
     function historyPaymentSummary(sales) {
 
-      const totals = { Cash: 0, MPESA: 0, CRDB: 0, Halopesa: 0, 'Yas': 0, SELCOM: 0 };
+      const totals = { Cash: 0, MPESA: 0, CRDB: 0, LIPA-MPESA
+        : 0, 'Yas': 0, SELCOM: 0 };
 
       sales.forEach(s => {
 
