@@ -4303,7 +4303,14 @@ let historyMode = 'daily';
 
         .reduce((a,x)=>a+Number(x.total||0),0);
 
-      const crdbDeposit = cashAfterExpenses + capital + crdbSales;
+      const crdbDeposit = cashAfterExpenses + crdbSales;
+
+      const otherPaymentMethodSales = data.sales.filter(s => {
+        const method = String(s.paymentMethod||'').toLowerCase();
+        return !method.includes('cash') && !method.includes('crdb');
+      }).reduce((a,x)=>a+Number(x.total||0),0);
+
+      const totalCrdbDepositPlusOtherPaymentSales = crdbDeposit + otherPaymentMethodSales;
 
       const summary = document.getElementById('historyDailySummary');
 
@@ -4418,6 +4425,10 @@ let historyMode = 'daily';
         <tr><td>CRDB Sales</td><td>${money(crdbSales)}</td></tr>
 
         <tr class="history-highlight"><td>TOTAL CRDB DEPOSIT</td><td>${money(crdbDeposit)}</td></tr>
+
+        <tr><td>Other Payment Method Sales (Excluding Cash & CRDB)</td><td>${money(otherPaymentMethodSales)}</td></tr>
+
+        <tr class="history-highlight"><td>TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES</td><td>${money(totalCrdbDepositPlusOtherPaymentSales)}</td></tr>
 
       </tbody></table>`;
 
@@ -4583,7 +4594,16 @@ let historyMode = 'daily';
 
       const cashAfter=cashAvailable-totalExpenses;
 
-      const crdb=sales.filter(s=>String(s.paymentMethod||'').toLowerCase().includes('crdb')).reduce((a,x)=>a+Number(x.total||0),0);      const crdbDeposit=cashAfter+capital+crdb;
+      const crdb=sales.filter(s=>String(s.paymentMethod||'').toLowerCase().includes('crdb')).reduce((a,x)=>a+Number(x.total||0),0);
+
+      const crdbDeposit=cashAfter+crdb;
+
+      const otherPaymentMethodSales=sales.filter(s=>{
+        const method=String(s.paymentMethod||'').toLowerCase();
+        return !method.includes('cash') && !method.includes('crdb');
+      }).reduce((a,x)=>a+Number(x.total||0),0);
+
+      const totalCrdbDepositPlusOtherPaymentSales=crdbDeposit+otherPaymentMethodSales;
 
       const doc=new window.jspdf.jsPDF();
 
@@ -4630,7 +4650,11 @@ let historyMode = 'daily';
 
         ['Total Cash Available',money(cashAvailable)],['Less Expenses',money(totalExpenses)],['Cash After Expenses',money(cashAfter)],
 
-        ['CRDB Sales',money(crdb)],['TOTAL CRDB DEPOSIT',money(crdbDeposit)]
+        ['CRDB Sales',money(crdb)],['TOTAL CRDB DEPOSIT',money(crdbDeposit)],
+
+        ['Other Payment Method Sales (Excluding Cash & CRDB)',money(otherPaymentMethodSales)],
+
+        ['TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES',money(totalCrdbDepositPlusOtherPaymentSales)]
 
       ]);
 
