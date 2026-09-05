@@ -10,6 +10,18 @@
 
   <title>Appearich - Perfume Sales Tracking</title>
 
+  <!-- =====================================================
+       APPEARICH EDITABLE SETTINGS / QUICK GUIDE
+       CHANGE APP NAME / BRANDING HERE
+       CHANGE CURRENCY HERE (see the money() formatting function)
+       CHANGE IMAGES HERE (see image paths in the HTML below)
+       CHANGE COLORS HERE (see CSS variables under :root and [data-theme="dark"])
+       CHANGE TEXT / LABELS HERE (search for the visible label in the HTML)
+       CHANGE TITHE PERCENTAGE HERE (search for TITHE_PERCENTAGE)
+       FINANCIAL RECONCILIATION: search for "FINANCIAL RECONCILIATION" below
+       IMPORTANT: These comments are guidance only; existing structure/functionality is preserved.
+       ===================================================== -->
+
   
 
   <!-- PWA Manifest & Meta Tags -->
@@ -47,6 +59,7 @@
 
   <style>
 
+    /* CHANGE COLORS HERE: edit the CSS variables below. */
     :root {
 
       --bg-color: #f8f9fa;
@@ -2997,6 +3010,8 @@
     </button>
   </div>
   <script>
+      // INCOME CALCULATIONS: preserve the existing income/sales logic. Only the requested Tithe calculation is added.
+      // FINANCIAL RECONCILIATION: existing Balance, Cash, CRDB, expenses, capital and debit logic remains unchanged.
 
     const SUPABASE_URL = 'https://zudqubbglwphfxaviqsg.supabase.co';
 
@@ -3088,6 +3103,7 @@ let historyMode = 'daily';
 
     
 
+// CHANGE CURRENCY HERE: the existing money() function controls displayed currency formatting.
     function money(v) { return Number(v || 0).toLocaleString() + ' TZS'; }
 
     function calculateCurrentTotal() {
@@ -4312,6 +4328,15 @@ let historyMode = 'daily';
 
       const totalCrdbDepositPlusOtherPaymentSales = crdbDeposit + otherPaymentMethodSales;
 
+      // FINANCIAL RECONCILIATION — TITHE
+      // CHANGE TITHE PERCENTAGE HERE: 10% of TOTAL SALES + CAPITAL INJECTION.
+      const TITHE_PERCENTAGE = 0.10;
+      const tithe = TITHE_PERCENTAGE * (totalSales + capital);
+
+      // FINANCIAL RECONCILIATION — APPEARICH
+      // APPEARICH = TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES - TITHE.
+      const appearich = totalCrdbDepositPlusOtherPaymentSales - tithe;
+
       const summary = document.getElementById('historyDailySummary');
 
       if (summary) {
@@ -4429,6 +4454,12 @@ let historyMode = 'daily';
         <tr><td>Other Payment Method Sales (Excluding Cash & CRDB)</td><td>${money(otherPaymentMethodSales)}</td></tr>
 
         <tr class="history-highlight"><td>TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES</td><td>${money(totalCrdbDepositPlusOtherPaymentSales)}</td></tr>
+
+        <!-- FINANCIAL RECONCILIATION: TITHE -->
+        <tr class="history-highlight"><td>TITHE</td><td>${money(tithe)}</td></tr>
+
+        <!-- FINANCIAL RECONCILIATION: FINAL APPEARICH LINE -->
+        <tr class="history-highlight"><td>APPEARICH</td><td>${money(appearich)}</td></tr>
 
       </tbody></table>`;
 
@@ -4605,6 +4636,15 @@ let historyMode = 'daily';
 
       const totalCrdbDepositPlusOtherPaymentSales=crdbDeposit+otherPaymentMethodSales;
 
+      // FINANCIAL RECONCILIATION — TITHE (PDF)
+      // CHANGE TITHE PERCENTAGE HERE: 10% of TOTAL SALES + CAPITAL INJECTION.
+      const TITHE_PERCENTAGE = 0.10;
+      const tithe = TITHE_PERCENTAGE * (totalSales + capital);
+
+      // FINANCIAL RECONCILIATION — APPEARICH (PDF)
+      // APPEARICH = TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES - TITHE.
+      const appearich = totalCrdbDepositPlusOtherPaymentSales - tithe;
+
       const doc=new window.jspdf.jsPDF();
 
       doc.setFontSize(18); doc.text('APPEARICH',14,18);
@@ -4654,7 +4694,11 @@ let historyMode = 'daily';
 
         ['Other Payment Method Sales (Excluding Cash & CRDB)',money(otherPaymentMethodSales)],
 
-        ['TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES',money(totalCrdbDepositPlusOtherPaymentSales)]
+        ['TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES',money(totalCrdbDepositPlusOtherPaymentSales)],
+        // FINANCIAL RECONCILIATION: TITHE
+        ['TITHE',money(tithe)],
+        // FINANCIAL RECONCILIATION: FINAL APPEARICH LINE
+        ['APPEARICH',money(appearich)]
 
       ]);
 
