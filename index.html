@@ -17,7 +17,7 @@
        CHANGE IMAGES HERE (see image paths in the HTML below)
        CHANGE COLORS HERE (see CSS variables under :root and [data-theme="dark"])
        CHANGE TEXT / LABELS HERE (search for the visible label in the HTML)
-       CHANGE TITHE PERCENTAGE HERE (search for TITHE_PERCENTAGE)
+       CHANGE FUNGU LA KUMI PERCENTAGE HERE (search for TITHE_PERCENTAGE)
        FINANCIAL RECONCILIATION: search for "FINANCIAL RECONCILIATION" below
        IMPORTANT: These comments are guidance only; existing structure/functionality is preserved.
        ===================================================== -->
@@ -3010,7 +3010,7 @@
     </button>
   </div>
   <script>
-      // INCOME CALCULATIONS: preserve the existing income/sales logic. Only the requested Tithe calculation is added.
+      // INCOME CALCULATIONS: preserve the existing income/sales logic. Only the requested Fungu la kumi calculation is added.
       // FINANCIAL RECONCILIATION: existing Balance, Cash, CRDB, expenses, capital and debit logic remains unchanged.
 
     const SUPABASE_URL = 'https://zudqubbglwphfxaviqsg.supabase.co';
@@ -4328,13 +4328,13 @@ let historyMode = 'daily';
 
       const totalCrdbDepositPlusOtherPaymentSales = crdbDeposit + otherPaymentMethodSales;
 
-      // FINANCIAL RECONCILIATION — TITHE
-      // CHANGE TITHE PERCENTAGE HERE: 10% of TOTAL SALES + CAPITAL INJECTION.
+      // FINANCIAL RECONCILIATION — FUNGU LA KUMI
+      // CHANGE FUNGU LA KUMI PERCENTAGE HERE: 10% of TOTAL SALES + CAPITAL INJECTION.
       const TITHE_PERCENTAGE = 0.10;
       const tithe = TITHE_PERCENTAGE * (totalSales + capital);
 
       // FINANCIAL RECONCILIATION — APPEARICH
-      // APPEARICH = TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES - TITHE.
+      // APPEARICH = TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES - FUNGU LA KUMI.
       const appearich = totalCrdbDepositPlusOtherPaymentSales - tithe;
 
       const summary = document.getElementById('historyDailySummary');
@@ -4455,8 +4455,8 @@ let historyMode = 'daily';
 
         <tr class="history-highlight"><td>TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES</td><td>${money(totalCrdbDepositPlusOtherPaymentSales)}</td></tr>
 
-        <!-- FINANCIAL RECONCILIATION: TITHE -->
-        <tr class="history-highlight"><td>TITHE</td><td>${money(tithe)}</td></tr>
+        <!-- FINANCIAL RECONCILIATION: FUNGU LA KUMI -->
+        <tr class="history-highlight"><td>Fungu la kumi</td><td>${money(tithe)}</td></tr>
 
         <!-- FINANCIAL RECONCILIATION: FINAL APPEARICH LINE -->
         <tr class="history-highlight"><td>APPEARICH</td><td>${money(appearich)}</td></tr>
@@ -4636,13 +4636,13 @@ let historyMode = 'daily';
 
       const totalCrdbDepositPlusOtherPaymentSales=crdbDeposit+otherPaymentMethodSales;
 
-      // FINANCIAL RECONCILIATION — TITHE (PDF)
-      // CHANGE TITHE PERCENTAGE HERE: 10% of TOTAL SALES + CAPITAL INJECTION.
+      // FINANCIAL RECONCILIATION — FUNGU LA KUMI (PDF)
+      // CHANGE FUNGU LA KUMI PERCENTAGE HERE: 10% of TOTAL SALES + CAPITAL INJECTION.
       const TITHE_PERCENTAGE = 0.10;
       const tithe = TITHE_PERCENTAGE * (totalSales + capital);
 
       // FINANCIAL RECONCILIATION — APPEARICH (PDF)
-      // APPEARICH = TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES - TITHE.
+      // APPEARICH = TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES - FUNGU LA KUMI.
       const appearich = totalCrdbDepositPlusOtherPaymentSales - tithe;
 
       const doc=new window.jspdf.jsPDF();
@@ -4695,8 +4695,8 @@ let historyMode = 'daily';
         ['Other Payment Method Sales (Excluding Cash & CRDB)',money(otherPaymentMethodSales)],
 
         ['TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES',money(totalCrdbDepositPlusOtherPaymentSales)],
-        // FINANCIAL RECONCILIATION: TITHE
-        ['TITHE',money(tithe)],
+        // FINANCIAL RECONCILIATION: FUNGU LA KUMI
+        ['Fungu la kumi',money(tithe)],
         // FINANCIAL RECONCILIATION: FINAL APPEARICH LINE
         ['APPEARICH',money(appearich)]
 
