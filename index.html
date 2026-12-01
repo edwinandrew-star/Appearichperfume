@@ -4290,40 +4290,6 @@ let historyMode = 'daily';
 
     }
 
-    // APPEARICH is a running closing balance, not the sum of activity inside
-    // the currently selected period. Include every recorded transaction up to
-    // the selected period's ending date so previous months carry forward.
-    function calculateAppearichClosingBalance(endDate) {
-
-      const upToEndDate = d => d && d <= endDate;
-
-      const sales = activeOrders.filter(s => upToEndDate(s.date));
-      const exps = expenses.filter(e => upToEndDate(e.date));
-      const caps = capitalInjections.filter(e => upToEndDate(e.date));
-      const debits = debitCollections.filter(e => upToEndDate(e.date));
-
-      const totalSales = sales.reduce((a,x) => a + Number(x.total || 0), 0);
-      const totalExpenses = exps.reduce((a,x) => a + Number(x.amount || 0), 0);
-      const cashSales = sales.filter(s => String(s.paymentMethod || '').toLowerCase() === 'cash')
-        .reduce((a,x) => a + Number(x.total || 0), 0);
-      const capital = caps.reduce((a,x) => a + Number(x.amount || 0), 0);
-      const debit = debits.reduce((a,x) => a + Number(x.amount || 0), 0);
-      const crdbSales = sales.filter(s => String(s.paymentMethod || '').toLowerCase().includes('crdb'))
-        .reduce((a,x) => a + Number(x.total || 0), 0);
-      const otherPaymentMethodSales = sales.filter(s => {
-        const method = String(s.paymentMethod || '').toLowerCase();
-        return !method.includes('cash') && !method.includes('crdb');
-      }).reduce((a,x) => a + Number(x.total || 0), 0);
-
-      const cashAvailable = cashSales + capital + debit;
-      const cashAfterExpenses = cashAvailable - totalExpenses;
-      const totalCrdbDepositPlusOtherPaymentSales = cashAfterExpenses + crdbSales + otherPaymentMethodSales;
-      const tithe = 0.10 * (totalSales + capital);
-
-      return totalCrdbDepositPlusOtherPaymentSales - tithe;
-
-    }
-
     function historyPaymentSummary(sales) {
 
       const totals = { Cash: 0, MPESA: 0, 'LIPA-MPESA': 0, CRDB: 0, SELCOM: 0 };
@@ -4435,7 +4401,6 @@ let historyMode = 'daily';
       // FINANCIAL RECONCILIATION — APPEARICH
       // APPEARICH = TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES - TITHE.
       const appearich = totalCrdbDepositPlusOtherPaymentSales - tithe;
-      const appearichClosingBalance = calculateAppearichClosingBalance(to);
 
       const summary = document.getElementById('historyDailySummary');
 
@@ -4559,7 +4524,7 @@ let historyMode = 'daily';
         <tr class="history-highlight"><td>SHARED TITHE (Business + Personal)</td><td>${money(tithe + personalTitheTotal(from,to))}</td></tr>
 
         <!-- FINANCIAL RECONCILIATION: FINAL APPEARICH LINE -->
-        <tr class="history-highlight"><td>APPEARICH</td><td>${money(appearichClosingBalance)}</td></tr>
+        <tr class="history-highlight"><td>APPEARICH</td><td>${money(appearich)}</td></tr>
 
       </tbody></table>`;
       renderPersonalFinance();
@@ -4745,7 +4710,6 @@ let historyMode = 'daily';
       // FINANCIAL RECONCILIATION — APPEARICH (PDF)
       // APPEARICH = TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES - TITHE.
       const appearich = totalCrdbDepositPlusOtherPaymentSales - tithe;
-      const appearichClosingBalance = calculateAppearichClosingBalance(r.to);
 
       const doc=new window.jspdf.jsPDF();
 
@@ -4800,7 +4764,7 @@ let historyMode = 'daily';
         // FINANCIAL RECONCILIATION: TITHE
         ['TITHE',money(tithe)],
         // FINANCIAL RECONCILIATION: FINAL APPEARICH LINE
-        ['APPEARICH',money(appearichClosingBalance)]
+        ['APPEARICH',money(appearich)]
 
       ]);
 
