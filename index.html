@@ -2291,7 +2291,7 @@
 
     <div class="section-title"><i class="fa-solid fa-receipt" style="color:var(--accent-gold);"></i> Expenses</div>
 
-    <button class="history-add-btn" style="width:100%;margin:0 0 12px" onclick="openPersonalUsageModal()"><i class="fa-solid fa-wallet"></i> APPEARICH — PERSONAL MONEY USE</button>
+    <div style="display:flex;gap:8px;margin:0 0 12px"><button class="history-add-btn" style="flex:1" onclick="openPersonalUsageModal()"><i class="fa-solid fa-wallet"></i> PERSONAL USE</button><button class="history-add-btn" style="flex:1" onclick="openPersonalLoanModal()"><i class="fa-solid fa-handshake"></i> LEND MONEY</button></div>
     <div id="personalUsageSummary" class="expenses-card" style="margin-bottom:12px"></div>
 
     <div class="expenses-card">
@@ -2968,6 +2968,19 @@
     </div>
   </div>
 
+  <!-- PERSONAL LOAN MODAL -->
+  <div id="personalLoanModal" class="modal-overlay">
+    <div class="sheet-content">
+      <span class="sheet-close" onclick="closeSheet('personalLoanModal')">&times;</span>
+      <div class="modal-sticky-header"><div class="sheet-title">Record Money Lent</div></div>
+      <div class="form-group"><label>Person</label><input id="personalLoanBorrower" type="text" placeholder="Person's name"></div>
+      <div class="form-group"><label>Take from</label><select id="personalLoanCategory" class="date-control"><option>Daily Expenses</option><option>Investment</option><option>Self Love</option></select></div>
+      <div class="form-group"><label>Amount (TZS)</label><input id="personalLoanAmount" class="number-control" type="number" min="1" step="100" placeholder="0"></div>
+      <div class="form-group"><label>Date</label><input id="personalLoanDate" class="date-control" type="date"></div>
+      <button class="sales-save-btn" onclick="savePersonalLoan()">Save Loan</button>
+    </div>
+  </div>
+
   <!-- PERSONAL MONEY USAGE MODAL -->
   <div id="personalUsageModal" class="modal-overlay">
     <div class="sheet-content">
@@ -3103,6 +3116,7 @@ let historyMode = 'daily';
     // PERSONAL MONEY (separate from business expenses and sales)
     let personalIncomes = [];
     let personalUsage = [];
+    let personalLoans = [];
     let personalAllocationSettings = { daily_expenses_pct: 50, investment_pct: 30, self_love_pct: 20 };
     let personalFinanceRealtimeChannel = null;
 
@@ -6755,6 +6769,8 @@ function updateLoyaltyUI() {
         'Self Love': personalIncomes.reduce((s,x)=>s+Number(x.self_love_amount||0),0)
       };
       personalUsage.forEach(x => { if (totals[x.category] !== undefined) totals[x.category] -= Number(x.amount||0); });
+      personalLoans.forEach(x => { if (totals[x.category] !== undefined) totals[x.category] -= Number(x.amount||0); });
+      personalLoans.forEach(x => { if (totals[x.category] !== undefined) totals[x.category] += Number(x.repaid_amount||0); });
       return totals;
     }
 
@@ -6765,14 +6781,17 @@ function updateLoyaltyUI() {
 
     async function syncPersonalFinance() {
       if (!currentUser) return;
-      const [incomeRes, usageRes, settingsRes] = await Promise.all([
+      const [incomeRes, usageRes, settingsRes, loansRes] = await Promise.all([
         supabaseClient.from('personal_incomes').select('*').eq('user_id',currentUser.id).order('date',{ascending:false}),
         supabaseClient.from('personal_money_usage').select('*').eq('user_id',currentUser.id).order('date',{ascending:false}),
-        supabaseClient.from('personal_allocation_settings').select('*').eq('user_id',currentUser.id).maybeSingle()
+        supabaseClient.from('personal_allocation_settings').select('*').eq('user_id',currentUser.id).maybeSingle(),
+        supabaseClient.from('personal_loans').select('*').eq('user_id',currentUser.id).order('date',{ascending:false})
       ]);
       if (incomeRes.error) throw incomeRes.error;
       if (usageRes.error) throw usageRes.error;
       if (settingsRes.error) throw settingsRes.error;
+      if (loansRes.error) throw loansRes.error;
+      personalLoans=(loansRes.data||[]).map(x=>({id:x.id,borrower:x.borrower,category:x.category,amount:Number(x.amount||0),repaid_amount:Number(x.repaid_amount||0),date:x.date}));
       personalIncomes = (incomeRes.data||[]).map(x=>({
         id:x.id, source:x.source, amount:Number(x.amount||0), date:x.date,
         tithe_amount:Number(x.tithe_amount||0), daily_expenses_amount:Number(x.daily_expenses_amount||0),
@@ -6818,7 +6837,7 @@ function updateLoyaltyUI() {
         el.innerHTML='<span style="color:#c62828">Allocation percentages must be non-negative and add up to exactly 100%.</span>'; return;
       }
       const net=amount*0.90;
-      el.innerHTML=`Tithe (10%): <b>${money(amount*0.10)}</b><br>Available after Tithe: <b>${money(net)}</b><br>Daily Expenses (${d}%): ${money(net*d/100)}<br>Investment (${i}%): ${money(net*i/100)}<br>Self Love (${l}%): ${money(net*l/100)}`;
+      el.innerHTML=amount>0 ? `Amount to allocate: <b>${money(net)}</b>` : '';
     }
 
     async function savePersonalIncome() {
@@ -6873,24 +6892,54 @@ function updateLoyaltyUI() {
       } catch(e) { console.error(e); alert('Could not save personal usage: '+(e.message||e)); }
     }
 
+    function openPersonalLoanModal() {
+      if (!currentUser) { alert('Please sign in first.'); return; }
+      document.getElementById('personalLoanBorrower').value='';
+      document.getElementById('personalLoanCategory').value='Daily Expenses';
+      document.getElementById('personalLoanAmount').value='';
+      document.getElementById('personalLoanDate').value=todayISO();
+      document.getElementById('personalLoanModal').classList.add('active');
+    }
+
+    async function savePersonalLoan() {
+      const borrower=document.getElementById('personalLoanBorrower').value.trim();
+      const category=document.getElementById('personalLoanCategory').value;
+      const amount=Number(document.getElementById('personalLoanAmount').value||0);
+      const date=document.getElementById('personalLoanDate').value;
+      const balances=personalCategoryBalances();
+      if(!borrower||!date||!Number.isFinite(amount)||amount<=0){alert('Enter the person, amount and date.');return;}
+      if(amount>balances[category]+0.000001){alert(`Insufficient ${category} balance. Available: ${money(balances[category])}`);return;}
+      try { const {error}=await supabaseClient.from('personal_loans').insert({user_id:currentUser.id,borrower,category,amount,repaid_amount:0,date}); if(error)throw error; await syncPersonalFinance(); closeSheet('personalLoanModal'); renderHistory(); }
+      catch(e){console.error(e);alert('Could not record loan: '+(e.message||e));}
+    }
+
+    async function openLoanRepaymentModal(id) {
+      const loan=personalLoans.find(x=>String(x.id)===String(id)); if(!loan)return;
+      const remaining=loan.amount-loan.repaid_amount;
+      const raw=prompt(`Outstanding: ${money(remaining)}\nRepayment received (TZS):`);
+      if(raw===null)return;
+      const amount=Number(raw);
+      if(!Number.isFinite(amount)||amount<=0||amount>remaining){alert('Enter a valid repayment amount.');return;}
+      try { const {error}=await supabaseClient.from('personal_loans').update({repaid_amount:loan.repaid_amount+amount}).eq('id',id).eq('user_id',currentUser.id); if(error)throw error; await syncPersonalFinance(); renderHistory(); }
+      catch(e){console.error(e);alert('Could not record repayment: '+(e.message||e));}
+    }
+
     function renderPersonalFinance() {
       const balances=personalCategoryBalances();
       const total=personalMoneyTotal();
       const incomeEl=document.getElementById('personalIncomeHistory');
       if (incomeEl) {
-        incomeEl.innerHTML=personalIncomes.length ? `<div class="history-table-wrap"><table class="history-table"><thead><tr><th>Date / Source</th><th>Income</th><th>Tithe</th><th>Allocated</th></tr></thead><tbody>${personalIncomes.map(x=>`<tr><td>${escapeHtml(x.date)}<br>${escapeHtml(x.source)}</td><td>${money(x.amount)}</td><td>${money(x.tithe_amount)}</td><td>${money(x.daily_expenses_amount+x.investment_amount+x.self_love_amount)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="history-empty">No personal income recorded yet.</div>';
+        incomeEl.innerHTML=personalIncomes.length ? `<div class="history-table-wrap"><table class="history-table"><thead><tr><th>Date / Source</th><th>Income</th></tr></thead><tbody>${personalIncomes.map(x=>`<tr><td>${escapeHtml(x.date)}<br>${escapeHtml(x.source)}</td><td>${money(x.amount)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="history-empty">No personal income recorded yet.</div>';
       }
       const summary=document.getElementById('personalMoneySummary');
       if (summary) summary.innerHTML=`<table class="history-table recon-table"><tbody>
-        <tr><td>Daily Expenses balance</td><td>${money(balances['Daily Expenses'])}</td></tr>
-        <tr><td>Investment balance</td><td>${money(balances['Investment'])}</td></tr>
-        <tr><td>Self Love balance</td><td>${money(balances['Self Love'])}</td></tr>
-        <tr class="history-highlight"><td>MONEY (Personal remaining)</td><td>${money(total)}</td></tr>
-        <tr><td>Personal Tithe included in shared Tithe</td><td>${money(personalTitheTotal())}</td></tr>
-        <tr><td>Allocation settings</td><td>${personalAllocationSettings.daily_expenses_pct}% / ${personalAllocationSettings.investment_pct}% / ${personalAllocationSettings.self_love_pct}%</td></tr>
-        </tbody></table><div style="font-size:.8rem;color:var(--text-sub);margin-top:8px">MONEY excludes Tithe. Tithe is already included in the shared Tithe total above.</div>`;
+        <tr><td>Daily Expenses Balance</td><td>${money(balances['Daily Expenses'])}</td></tr>
+        <tr><td>Investment Balance</td><td>${money(balances['Investment'])}</td></tr>
+        <tr><td>Self Love Balance</td><td>${money(balances['Self Love'])}</td></tr>
+        <tr class="history-highlight"><td>MONEY BALANCE</td><td>${money(total)}</td></tr>
+        </tbody></table>`;
       const usageSummary=document.getElementById('personalUsageSummary');
-      if (usageSummary) usageSummary.innerHTML=`<div class="expense-records-title">PERSONAL MONEY BALANCES</div><table class="history-table"><tbody><tr><td>Daily Expenses</td><td>${money(balances['Daily Expenses'])}</td></tr><tr><td>Investment</td><td>${money(balances['Investment'])}</td></tr><tr><td>Self Love</td><td>${money(balances['Self Love'])}</td></tr><tr class="history-total"><td>MONEY</td><td>${money(total)}</td></tr></tbody></table><div style="margin-top:12px;font-weight:800">PERSONAL USAGE RECORDS</div>${personalUsage.length?personalUsage.slice(0,8).map(x=>`<div class="expense-category-record"><div class="expense-category-record-head"><b>${escapeHtml(x.category)} — ${escapeHtml(x.description)}</b><b>${money(x.amount)}</b></div><div class="expense-category-record-meta">${escapeHtml(x.date)}</div></div>`).join(''):'<div class="history-empty">No personal money usage recorded.</div>'}`;
+      if (usageSummary) usageSummary.innerHTML=`<div style="margin-top:12px;font-weight:800">PERSONAL USAGE RECORDS</div>${personalUsage.length?personalUsage.slice(0,8).map(x=>`<div class="expense-category-record"><div class="expense-category-record-head"><b>${escapeHtml(x.category)} — ${escapeHtml(x.description)}</b><b>${money(x.amount)}</b></div><div class="expense-category-record-meta">${escapeHtml(x.date)}</div></div>`).join(''):'<div class="history-empty">No personal money usage recorded.</div>'}${personalLoans.length?`<div style="margin-top:14px;font-weight:800">MONEY LENT / OUTSTANDING</div>${personalLoans.map(x=>`<div class="expense-category-record"><div class="expense-category-record-head"><b>${escapeHtml(x.borrower)} — ${money(x.amount-x.repaid_amount)} outstanding</b><button class="history-add-btn" onclick="openLoanRepaymentModal('${x.id}')">Repayment</button></div><div class="expense-category-record-meta">${escapeHtml(x.category)} · ${escapeHtml(x.date)}</div></div>`).join('')}`:''}`;
       // Business APPEARICH is calculated in renderHistory. This combined figure is display-only.
       const businessValueEl=document.querySelector('#historyReconContent .recon-table tr:last-child td:last-child');
       const businessAmount=businessValueEl ? Number(String(businessValueEl.textContent||'').replace(/[^0-9.-]/g,'')) : 0;
@@ -6911,7 +6960,7 @@ function updateLoyaltyUI() {
       const businessText=last?.querySelector('td:last-child')?.textContent||'0';
       const business=Number(businessText.replace(/[^0-9.-]/g,''))||0;
       const personal=personalMoneyTotal();
-      alert(`APPEARICH MONEY\n\nAPPEARICH (Business): ${money(business)}\nMONEY (Personal): ${money(personal)}\n\nTOTAL APPEARICH MONEY: ${money(business+personal)}\n\nThis is a combined view only. The two balances remain separate.`);
+      alert(`APPEARICH MONEY: ${money(business+personal)}`);
     }
 
     async function setupPersonalFinanceRealtime() {
@@ -6921,6 +6970,7 @@ function updateLoyaltyUI() {
         .on('postgres_changes',{event:'*',schema:'public',table:'personal_incomes',filter:`user_id=eq.${currentUser.id}`},()=>syncPersonalFinance().then(renderHistory).catch(console.error))
         .on('postgres_changes',{event:'*',schema:'public',table:'personal_money_usage',filter:`user_id=eq.${currentUser.id}`},()=>syncPersonalFinance().then(renderHistory).catch(console.error))
         .on('postgres_changes',{event:'*',schema:'public',table:'personal_allocation_settings',filter:`user_id=eq.${currentUser.id}`},()=>syncPersonalFinance().then(renderHistory).catch(console.error))
+        .on('postgres_changes',{event:'*',schema:'public',table:'personal_loans',filter:`user_id=eq.${currentUser.id}`},()=>syncPersonalFinance().then(renderHistory).catch(console.error))
         .subscribe();
     }
 
