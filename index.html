@@ -2958,10 +2958,12 @@
       <div class="form-group"><label>Date</label><input id="personalIncomeDate" class="date-control" type="date"></div>
       <div class="expenses-card" style="margin:10px 0">
         <strong>Automatic allocation</strong>
-        <div style="font-size:.9rem;margin-top:8px">Tithe: <b>10%</b> (added to the existing shared Tithe)</div>
-        <div class="form-group"><label>Daily Expenses (%)</label><input id="dailyExpensesPct" type="number" min="0" max="100" step="1" value="50" oninput="previewPersonalIncome()"></div>
-        <div class="form-group"><label>Investment (%)</label><input id="investmentPct" type="number" min="0" max="100" step="1" value="30" oninput="previewPersonalIncome()"></div>
-        <div class="form-group"><label>Self Love (%)</label><input id="selfLovePct" type="number" min="0" max="100" step="1" value="20" oninput="previewPersonalIncome()"></div>
+        <div style="font-size:.9rem;margin-top:8px">Tithe: <b>10% (fixed)</b> — automatically added to the shared Tithe.</div>
+        <div style="font-size:.9rem;margin:8px 0 10px">Remaining amount to allocate: <b>90%</b>. Set the percentages below; together they must equal 90%.</div>
+        <div class="form-group"><label>Daily Expenses (% of total income)</label><input id="dailyExpensesPct" type="number" min="0" max="90" step="1" value="45" oninput="previewPersonalIncome()"></div>
+        <div class="form-group"><label>Investment (% of total income)</label><input id="investmentPct" type="number" min="0" max="90" step="1" value="27" oninput="previewPersonalIncome()"></div>
+        <div class="form-group"><label>Self Love (% of total income)</label><input id="selfLovePct" type="number" min="0" max="90" step="1" value="18" oninput="previewPersonalIncome()"></div>
+        <div style="font-size:.9rem;font-weight:600;margin-top:8px">Total allocation: 10% Tithe + 90% categories = 100%</div>
         <div id="personalIncomePreview" style="font-size:.9rem;margin-top:8px">Enter an amount to preview allocation.</div>
       </div>
       <button class="sales-save-btn" onclick="savePersonalIncome()">Save Income</button>
@@ -3117,7 +3119,7 @@ let historyMode = 'daily';
     let personalIncomes = [];
     let personalUsage = [];
     let personalLoans = [];
-    let personalAllocationSettings = { daily_expenses_pct: 50, investment_pct: 30, self_love_pct: 20 };
+    let personalAllocationSettings = { daily_expenses_pct: 45, investment_pct: 27, self_love_pct: 18 };
     let personalFinanceRealtimeChannel = null;
 
     let reviewMode = 'daily';
@@ -6833,8 +6835,8 @@ function updateLoyaltyUI() {
       const l=Number(document.getElementById('selfLovePct')?.value||0);
       const el=document.getElementById('personalIncomePreview');
       if (!el) return;
-      if ([d,i,l].some(x=>!Number.isFinite(x)||x<0)||Math.abs(d+i+l-100)>0.001) {
-        el.innerHTML='<span style="color:#c62828">Allocation percentages must be non-negative and add up to exactly 100%.</span>'; return;
+      if ([d,i,l].some(x=>!Number.isFinite(x)||x<0)||Math.abs(d+i+l-90)>0.001) {
+        el.innerHTML='<span style="color:#c62828">The three category percentages must be non-negative and add up to exactly 90%. Tithe is fixed at 10%.</span>'; return;
       }
       const net=amount*0.90;
       el.innerHTML=amount>0 ? `Amount to allocate: <b>${money(net)}</b>` : '';
@@ -6849,11 +6851,10 @@ function updateLoyaltyUI() {
       const i=Number(document.getElementById('investmentPct').value||0);
       const l=Number(document.getElementById('selfLovePct').value||0);
       if (!source || !date || !Number.isFinite(amount) || amount<=0) { alert('Enter an income source, valid amount and date.'); return; }
-      if ([d,i,l].some(x=>!Number.isFinite(x)||x<0)||Math.abs(d+i+l-100)>0.001) { alert('Daily Expenses, Investment and Self Love percentages must add up to exactly 100%.'); return; }
-      const afterTithe=amount*0.90;
+      if ([d,i,l].some(x=>!Number.isFinite(x)||x<0)||Math.abs(d+i+l-90)>0.001) { alert('Daily Expenses, Investment and Self Love percentages must add up to exactly 90%. Tithe is fixed at 10%.'); return; }
       const payload={user_id:currentUser.id,source,amount,date,tithe_amount:amount*0.10,
         daily_expenses_pct:d,investment_pct:i,self_love_pct:l,
-        daily_expenses_amount:afterTithe*d/100,investment_amount:afterTithe*i/100,self_love_amount:afterTithe*l/100};
+        daily_expenses_amount:amount*d/100,investment_amount:amount*i/100,self_love_amount:amount*l/100};
       try {
         const {error}=await supabaseClient.from('personal_incomes').insert(payload);
         if(error) throw error;
