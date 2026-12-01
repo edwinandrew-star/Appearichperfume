@@ -2274,6 +2274,13 @@
 
     <div class="history-recon-card"><div class="history-section-title" style="margin-bottom:10px">FINANCIAL RECONCILIATION</div><div id="historyReconContent"></div></div>
 
+    <div class="history-recon-card" style="margin-top:12px">
+      <div class="history-section-title" style="margin-bottom:10px">PERSONAL INCOME & MONEY</div>
+      <button class="history-add-btn" onclick="openPersonalIncomeModal()">+ ADD INCOME</button>
+      <div id="personalIncomeHistory" style="margin-top:10px"></div>
+      <div id="personalMoneySummary" style="margin-top:12px"></div>
+    </div>
+
     <button class="history-pdf-btn" onclick="generateHistoryPDF()"><i class="fa-solid fa-file-pdf"></i> GENERATE PDF</button>
 
   </div>
@@ -2283,6 +2290,9 @@
   <div id="screen-expenses" class="app-screen">
 
     <div class="section-title"><i class="fa-solid fa-receipt" style="color:var(--accent-gold);"></i> Expenses</div>
+
+    <button class="history-add-btn" style="width:100%;margin:0 0 12px" onclick="openPersonalUsageModal()"><i class="fa-solid fa-wallet"></i> APPEARICH — PERSONAL MONEY USE</button>
+    <div id="personalUsageSummary" class="expenses-card" style="margin-bottom:12px"></div>
 
     <div class="expenses-card">
 
@@ -2938,6 +2948,39 @@
 
   </div>
 
+  <!-- PERSONAL INCOME MODAL -->
+  <div id="personalIncomeModal" class="modal-overlay">
+    <div class="sheet-content">
+      <span class="sheet-close" onclick="closeSheet('personalIncomeModal')">&times;</span>
+      <div class="modal-sticky-header"><div class="sheet-title">Record Personal Income</div></div>
+      <div class="form-group"><label>Income source / description</label><input id="personalIncomeSource" type="text" placeholder="e.g. Allowance, salary, gift"></div>
+      <div class="form-group"><label>Amount (TZS)</label><input id="personalIncomeAmount" class="number-control" type="number" min="1" step="100" placeholder="0" oninput="previewPersonalIncome()"></div>
+      <div class="form-group"><label>Date</label><input id="personalIncomeDate" class="date-control" type="date"></div>
+      <div class="expenses-card" style="margin:10px 0">
+        <strong>Automatic allocation</strong>
+        <div style="font-size:.9rem;margin-top:8px">Tithe: <b>10%</b> (added to the existing shared Tithe)</div>
+        <div class="form-group"><label>Daily Expenses (%)</label><input id="dailyExpensesPct" type="number" min="0" max="100" step="1" value="50" oninput="previewPersonalIncome()"></div>
+        <div class="form-group"><label>Investment (%)</label><input id="investmentPct" type="number" min="0" max="100" step="1" value="30" oninput="previewPersonalIncome()"></div>
+        <div class="form-group"><label>Self Love (%)</label><input id="selfLovePct" type="number" min="0" max="100" step="1" value="20" oninput="previewPersonalIncome()"></div>
+        <div id="personalIncomePreview" style="font-size:.9rem;margin-top:8px">Enter an amount to preview allocation.</div>
+      </div>
+      <button class="sales-save-btn" onclick="savePersonalIncome()">Save Income</button>
+    </div>
+  </div>
+
+  <!-- PERSONAL MONEY USAGE MODAL -->
+  <div id="personalUsageModal" class="modal-overlay">
+    <div class="sheet-content">
+      <span class="sheet-close" onclick="closeSheet('personalUsageModal')">&times;</span>
+      <div class="modal-sticky-header"><div class="sheet-title">APPEARICH — Personal Money Use</div></div>
+      <div class="form-group"><label>Take money from</label><select id="personalUsageCategory" class="date-control"><option value="Daily Expenses">Daily Expenses</option><option value="Investment">Investment</option><option value="Self Love">Self Love</option></select></div>
+      <div class="form-group"><label>Description</label><input id="personalUsageDescription" type="text" placeholder="What was the money used for?"></div>
+      <div class="form-group"><label>Amount (TZS)</label><input id="personalUsageAmount" class="number-control" type="number" min="1" step="100" placeholder="0"></div>
+      <div class="form-group"><label>Date</label><input id="personalUsageDate" class="date-control" type="date"></div>
+      <button class="sales-save-btn" onclick="savePersonalUsage()">Save Personal Usage</button>
+    </div>
+  </div>
+
   <!-- BOTTOM NAVIGATION -->
 
   <nav class="bottom-nav" id="mainNavBar" style="display:none;">
@@ -3056,6 +3099,12 @@ let historyMode = 'daily';
     let capitalInjections = [];
 
     let debitCollections = [];
+
+    // PERSONAL MONEY (separate from business expenses and sales)
+    let personalIncomes = [];
+    let personalUsage = [];
+    let personalAllocationSettings = { daily_expenses_pct: 50, investment_pct: 30, self_love_pct: 20 };
+    let personalFinanceRealtimeChannel = null;
 
     let reviewMode = 'daily';
 
@@ -4123,7 +4172,7 @@ let historyMode = 'daily';
 
       if (d && !d.value) d.value = todayISO();
 
-      syncHistoryEntries().catch(err => console.warn('History records unavailable:', err)).finally(renderHistory);
+      Promise.all([syncHistoryEntries(), syncPersonalFinance()]).catch(err => console.warn('History records unavailable:', err)).finally(renderHistory);
 
     }
 
@@ -4455,13 +4504,14 @@ let historyMode = 'daily';
 
         <tr class="history-highlight"><td>TOTAL CRDB DEPOSIT + OTHER PAYMENT METHOD SALES</td><td>${money(totalCrdbDepositPlusOtherPaymentSales)}</td></tr>
 
-        <!-- FINANCIAL RECONCILIATION: TITHE -->
-        <tr class="history-highlight"><td>TITHE</td><td>${money(tithe)}</td></tr>
+        <!-- SHARED TITHE: existing business tithe + personal-income tithe. Business APPEARICH formula below remains unchanged. -->
+        <tr class="history-highlight"><td>SHARED TITHE (Business + Personal)</td><td>${money(tithe + personalTitheTotal(from,to))}</td></tr>
 
         <!-- FINANCIAL RECONCILIATION: FINAL APPEARICH LINE -->
         <tr class="history-highlight"><td>APPEARICH</td><td>${money(appearich)}</td></tr>
 
       </tbody></table>`;
+      renderPersonalFinance();
 
     }
 
@@ -6687,6 +6737,191 @@ function updateLoyaltyUI() {
 
       `;
 
+    }
+
+
+    // ==================== PERSONAL MONEY MANAGEMENT ====================
+    // Personal incomes and personal usage are stored separately from business sales/expenses.
+    // Personal tithe is added to the shared Tithe total, but does NOT alter the existing business APPEARICH calculation.
+
+    function personalTitheTotal(from=null,to=null) {
+      return personalIncomes.filter(item => (!from || item.date >= from) && (!to || item.date <= to)).reduce((sum, item) => sum + Number(item.tithe_amount || 0), 0);
+    }
+
+    function personalCategoryBalances() {
+      const totals = {
+        'Daily Expenses': personalIncomes.reduce((s,x)=>s+Number(x.daily_expenses_amount||0),0),
+        'Investment': personalIncomes.reduce((s,x)=>s+Number(x.investment_amount||0),0),
+        'Self Love': personalIncomes.reduce((s,x)=>s+Number(x.self_love_amount||0),0)
+      };
+      personalUsage.forEach(x => { if (totals[x.category] !== undefined) totals[x.category] -= Number(x.amount||0); });
+      return totals;
+    }
+
+    function personalMoneyTotal() {
+      const b = personalCategoryBalances();
+      return b['Daily Expenses'] + b['Investment'] + b['Self Love'];
+    }
+
+    async function syncPersonalFinance() {
+      if (!currentUser) return;
+      const [incomeRes, usageRes, settingsRes] = await Promise.all([
+        supabaseClient.from('personal_incomes').select('*').eq('user_id',currentUser.id).order('date',{ascending:false}),
+        supabaseClient.from('personal_money_usage').select('*').eq('user_id',currentUser.id).order('date',{ascending:false}),
+        supabaseClient.from('personal_allocation_settings').select('*').eq('user_id',currentUser.id).maybeSingle()
+      ]);
+      if (incomeRes.error) throw incomeRes.error;
+      if (usageRes.error) throw usageRes.error;
+      if (settingsRes.error) throw settingsRes.error;
+      personalIncomes = (incomeRes.data||[]).map(x=>({
+        id:x.id, source:x.source, amount:Number(x.amount||0), date:x.date,
+        tithe_amount:Number(x.tithe_amount||0), daily_expenses_amount:Number(x.daily_expenses_amount||0),
+        investment_amount:Number(x.investment_amount||0), self_love_amount:Number(x.self_love_amount||0),
+        daily_expenses_pct:Number(x.daily_expenses_pct||0), investment_pct:Number(x.investment_pct||0), self_love_pct:Number(x.self_love_pct||0)
+      }));
+      personalUsage = (usageRes.data||[]).map(x=>({id:x.id,category:x.category,description:x.description,amount:Number(x.amount||0),date:x.date}));
+      if (settingsRes.data) personalAllocationSettings = {
+        daily_expenses_pct:Number(settingsRes.data.daily_expenses_pct),
+        investment_pct:Number(settingsRes.data.investment_pct),
+        self_love_pct:Number(settingsRes.data.self_love_pct)
+      };
+      renderPersonalFinance();
+    }
+
+    async function savePersonalAllocationSettings(settings) {
+      const payload = {user_id:currentUser.id,...settings,updated_at:new Date().toISOString()};
+      const {error} = await supabaseClient.from('personal_allocation_settings').upsert(payload,{onConflict:'user_id'});
+      if (error) throw error;
+      personalAllocationSettings = settings;
+    }
+
+    function openPersonalIncomeModal() {
+      if (!currentUser) { alert('Please sign in first.'); return; }
+      document.getElementById('personalIncomeSource').value='';
+      document.getElementById('personalIncomeAmount').value='';
+      document.getElementById('personalIncomeDate').value=todayISO();
+      document.getElementById('dailyExpensesPct').value=personalAllocationSettings.daily_expenses_pct;
+      document.getElementById('investmentPct').value=personalAllocationSettings.investment_pct;
+      document.getElementById('selfLovePct').value=personalAllocationSettings.self_love_pct;
+      previewPersonalIncome();
+      document.getElementById('personalIncomeModal').classList.add('active');
+    }
+
+    function previewPersonalIncome() {
+      const amount=Number(document.getElementById('personalIncomeAmount')?.value||0);
+      const d=Number(document.getElementById('dailyExpensesPct')?.value||0);
+      const i=Number(document.getElementById('investmentPct')?.value||0);
+      const l=Number(document.getElementById('selfLovePct')?.value||0);
+      const el=document.getElementById('personalIncomePreview');
+      if (!el) return;
+      if ([d,i,l].some(x=>!Number.isFinite(x)||x<0)||Math.abs(d+i+l-100)>0.001) {
+        el.innerHTML='<span style="color:#c62828">Allocation percentages must be non-negative and add up to exactly 100%.</span>'; return;
+      }
+      const net=amount*0.90;
+      el.innerHTML=`Tithe (10%): <b>${money(amount*0.10)}</b><br>Available after Tithe: <b>${money(net)}</b><br>Daily Expenses (${d}%): ${money(net*d/100)}<br>Investment (${i}%): ${money(net*i/100)}<br>Self Love (${l}%): ${money(net*l/100)}`;
+    }
+
+    async function savePersonalIncome() {
+      if (!currentUser) { alert('Please sign in first.'); return; }
+      const source=document.getElementById('personalIncomeSource').value.trim();
+      const amount=Number(document.getElementById('personalIncomeAmount').value||0);
+      const date=document.getElementById('personalIncomeDate').value;
+      const d=Number(document.getElementById('dailyExpensesPct').value||0);
+      const i=Number(document.getElementById('investmentPct').value||0);
+      const l=Number(document.getElementById('selfLovePct').value||0);
+      if (!source || !date || !Number.isFinite(amount) || amount<=0) { alert('Enter an income source, valid amount and date.'); return; }
+      if ([d,i,l].some(x=>!Number.isFinite(x)||x<0)||Math.abs(d+i+l-100)>0.001) { alert('Daily Expenses, Investment and Self Love percentages must add up to exactly 100%.'); return; }
+      const afterTithe=amount*0.90;
+      const payload={user_id:currentUser.id,source,amount,date,tithe_amount:amount*0.10,
+        daily_expenses_pct:d,investment_pct:i,self_love_pct:l,
+        daily_expenses_amount:afterTithe*d/100,investment_amount:afterTithe*i/100,self_love_amount:afterTithe*l/100};
+      try {
+        const {error}=await supabaseClient.from('personal_incomes').insert(payload);
+        if(error) throw error;
+        await savePersonalAllocationSettings({daily_expenses_pct:d,investment_pct:i,self_love_pct:l});
+        await syncPersonalFinance();
+        closeSheet('personalIncomeModal');
+        renderHistory();
+        alert('Personal income saved. Its 10% Tithe has been added to the shared Tithe total.');
+      } catch(e) { console.error(e); alert('Could not save personal income: '+(e.message||e)); }
+    }
+
+    function openPersonalUsageModal() {
+      if (!currentUser) { alert('Please sign in first.'); return; }
+      document.getElementById('personalUsageCategory').value='Daily Expenses';
+      document.getElementById('personalUsageDescription').value='';
+      document.getElementById('personalUsageAmount').value='';
+      document.getElementById('personalUsageDate').value=todayISO();
+      document.getElementById('personalUsageModal').classList.add('active');
+    }
+
+    async function savePersonalUsage() {
+      if (!currentUser) { alert('Please sign in first.'); return; }
+      const category=document.getElementById('personalUsageCategory').value;
+      const description=document.getElementById('personalUsageDescription').value.trim();
+      const amount=Number(document.getElementById('personalUsageAmount').value||0);
+      const date=document.getElementById('personalUsageDate').value;
+      if (!['Daily Expenses','Investment','Self Love'].includes(category)||!description||!date||!Number.isFinite(amount)||amount<=0) { alert('Enter a category, description, valid amount and date.'); return; }
+      const balances=personalCategoryBalances();
+      if (amount>balances[category]+0.000001) { alert(`Insufficient ${category} balance. Available: ${money(balances[category])}`); return; }
+      try {
+        const {error}=await supabaseClient.from('personal_money_usage').insert({user_id:currentUser.id,category,description,amount,date});
+        if(error) throw error;
+        await syncPersonalFinance();
+        closeSheet('personalUsageModal');
+        renderHistory();
+      } catch(e) { console.error(e); alert('Could not save personal usage: '+(e.message||e)); }
+    }
+
+    function renderPersonalFinance() {
+      const balances=personalCategoryBalances();
+      const total=personalMoneyTotal();
+      const incomeEl=document.getElementById('personalIncomeHistory');
+      if (incomeEl) {
+        incomeEl.innerHTML=personalIncomes.length ? `<div class="history-table-wrap"><table class="history-table"><thead><tr><th>Date / Source</th><th>Income</th><th>Tithe</th><th>Allocated</th></tr></thead><tbody>${personalIncomes.map(x=>`<tr><td>${escapeHtml(x.date)}<br>${escapeHtml(x.source)}</td><td>${money(x.amount)}</td><td>${money(x.tithe_amount)}</td><td>${money(x.daily_expenses_amount+x.investment_amount+x.self_love_amount)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="history-empty">No personal income recorded yet.</div>';
+      }
+      const summary=document.getElementById('personalMoneySummary');
+      if (summary) summary.innerHTML=`<table class="history-table recon-table"><tbody>
+        <tr><td>Daily Expenses balance</td><td>${money(balances['Daily Expenses'])}</td></tr>
+        <tr><td>Investment balance</td><td>${money(balances['Investment'])}</td></tr>
+        <tr><td>Self Love balance</td><td>${money(balances['Self Love'])}</td></tr>
+        <tr class="history-highlight"><td>MONEY (Personal remaining)</td><td>${money(total)}</td></tr>
+        <tr><td>Personal Tithe included in shared Tithe</td><td>${money(personalTitheTotal())}</td></tr>
+        <tr><td>Allocation settings</td><td>${personalAllocationSettings.daily_expenses_pct}% / ${personalAllocationSettings.investment_pct}% / ${personalAllocationSettings.self_love_pct}%</td></tr>
+        </tbody></table><div style="font-size:.8rem;color:var(--text-sub);margin-top:8px">MONEY excludes Tithe. Tithe is already included in the shared Tithe total above.</div>`;
+      const usageSummary=document.getElementById('personalUsageSummary');
+      if (usageSummary) usageSummary.innerHTML=`<div class="expense-records-title">PERSONAL MONEY BALANCES</div><table class="history-table"><tbody><tr><td>Daily Expenses</td><td>${money(balances['Daily Expenses'])}</td></tr><tr><td>Investment</td><td>${money(balances['Investment'])}</td></tr><tr><td>Self Love</td><td>${money(balances['Self Love'])}</td></tr><tr class="history-total"><td>MONEY</td><td>${money(total)}</td></tr></tbody></table><div style="margin-top:12px;font-weight:800">PERSONAL USAGE RECORDS</div>${personalUsage.length?personalUsage.slice(0,8).map(x=>`<div class="expense-category-record"><div class="expense-category-record-head"><b>${escapeHtml(x.category)} — ${escapeHtml(x.description)}</b><b>${money(x.amount)}</b></div><div class="expense-category-record-meta">${escapeHtml(x.date)}</div></div>`).join(''):'<div class="history-empty">No personal money usage recorded.</div>'}`;
+      // Business APPEARICH is calculated in renderHistory. This combined figure is display-only.
+      const businessValueEl=document.querySelector('#historyReconContent .recon-table tr:last-child td:last-child');
+      const businessAmount=businessValueEl ? Number(String(businessValueEl.textContent||'').replace(/[^0-9.-]/g,'')) : 0;
+      const combinedEl=document.getElementById('personalMoneySummary');
+      if (combinedEl && businessValueEl) {
+        let button=document.getElementById('appearichMoneyCombined');
+        if (!button) {
+          combinedEl.insertAdjacentHTML('beforeend',`<button id="appearichMoneyCombined" class="history-add-btn" style="width:100%;margin-top:12px" onclick="showAppearichMoneyBreakdown()"></button>`);
+          button=document.getElementById('appearichMoneyCombined');
+        }
+        if (button) button.textContent=`APPEARICH MONEY — ${money(businessAmount + total)}`;
+      }
+    }
+
+    function showAppearichMoneyBreakdown() {
+      const rows=document.querySelectorAll('#historyReconContent .recon-table tbody tr');
+      const last=rows[rows.length-1];
+      const businessText=last?.querySelector('td:last-child')?.textContent||'0';
+      const business=Number(businessText.replace(/[^0-9.-]/g,''))||0;
+      const personal=personalMoneyTotal();
+      alert(`APPEARICH MONEY\n\nAPPEARICH (Business): ${money(business)}\nMONEY (Personal): ${money(personal)}\n\nTOTAL APPEARICH MONEY: ${money(business+personal)}\n\nThis is a combined view only. The two balances remain separate.`);
+    }
+
+    async function setupPersonalFinanceRealtime() {
+      if (!currentUser) return;
+      if (personalFinanceRealtimeChannel) { await supabaseClient.removeChannel(personalFinanceRealtimeChannel); personalFinanceRealtimeChannel=null; }
+      personalFinanceRealtimeChannel=supabaseClient.channel(`personal-finance-${currentUser.id}`)
+        .on('postgres_changes',{event:'*',schema:'public',table:'personal_incomes',filter:`user_id=eq.${currentUser.id}`},()=>syncPersonalFinance().then(renderHistory).catch(console.error))
+        .on('postgres_changes',{event:'*',schema:'public',table:'personal_money_usage',filter:`user_id=eq.${currentUser.id}`},()=>syncPersonalFinance().then(renderHistory).catch(console.error))
+        .on('postgres_changes',{event:'*',schema:'public',table:'personal_allocation_settings',filter:`user_id=eq.${currentUser.id}`},()=>syncPersonalFinance().then(renderHistory).catch(console.error))
+        .subscribe();
     }
 
     function closeSheet(id) {
