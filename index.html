@@ -1941,6 +1941,10 @@
     .old-sales-empty{color:var(--text-sub);text-align:center;padding:18px 8px;font-size:.78rem}
     .old-sales-count{font-size:.68rem;color:var(--text-sub);margin-bottom:10px}
     .old-sales-home-btn{width:100%;background:var(--card-bg);border:1.5px solid var(--accent-gold);color:var(--accent-gold);padding:11px;border-radius:14px;font-weight:900;font-size:.8rem;cursor:pointer;margin-top:4px}
+
+/* PERSONAL FINANCE — additive styles only */
+.personal-action-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}.personal-action-btn{border:1px solid var(--accent-gold);background:var(--card-bg);color:var(--accent-gold);border-radius:12px;padding:12px 8px;font-weight:900;font-size:.78rem;cursor:pointer}.personal-action-btn.primary{background:var(--accent-gold);color:#111}.personal-finance-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 12px var(--shadow-color)}.personal-finance-card h3{font-size:.9rem;font-weight:900;margin-bottom:10px}.personal-balance-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--card-border);font-size:.8rem}.personal-balance-row:last-child{border-bottom:0}.personal-loan-item{border-top:1px solid var(--card-border);padding:10px 0;font-size:.78rem}.personal-loan-item:first-child{border-top:0}.personal-loan-meta{color:var(--text-sub);font-size:.7rem;margin-top:3px}.personal-loan-actions{display:flex;gap:7px;margin-top:7px}.personal-loan-actions button{flex:1}.personal-shared-tithe{margin-top:10px;padding:10px;border:1px solid var(--card-border);border-radius:10px;font-size:.78rem}.personal-field-note{font-size:.7rem;color:var(--text-sub);margin-top:4px}.personal-allocation-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.personal-allocation-grid input{min-width:0}.personal-money-button{width:100%;background:var(--accent-gold);color:#111;border:0;border-radius:12px;padding:13px;font-weight:950;font-size:.88rem;cursor:pointer;margin-top:8px}
+
   </style>
 
 </head>
@@ -2107,6 +2111,7 @@
 
     </div>
 
+    <div class="personal-finance-card"><h3><i class="fa-solid fa-wallet" style="color:var(--accent-gold)"></i> PERSONAL FINANCE</h3><button class="personal-action-btn primary" style="width:100%" onclick="openPersonalIncomeModal()">+ RECORD PERSONAL INCOME</button></div>
     <div class="section-title">
 
       <i class="fa-solid fa-layer-group" style="color:var(--accent-gold);"></i> Glamo Sales
@@ -2273,6 +2278,7 @@
     </div>
 
     <div class="history-recon-card"><div class="history-section-title" style="margin-bottom:10px">FINANCIAL RECONCILIATION</div><div id="historyReconContent"></div></div>
+    <div class="history-section-card open" id="personalIncomeHistoryCard"><div class="history-section-header"><span class="history-section-title">PERSONAL INCOME HISTORY</span></div><div class="history-section-content" style="display:block"><div id="personalIncomeHistory"></div></div></div><div class="history-section-card open" id="personalBalancesCard"><div class="history-section-header"><span class="history-section-title">PERSONAL MONEY BALANCES</span></div><div class="history-section-content" style="display:block"><div id="personalBalances"></div><button id="appearichMoneyButton" class="personal-money-button" onclick="showAppearichMoney()">APPEARICH MONEY — 0 TZS</button></div></div><div class="personal-shared-tithe" id="personalSharedTithe"></div>
 
     <button class="history-pdf-btn" onclick="generateHistoryPDF()"><i class="fa-solid fa-file-pdf"></i> GENERATE PDF</button>
 
@@ -2283,6 +2289,7 @@
   <div id="screen-expenses" class="app-screen">
 
     <div class="section-title"><i class="fa-solid fa-receipt" style="color:var(--accent-gold);"></i> Expenses</div>
+    <div class="personal-action-row"><button class="personal-action-btn" onclick="openPersonalUsageModal()">PERSONAL USAGE</button><button class="personal-action-btn primary" onclick="openPersonalLoanModal()">LEND MONEY</button></div><div class="personal-finance-card"><h3>PERSONAL USAGE RECORDS</h3><div id="personalUsageList" class="expense-records-empty">No personal usage recorded</div></div><div class="personal-finance-card"><h3>PERSONAL LOANS</h3><div id="personalLoansList" class="expense-records-empty">No personal loans recorded</div></div>
 
     <div class="expenses-card">
 
@@ -3009,6 +3016,13 @@
       <i class="fa-solid fa-house"></i> Back to Home
     </button>
   </div>
+
+  <div id="personalIncomeModal" class="modal-overlay"><div class="sheet-content"><span class="sheet-close" onclick="closeSheet('personalIncomeModal')">&times;</span><div class="modal-sticky-header"><div class="sheet-title">Record Personal Income</div></div><div class="form-group"><label>Amount received (TZS)</label><input id="personalIncomeAmount" class="number-control" type="number" min="0.01" step="0.01"></div><div class="form-group"><label>Date received</label><input id="personalIncomeDate" class="date-control" type="date"></div><div class="form-group"><label>Income source / description</label><input id="personalIncomeSource" type="text"></div><div class="personal-finance-card"><div class="personal-balance-row"><strong>Tithe (fixed)</strong><strong>10%</strong></div><div class="personal-field-note">The remaining allocation must total exactly 90%.</div><div class="personal-allocation-grid"><div class="form-group"><label>Daily Expenses %</label><input id="personalAllocDaily" class="number-control" type="number" min="0" max="90" step="0.01" value="45"></div><div class="form-group"><label>Investment %</label><input id="personalAllocInvestment" class="number-control" type="number" min="0" max="90" step="0.01" value="27"></div><div class="form-group"><label>Self Love %</label><input id="personalAllocSelfLove" class="number-control" type="number" min="0" max="90" step="0.01" value="18"></div></div><div id="personalAllocationPreview" class="personal-field-note">Remaining allocation: 90%</div></div><button class="sales-save-btn" onclick="savePersonalIncome()">SAVE PERSONAL INCOME</button></div></div>
+  <div id="personalUsageModal" class="modal-overlay"><div class="sheet-content"><span class="sheet-close" onclick="closeSheet('personalUsageModal')">&times;</span><div class="modal-sticky-header"><div class="sheet-title">PERSONAL USAGE</div></div><div class="form-group"><label>Category</label><select id="personalUsageCategory" class="select-control"><option>Daily Expenses</option><option>Investment</option><option>Self Love</option></select></div><div class="form-group"><label>Amount (TZS)</label><input id="personalUsageAmount" class="number-control" type="number" min="0.01" step="0.01"></div><div class="form-group"><label>Description</label><input id="personalUsageDescription" type="text"></div><div class="form-group"><label>Date</label><input id="personalUsageDate" class="date-control" type="date"></div><button class="sales-save-btn" onclick="savePersonalUsage()">SAVE PERSONAL USAGE</button></div></div>
+  <div id="personalLoanModal" class="modal-overlay"><div class="sheet-content"><span class="sheet-close" onclick="closeSheet('personalLoanModal')">&times;</span><div class="modal-sticky-header"><div class="sheet-title">LEND MONEY</div></div><div class="form-group"><label>Borrower's name</label><input id="personalLoanBorrower" type="text"></div><div class="form-group"><label>Amount lent (TZS)</label><input id="personalLoanAmount" class="number-control" type="number" min="0.01" step="0.01"></div><div class="form-group"><label>Date</label><input id="personalLoanDate" class="date-control" type="date"></div><div class="form-group"><label>Original category</label><select id="personalLoanCategory" class="select-control"><option>Daily Expenses</option><option>Investment</option><option>Self Love</option></select></div><div class="form-group"><label>Description (optional)</label><textarea id="personalLoanDescription" rows="2"></textarea></div><button class="sales-save-btn" onclick="savePersonalLoan()">SAVE LOAN</button></div></div>
+  <div id="personalRepaymentModal" class="modal-overlay"><div class="sheet-content"><span class="sheet-close" onclick="closeSheet('personalRepaymentModal')">&times;</span><div class="modal-sticky-header"><div class="sheet-title">LOAN REPAYMENT</div></div><input id="personalRepaymentLoanId" type="hidden"><div id="personalRepaymentLoanInfo" class="personal-field-note"></div><div class="form-group"><label>Repayment amount (TZS)</label><input id="personalRepaymentAmount" class="number-control" type="number" min="0.01" step="0.01"></div><div class="form-group"><label>Date received</label><input id="personalRepaymentDate" class="date-control" type="date"></div><button class="sales-save-btn" onclick="savePersonalLoanRepayment()">SAVE REPAYMENT</button></div></div>
+  <div id="appearichMoneyModal" class="modal-overlay"><div class="sheet-content"><span class="sheet-close" onclick="closeSheet('appearichMoneyModal')">&times;</span><div class="modal-sticky-header"><div class="sheet-title">APPEARICH MONEY</div></div><div id="appearichMoneyAmount" class="history-highlight" style="text-align:center;font-size:1.25rem;font-weight:950;padding:22px"></div></div></div>
+
   <script>
       // INCOME CALCULATIONS: preserve the existing income/sales logic. Only the requested Tithe calculation is added.
       // FINANCIAL RECONCILIATION: existing Balance, Cash, CRDB, expenses, capital and debit logic remains unchanged.
@@ -3038,6 +3052,10 @@
     let activeOrders = [];
 
     let expenses = [];
+    let personalIncomeRecords = [];
+    let personalUsageRecords = [];
+    let personalLoanRecords = [];
+    let personalLoanRepaymentRecords = [];
 
     
 
@@ -3180,7 +3198,8 @@ let historyMode = 'daily';
 
         syncExpensesFromSupabase(),
 
-        syncAllStocksFromSupabase()
+        syncAllStocksFromSupabase(),
+        syncPersonalFinanceFromSupabase()
 
       ]);
 
@@ -3208,7 +3227,8 @@ let historyMode = 'daily';
 
           syncExpensesFromSupabase(),
 
-          syncAllStocksFromSupabase()
+          syncAllStocksFromSupabase(),
+          syncPersonalFinanceFromSupabase()
 
         ]);
 
@@ -3491,6 +3511,8 @@ let historyMode = 'daily';
       document.getElementById('reviewMonth').value = monthISO();
 
       document.getElementById('expenseDate').value = todayISO();
+      ['personalIncomeDate','personalUsageDate','personalLoanDate','personalRepaymentDate'].forEach(id => { const el=document.getElementById(id); if(el) el.value=todayISO(); });
+      ['personalAllocDaily','personalAllocInvestment','personalAllocSelfLove'].forEach(id => document.getElementById(id)?.addEventListener('input', updatePersonalAllocationPreview));
 
       const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
 
@@ -3589,6 +3611,10 @@ let historyMode = 'daily';
         .on('postgres_changes', { event: '*', schema: 'public', table: 'sales', filter: `user_id=eq.${userId}` }, () => syncSalesFromSupabase())
 
         .on('postgres_changes', { event: '*', schema: 'public', table: 'expenses', filter: `user_id=eq.${userId}` }, () => syncExpensesFromSupabase())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'personal_income', filter: `user_id=eq.${userId}` }, () => syncPersonalFinanceFromSupabase())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'personal_usage', filter: `user_id=eq.${userId}` }, () => syncPersonalFinanceFromSupabase())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'personal_loans', filter: `user_id=eq.${userId}` }, () => syncPersonalFinanceFromSupabase())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'personal_loan_repayments', filter: `user_id=eq.${userId}` }, () => syncPersonalFinanceFromSupabase())
 
         .on('postgres_changes', { event: '*', schema: 'public', table: 'oil_bottles', filter: `user_id=eq.${userId}` }, () => syncAllStocksFromSupabase())
 
@@ -4462,6 +4488,7 @@ let historyMode = 'daily';
         <tr class="history-highlight"><td>APPEARICH</td><td>${money(appearich)}</td></tr>
 
       </tbody></table>`;
+      renderPersonalHistory();
 
     }
 
@@ -4748,6 +4775,7 @@ let historyMode = 'daily';
 
       if (screenId === 'screen-old-sales') renderOldSales();
       if (screenId === 'screen-history') renderHistory();
+      if (screenId === 'screen-expenses') renderPersonalLoans();
 
       if (screenId === 'screen-stocks') renderStocksArea();
 
@@ -6688,6 +6716,27 @@ function updateLoyaltyUI() {
       `;
 
     }
+
+
+    // PERSONAL FINANCE: stored only in personal_* tables; never included in business sales/expenses.
+    const PERSONAL_CATEGORIES = ['Daily Expenses','Investment','Self Love'];
+    function updatePersonalAllocationPreview(){const v=['personalAllocDaily','personalAllocInvestment','personalAllocSelfLove'].map(id=>Number(document.getElementById(id)?.value||0));const el=document.getElementById('personalAllocationPreview');if(el)el.textContent=`Remaining allocation: ${v.reduce((a,b)=>a+b,0).toFixed(2)}% / 90%`;}
+    function openPersonalIncomeModal(){if(!currentUser){alert('Please sign in first.');return;}document.getElementById('personalIncomeAmount').value='';document.getElementById('personalIncomeSource').value='';document.getElementById('personalIncomeDate').value=todayISO();document.getElementById('personalIncomeModal').classList.add('active');updatePersonalAllocationPreview();}
+    function openPersonalUsageModal(){if(!currentUser){alert('Please sign in first.');return;}document.getElementById('personalUsageAmount').value='';document.getElementById('personalUsageDescription').value='';document.getElementById('personalUsageDate').value=todayISO();document.getElementById('personalUsageModal').classList.add('active');}
+    function openPersonalLoanModal(){if(!currentUser){alert('Please sign in first.');return;}['personalLoanBorrower','personalLoanAmount','personalLoanDescription'].forEach(id=>document.getElementById(id).value='');document.getElementById('personalLoanDate').value=todayISO();document.getElementById('personalLoanModal').classList.add('active');}
+    function personalBalances(){const b={'Daily Expenses':0,'Investment':0,'Self Love':0};personalIncomeRecords.forEach(r=>{b['Daily Expenses']+=Number(r.daily_expenses_amount||0);b.Investment+=Number(r.investment_amount||0);b['Self Love']+=Number(r.self_love_amount||0);});personalUsageRecords.forEach(r=>{if(b[r.category]!==undefined)b[r.category]-=Number(r.amount||0);});personalLoanRecords.forEach(r=>{if(b[r.original_category]!==undefined)b[r.original_category]-=Number(r.amount||0);});personalLoanRepaymentRecords.forEach(r=>{const l=personalLoanRecords.find(x=>String(x.id)===String(r.loan_id));if(l&&b[l.original_category]!==undefined)b[l.original_category]+=Number(r.amount||0);});return b;}
+    function personalMoneyTotal(){return Object.values(personalBalances()).reduce((a,b)=>a+b,0);}
+    async function syncPersonalFinanceFromSupabase(){if(!currentUser)return;const names=['personal_income','personal_usage','personal_loans','personal_loan_repayments'];const rs=await Promise.all(names.map(t=>supabaseClient.from(t).select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false})));rs.forEach((r,i)=>{if(r.error)throw new Error(`Could not load ${names[i]}: ${r.error.message}`);});personalIncomeRecords=rs[0].data||[];personalUsageRecords=rs[1].data||[];personalLoanRecords=rs[2].data||[];personalLoanRepaymentRecords=rs[3].data||[];renderPersonalLoans();renderPersonalUsageRecords();renderPersonalHistory();}
+    async function savePersonalIncome(){if(!currentUser){alert('Please sign in first.');return;}const amount=Number(document.getElementById('personalIncomeAmount').value),date=document.getElementById('personalIncomeDate').value,source=document.getElementById('personalIncomeSource').value.trim();const p={daily:Number(document.getElementById('personalAllocDaily').value),investment:Number(document.getElementById('personalAllocInvestment').value),self:Number(document.getElementById('personalAllocSelfLove').value)};const sum=p.daily+p.investment+p.self;if(!Number.isFinite(amount)||amount<=0||!date||!source){alert('Enter a valid amount, date and income source.');return;}if(Object.values(p).some(v=>!Number.isFinite(v)||v<0||v>90)||Math.abs(sum-90)>0.000001){alert('The three configurable percentages must total exactly 90%.');return;}const tithe=Math.round(amount*0.10*100)/100;const pool=Math.round(amount*0.90*100)/100;const daily=Math.round(amount*p.daily/100*100)/100;const investment=Math.round(amount*p.investment/100*100)/100;const selfLove=Math.round((pool-daily-investment)*100)/100;try{const {error}=await supabaseClient.rpc('record_personal_income',{p_amount:amount,p_date:date,p_source:source,p_daily_pct:p.daily,p_investment_pct:p.investment,p_self_love_pct:p.self});if(error)throw error;await syncPersonalFinanceFromSupabase();closeSheet('personalIncomeModal');renderHistory();alert('Personal income saved.');}catch(e){console.error(e);alert('Could not save personal income: '+e.message);}}
+    async function savePersonalUsage(){if(!currentUser)return;const category=document.getElementById('personalUsageCategory').value,amount=Number(document.getElementById('personalUsageAmount').value),description=document.getElementById('personalUsageDescription').value.trim(),date=document.getElementById('personalUsageDate').value;if(!PERSONAL_CATEGORIES.includes(category)||!Number.isFinite(amount)||amount<=0||!description||!date){alert('Enter a valid category, amount, description and date.');return;}if(amount>personalBalances()[category]+0.000001){alert(`Insufficient ${category} balance.`);return;}try{const {error}=await supabaseClient.rpc('record_personal_usage',{p_category:category,p_amount:amount,p_description:description,p_date:date});if(error)throw error;await syncPersonalFinanceFromSupabase();closeSheet('personalUsageModal');renderHistory();}catch(e){alert('Could not save personal usage: '+e.message);}}
+    async function savePersonalLoan(){if(!currentUser)return;const borrower=document.getElementById('personalLoanBorrower').value.trim(),amount=Number(document.getElementById('personalLoanAmount').value),date=document.getElementById('personalLoanDate').value,category=document.getElementById('personalLoanCategory').value,description=document.getElementById('personalLoanDescription').value.trim();if(!borrower||!Number.isFinite(amount)||amount<=0||!date||!PERSONAL_CATEGORIES.includes(category)){alert('Enter a borrower, valid amount, date and category.');return;}if(amount>personalBalances()[category]+0.000001){alert(`Insufficient ${category} balance.`);return;}try{const {error}=await supabaseClient.rpc('record_personal_loan',{p_borrower:borrower,p_amount:amount,p_date:date,p_category:category,p_description:description});if(error)throw error;await syncPersonalFinanceFromSupabase();closeSheet('personalLoanModal');renderHistory();}catch(e){alert('Could not save loan: '+e.message);}}
+    function openPersonalRepayment(id){const l=personalLoanRecords.find(x=>String(x.id)===String(id));if(!l)return;const repaid=personalLoanRepaymentRecords.filter(x=>String(x.loan_id)===String(id)).reduce((s,x)=>s+Number(x.amount||0),0),outstanding=Math.max(0,Number(l.amount)-repaid);if(outstanding<=0){alert('This loan is fully repaid.');return;}document.getElementById('personalRepaymentLoanId').value=id;document.getElementById('personalRepaymentAmount').value='';document.getElementById('personalRepaymentAmount').max=outstanding;document.getElementById('personalRepaymentDate').value=todayISO();document.getElementById('personalRepaymentLoanInfo').textContent=`${l.borrower} • Outstanding: ${money(outstanding)} • Returns to ${l.original_category}`;document.getElementById('personalRepaymentModal').classList.add('active');}
+    async function savePersonalLoanRepayment(){if(!currentUser)return;const loanId=document.getElementById('personalRepaymentLoanId').value,amount=Number(document.getElementById('personalRepaymentAmount').value),date=document.getElementById('personalRepaymentDate').value;if(!Number.isFinite(amount)||amount<=0||!date){alert('Enter a valid repayment amount and date.');return;}try{const {error}=await supabaseClient.rpc('record_personal_loan_repayment',{p_loan_id:loanId,p_amount:amount,p_date:date});if(error)throw error;await syncPersonalFinanceFromSupabase();closeSheet('personalRepaymentModal');renderHistory();}catch(e){console.error(e);alert('Could not record repayment: '+e.message);}}
+    function renderPersonalUsageRecords(){const el=document.getElementById('personalUsageList');if(!el)return;if(!personalUsageRecords.length){el.innerHTML='<div class="expense-records-empty">No personal usage recorded</div>';return;}el.innerHTML=[...personalUsageRecords].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(r=>`<div class="personal-loan-item"><div class="expense-item-head"><strong>${escapeHtml(r.category)}</strong><strong>${money(r.amount)}</strong></div><div class="personal-loan-meta">${escapeHtml(r.date)} • ${escapeHtml(r.description)}</div></div>`).join('');}
+    function renderPersonalLoans(){const el=document.getElementById('personalLoansList');if(!el)return;if(!personalLoanRecords.length){el.innerHTML='<div class="expense-records-empty">No personal loans recorded</div>';return;}el.innerHTML=[...personalLoanRecords].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(l=>{const paid=personalLoanRepaymentRecords.filter(r=>String(r.loan_id)===String(l.id)).reduce((s,r)=>s+Number(r.amount||0),0),due=Math.max(0,Number(l.amount||0)-paid);return `<div class="personal-loan-item"><div class="expense-item-head"><strong>${escapeHtml(l.borrower)}</strong><strong>${money(due)}</strong></div><div class="personal-loan-meta">${escapeHtml(l.date)} • ${escapeHtml(l.original_category)} • Lent ${money(l.amount)}</div>${l.description?`<div class="personal-loan-meta">${escapeHtml(l.description)}</div>`:''}${personalLoanRepaymentRecords.filter(r=>String(r.loan_id)===String(l.id)).map(r=>`<div class="personal-loan-meta">Repayment ${escapeHtml(r.date)}: ${money(r.amount)}</div>`).join('')}<div class="personal-loan-meta">${due<=0?'Fully repaid':`Outstanding: ${money(due)}`}</div>${due>0?`<div class="personal-loan-actions"><button class="expense-action" onclick="openPersonalRepayment('${l.id}')">Repayment</button></div>`:''}</div>`;}).join('');}
+    function getExistingBusinessAppearichForCurrentRange(){const d=historyFilteredData(),sales=d.sales.reduce((a,x)=>a+Number(x.total||0),0),expenses=d.exps.reduce((a,x)=>a+Number(x.amount||0),0),cash=d.sales.filter(s=>String(s.paymentMethod||'').toLowerCase()==='cash').reduce((a,x)=>a+Number(x.total||0),0),capital=d.caps.reduce((a,x)=>a+Number(x.amount||0),0),debit=d.debits.reduce((a,x)=>a+Number(x.amount||0),0),cashAfter=cash+capital+debit-expenses,crdb=d.sales.filter(s=>String(s.paymentMethod||'').toLowerCase().includes('crdb')).reduce((a,x)=>a+Number(x.total||0),0),other=d.sales.filter(s=>{const m=String(s.paymentMethod||'').toLowerCase();return !m.includes('cash')&&!m.includes('crdb');}).reduce((a,x)=>a+Number(x.total||0),0),businessTithe=.10*(sales+capital);return cashAfter+crdb+other-businessTithe;}
+    function renderPersonalHistory(){const h=document.getElementById('personalIncomeHistory'),bEl=document.getElementById('personalBalances');if(!h||!bEl)return;const {from,to}=historyRange(),rs=personalIncomeRecords.filter(r=>r.date>=from&&r.date<=to).sort((a,b)=>String(b.date).localeCompare(String(a.date)));h.innerHTML=rs.length?`<table class="history-table"><thead><tr><th>Date / Source</th><th>Income</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${escapeHtml(r.date)} / ${escapeHtml(r.source)}</td><td>${money(r.amount)}</td></tr>`).join('')}</tbody></table>`:'<div class="history-empty">No personal income in this period.</div>';const bal=personalBalances(),total=Object.values(bal).reduce((a,x)=>a+x,0);bEl.innerHTML=`<div class="personal-balance-row"><span>Daily Expenses Balance</span><strong>${money(bal['Daily Expenses'])}</strong></div><div class="personal-balance-row"><span>Investment Balance</span><strong>${money(bal.Investment)}</strong></div><div class="personal-balance-row"><span>Self Love Balance</span><strong>${money(bal['Self Love'])}</strong></div><div class="personal-balance-row"><strong>MONEY BALANCE</strong><strong>${money(total)}</strong></div>`;const btn=document.getElementById('appearichMoneyButton');if(btn)btn.textContent=`APPEARICH MONEY — ${money(getExistingBusinessAppearichForCurrentRange()+total)}`;const personalTithe=rs.reduce((s,r)=>s+Number(r.tithe_amount||0),0),hd=historyFilteredData(),businessTithe=.10*(hd.sales.reduce((a,x)=>a+Number(x.total||0),0)+hd.caps.reduce((a,x)=>a+Number(x.amount||0),0)),titheEl=document.getElementById('personalSharedTithe');if(titheEl)titheEl.innerHTML=`BUSINESS TITHE: ${money(businessTithe)}<br>PERSONAL TITHE: ${money(personalTithe)}<br><strong>TOTAL TITHE: ${money(businessTithe+personalTithe)}</strong>`;}
+    function showAppearichMoney(){document.getElementById('appearichMoneyAmount').textContent=money(getExistingBusinessAppearichForCurrentRange()+personalMoneyTotal());document.getElementById('appearichMoneyModal').classList.add('active');}
 
     function closeSheet(id) {
 
